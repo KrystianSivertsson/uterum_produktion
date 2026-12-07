@@ -138,6 +138,28 @@ function matcharFarg(radFarg, kundFarg) {
   return sammaFarg(radFarg, kundFarg);
 }
 
+/**
+ * DOLDA PRODUKTER (Krystian 2026-12-07: "gör dom icke synliga på servern men
+ * spara dom ... om vi tar in dom igen"). Produktraderna som inte fanns med i
+ * inventeringen 21/10 fick `dold: true`. De ligger kvar i det gemensamma lagret
+ * med id, artikel, längd och varningsgräns, men visas inte i listorna, räknarna
+ * eller sökningen ("Dolda" i listans huvud visar dem). Får en dold produkt saldo
+ * igen (påfyllning, order) eller sparas den via Redigera tas markeringen bort,
+ * och den syns som vanligt.
+ */
+function harSaldo(p) {
+  if ((parseInt(p?.antal) || 0) > 0) return true;
+  return (p?.farger || []).some(f => (parseInt(f.antal) || 0) > 0);
+}
+function arDold(p) {
+  return !!p?.dold && !harSaldo(p);
+}
+function utanDold(p) {
+  if (!p || !('dold' in p || 'doldAnledning' in p)) return p;
+  const { dold, doldAnledning, ...rest } = p;
+  return rest;
+}
+
 /** Vid ihopslagning: behåll det mest informativa namnet (det med RAL/NCS-kod). */
 function bastaFargNamn(a, b) {
   if (!a) return b;
@@ -5016,6 +5038,7 @@ export default function App() {
   const [klartRuta, setKlartRuta] = useState(null); // { rader, serier, projekt, laddar, fel }
   const [visaProfil, setVisaProfil] = useState(false);
   const [visaSidebar, setVisaSidebar] = useState(false);
+  const [visaDolda, setVisaDolda] = useState(false);   // dolda produkter (arDold) i listorna
   const [sorteringsKolumn, setSorteringsKolumn] = useState(null);
   const [sorteringsRiktning, setSorteringsRiktning] = useState('asc');
   const [tema, setTema] = useState('ljust');
@@ -5536,6 +5559,11 @@ export default function App() {
     return false;
   };
   const sparaProdukter = async (lista) => {
+    // En dold produkt som fått saldo är intagen igen: markeringen tas bort.
+    if (lista.some(p => p?.dold && harSaldo(p))) {
+      lista = lista.map(p => (p?.dold && harSaldo(p) ? utanDold(p) : p));
+      setProdukter(lista);
+    }
     try { await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); } catch {}
     const s = lagerSync.current;
     if (!s.initierad || !tokenRef.current) return;
@@ -6389,7 +6417,8 @@ export default function App() {
         if (gammal.kategori !== formKategori.trim()) andringar.push({ falt: 'Kategori', fran: gammal.kategori, till: formKategori.trim() });
         if (gammal.minAntal !== minAntal) andringar.push({ falt: 'Varningsgräns', fran: String(gammal.minAntal), till: String(minAntal) });
         if (kapLogg.length > 0) andringar.push({ falt: 'Kapbitar', fran: '', till: kapLogg.join(' · ') });
-        const uppdaterad = { ...redigeraProdukt, namn: formNamn.trim(), artikel: formArtikel.trim(), antal: antalEfter, kategori: formKategori.trim(), minAntal, enhet, ...paketFalt, bild: formBild, farger: nyFarger, langder };
+        // Sparas en dold produkt via Redigera är den intagen igen (utanDold).
+        const uppdaterad = { ...utanDold(redigeraProdukt), namn: formNamn.trim(), artikel: formArtikel.trim(), antal: antalEfter, kategori: formKategori.trim(), minAntal, enhet, ...paketFalt, bild: formBild, farger: nyFarger, langder };
         nyLista = produkter.map(p => p.id === redigeraProdukt.id ? uppdaterad : p);
         if (valdProdukt?.id === redigeraProdukt.id) setValdProdukt(uppdaterad);
         if (andringar.length > 0 && token) {
@@ -6602,6 +6631,7 @@ export default function App() {
 
   const filtreradeLista = (arRitning || arAse60 || arSimulering || arSammanstallning || arLagerforslag || arPlanering) ? [] : (() => {
     const filtered = produkter.filter(p => {
+      if (!visaDolda && arDold(p)) return false;
       const matcherFlik = aktivFlik === 'Alla produkter' || p.kategori === aktivFlik;
       const matcherSok =
         p.namn.toLowerCase().includes(sok.toLowerCase()) ||
@@ -6626,8 +6656,10 @@ export default function App() {
   })();
 
   const lagLager = filtreradeLista.filter(p => p.antal <= p.minAntal).length;
+  const synligaProdukter = visaDolda ? produkter : produkter.filter(p => !arDold(p));
+  const antalDolda = produkter.filter(arDold).length;
   const raknaProdukter = (flik) =>
-    flik === 'Alla produkter' ? produkter.length : produkter.filter(p => p.kategori === flik).length;
+    flik === 'Alla produkter' ? synligaProdukter.length : synligaProdukter.filter(p => p.kategori === flik).length;
 
   if (kollarSession) return <View style={[styles.container, { backgroundColor: c.bg }]} />;
   if (!inloggad) return <TemaContext.Provider value={{ tema, c }}><LoginSkarm onLogin={loggaIn} /></TemaContext.Provider>;
@@ -7045,7 +7077,7 @@ export default function App() {
                     const flikKlart = valdKund.klart?.[aktivKundFlik];
                     const materialLista = valdKund.material?.[aktivKundFlik] || [];
                     const sokTraff = kundMaterialSok.trim()
-                      ? produkter.filter(p =>
+                      ? synligaProdukter.filter(p =>
                           (p.namn.toLowerCase().includes(kundMaterialSok.toLowerCase()) ||
                            (p.artikel || '').toLowerCase().includes(kundMaterialSok.toLowerCase())) &&
                           !materialLista.some(m => m.produktId === p.id)
@@ -7607,6 +7639,15 @@ export default function App() {
                     </TouchableOpacity>
                   </View>
                 )}
+                {antalDolda > 0 && (
+                  <TouchableOpacity
+                    style={[styles.sortKnapp, { backgroundColor: visaDolda ? '#2563eb' : c.input, borderColor: c.inputBorder }]}
+                    onPress={() => setVisaDolda(v => !v)}>
+                    <Text style={[styles.sortText, { color: visaDolda ? '#fff' : c.textMuted }]}>
+                      {visaDolda ? 'Dölj dolda' : `Dolda (${antalDolda})`}
+                    </Text>
+                  </TouchableOpacity>
+                )}
                 <TextInput
                   style={[styles.sokInput, { backgroundColor: c.sokInput, borderColor: c.inputBorder, color: c.text }, mobil && { width: 120, fontSize: 13 }]}
                   placeholder={mobil ? 'Sök...' : 'Sök produkt eller artikelnr...'}
@@ -7653,7 +7694,7 @@ export default function App() {
                     <TouchableOpacity style={[styles.kort, { backgroundColor: lavt ? c.varning : c.kort, borderColor: lavt ? c.varningBorder : c.kortBorder }]} onPress={() => setValdProdukt(item)} activeOpacity={0.8}>
                       <View style={styles.kortTopp}>
                         <View style={{ flex: 1 }}>
-                          <Text style={[styles.kortNamn, { color: c.textRubrik }]}>{item.namn}</Text>
+                          <Text style={[styles.kortNamn, { color: c.textRubrik }]}>{item.namn}{arDold(item) ? <Text style={{ color: c.textMuted, fontWeight: '400' }}>  (dold)</Text> : null}</Text>
                           <Text style={[styles.kortArtikel, { color: c.textMuted }]}>{item.artikel || '—'}</Text>
                         </View>
                         <View style={[styles.statusBadge, lavt ? styles.statusLavt : styles.statusOk]}>
@@ -7681,7 +7722,7 @@ export default function App() {
                 return (
                   <TouchableOpacity style={[styles.rad, { backgroundColor: lavt ? c.varning : (index % 2 === 0 ? c.radJamn : c.rad), borderBottomColor: lavt ? c.varningBorder : c.kortBorder }]} onPress={() => setValdProdukt(item)} activeOpacity={0.7}>
                     <Text style={[styles.radText, { flex: 1.2, color: c.textMuted }]}>{item.artikel || '—'}</Text>
-                    <Text style={[styles.radText, { flex: 3, fontWeight: '600', color: c.textRubrik }]}>{item.namn}</Text>
+                    <Text style={[styles.radText, { flex: 3, fontWeight: '600', color: c.textRubrik }]}>{item.namn}{arDold(item) ? <Text style={{ color: c.textMuted, fontWeight: '400' }}>  (dold — Redigera och spara tar in den igen)</Text> : null}</Text>
                     <Text style={[styles.radText, { flex: 2, color: c.text }]}>{item.kategori || '—'}</Text>
                     <Text style={[styles.radText, { flex: 1, textAlign: 'center', color: c.text }, lavt && styles.radAntalLavt]}>{item.antal}{item.enhet || 'st'}</Text>
                     <View style={{ flex: 1, alignItems: 'center' }}>
