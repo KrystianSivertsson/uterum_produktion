@@ -3300,15 +3300,6 @@ function LagerforslagVy({ kunder, produkter, c }) {
     return m;
   }, [produkter]);
 
-  // Lagersaldo i löpmeter för en artikel: packningar lagras redan i meter,
-  // profiler i stänger → antal × stocklängd (dimension, fallback 6000 mm).
-  const lagerMeterForArtikel = (artikel) => {
-    const p = produktByArtikel.get(String(artikel).trim());
-    if (!p || !p.antal) return null;
-    if (p.enhet === 'm') return p.antal;
-    return p.antal * (p.dimMm || 6000) / 1000;
-  };
-
   // Lagersaldo för en artikel i en viss färg (per-färg om produkten spårar
   // färger, annars totalt saldo — gäller färg-neutrala delar som packningar).
   const stockForArtikelFarg = (artikel, farg) => {
@@ -3323,6 +3314,37 @@ function LagerforslagVy({ kunder, produkter, c }) {
       return traffar.reduce((sum, f) => sum + (parseInt(f.antal) || 0), 0);
     }
     return p.antal;
+  };
+
+  // Färgvalet (Krystian 2026-12-07 "denna behöver sortera på färg också"):
+  // 'alla' = en räckviddskolumn per standardfärg; en vald färg visar bara den,
+  // med artikeln som tar slut först överst, och bara kundgrupperna i färgen.
+  const [valdFarg, setValdFarg] = React.useState('alla');
+  const fargKort = (f) => String(f || '').split('/')[0];
+
+  // Lagersaldo i löpmeter per standardfärg. Färgraderna räknas med sin egen
+  // längd (en kapbit är ingen hel stång), en ofärgad rad duger till alla färger
+  // (som kapavdraget, matcharFarg) och rullvara/packningar (enhet m) är
+  // färgneutrala. null = artikeln finns inte i lagerlistan alls. Finns den med
+  // saldo 0 blir det 0 — en tom profil stoppar bygget, den får inte hoppas över.
+  const lagerMeterPerFarg = (artikel) => {
+    const a = String(artikel).trim();
+    const prods = (produkter || []).filter(p => String(p.artikel || '').trim() === a);
+    if (!prods.length) return null;
+    const ut = Object.fromEntries(FORINSTALLDA_FARGER.map(f => [f, 0]));
+    const tillAlla = (meter) => { for (const f of FORINSTALLDA_FARGER) ut[f] += meter; };
+    for (const p of prods) {
+      const antal = parseInt(p.antal) || 0;
+      if (p.enhet === 'm') { tillAlla(antal); continue; }
+      const stang = stangLangdMm(p);
+      if (!(Array.isArray(p.farger) && p.farger.length)) { tillAlla(antal * stang / 1000); continue; }
+      for (const r of p.farger) {
+        const meter = (parseInt(r.antal) || 0) * (tillMm(r.langd) || stang) / 1000;
+        if (meter <= 0) continue;
+        for (const f of FORINSTALLDA_FARGER) if (matcharFarg(r.farg, f)) ut[f] += meter;
+      }
+    }
+    return ut;
   };
 
   const grupper = React.useMemo(() => {
@@ -3365,15 +3387,15 @@ function LagerforslagVy({ kunder, produkter, c }) {
       const flaskhals = medRackvidd.length ? Math.min(...medRackvidd.map(r => r.rackerTill)) : null;
       out.push({ ...g, rader, flaskhals });
     }
-    // Paketen i sin egen ordning (Bostandard → Vinter), inte bokstavsordning,
-    // och färgerna i standardfärgernas ordning.
+    // Sorterat på färg först (standardfärgernas ordning), sedan paketen i sin
+    // egen ordning (Bostandard → Vinter), inte bokstavsordning.
     const paketNr = (x) => { const i = PAKET_OPTIONS.indexOf(x); return i < 0 ? 99 : i; };
     const fargNr = (x) => { const i = FORINSTALLDA_FARGER.indexOf(x); return i < 0 ? 99 : i; };
     return out.sort((a, b) =>
-      paketNr(a.paket) - paketNr(b.paket)
-      || a.paket.localeCompare(b.paket, 'sv')
-      || fargNr(a.farg) - fargNr(b.farg)
-      || a.farg.localeCompare(b.farg, 'sv'));
+      fargNr(a.farg) - fargNr(b.farg)
+      || a.farg.localeCompare(b.farg, 'sv')
+      || paketNr(a.paket) - paketNr(b.paket)
+      || a.paket.localeCompare(b.paket, 'sv'));
   }, [kunder, produktByArtikel]);
 
   const fmt = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1)).replace('.', ',');
@@ -3386,6 +3408,21 @@ function LagerforslagVy({ kunder, produkter, c }) {
         "Räcker till" = lagersaldo ÷ medel per kund. Flaskhalsen (artikeln som tar slut först)
         avgör hur många kunder hela lagret räcker till.
       </Text>
+
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 12 }}>
+        <Text style={{ color: c.textMuted, fontSize: 12, marginRight: 4 }}>Färg:</Text>
+        {['alla', ...FORINSTALLDA_FARGER].map(f => {
+          const vald = valdFarg === f;
+          return (
+            <TouchableOpacity
+              key={f}
+              onPress={() => setValdFarg(f)}
+              style={{ paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14, borderWidth: 1, borderColor: vald ? '#2563eb' : c.kortBorder, backgroundColor: vald ? '#2563eb' : c.kort }}>
+              <Text style={{ fontSize: 12, fontWeight: '600', color: vald ? '#fff' : c.text }}>{f === 'alla' ? 'Alla färger' : fargKort(f)}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
 
       <View style={[styles.kort, { backgroundColor: c.kort, borderColor: c.kortBorder, marginBottom: 12, padding: 14 }]}>
         <Text style={{ color: c.textRubrik, fontWeight: '700', fontSize: 15, marginBottom: 2 }}>
@@ -3402,52 +3439,71 @@ function LagerforslagVy({ kunder, produkter, c }) {
       </View>
 
       {FORBRUKNING_ESTIMAT.system.map(sys => {
+        // Kolumnerna: alla tre standardfärgerna, eller bara den valda.
+        const farger = valdFarg === 'alla' ? FORINSTALLDA_FARGER : [valdFarg];
         const withRack = (list) => list.map(p => {
-          const lm = lagerMeterForArtikel(p.a);
-          return { ...p, lagerM: lm, racker: (lm != null && p.m > 0) ? Math.floor(lm / p.m) : null };
+          const perFarg = lagerMeterPerFarg(p.a);
+          const racker = {};
+          for (const f of FORINSTALLDA_FARGER) racker[f] = (perFarg && p.m > 0) ? Math.floor(perFarg[f] / p.m) : null;
+          return { ...p, racker };
         });
-        const prof = withRack(sys.profiler);
-        const pack = withRack(sys.packningar);
-        const medRack = [...prof, ...pack].filter(x => x.racker != null);
-        const flaskhals = medRack.length ? Math.min(...medRack.map(x => x.racker)) : null;
-        const flaskhalsArt = flaskhals != null ? medRack.find(x => x.racker === flaskhals) : null;
+        // En vald färg: artikeln som tar slut först överst ("—" sist).
+        const sortera = (list) => (valdFarg === 'alla' ? list
+          : [...list].sort((x, y) => (x.racker[valdFarg] ?? Infinity) - (y.racker[valdFarg] ?? Infinity)));
+        const prof = sortera(withRack(sys.profiler));
+        const pack = sortera(withRack(sys.packningar));
+        const alla = [...prof, ...pack];
+        const flaskhals = farger.map(f => {
+          const med = alla.filter(x => x.racker[f] != null);
+          const antal = med.length ? Math.min(...med.map(x => x.racker[f])) : null;
+          return { farg: f, antal, art: antal != null ? med.find(x => x.racker[f] === antal) : null };
+        });
+        const saknas = alla.filter(x => x.racker[FORINSTALLDA_FARGER[0]] == null);
         const sumProf = sys.profiler.reduce((s, p) => s + p.m, 0);
         const sumPack = sys.packningar.reduce((s, p) => s + p.m, 0);
+        const rackFarg = (n) => (n == null ? c.textMuted : (n < 3 ? '#ef4444' : '#16a34a'));
         const rad = (p) => (
           <View key={p.a} style={{ flexDirection: 'row', paddingVertical: 2, alignItems: 'center' }}>
             <Text style={{ width: 54, color: c.textMuted, fontSize: 12 }}>{p.a}</Text>
             <Text style={{ flex: 1, color: c.text, fontSize: 12 }} numberOfLines={1}>{p.n}</Text>
-            <Text style={{ width: 58, color: c.text, fontSize: 12, textAlign: 'right', fontWeight: '600' }}>{fmt(p.m)} m</Text>
-            <Text style={{ width: 66, fontSize: 12, textAlign: 'right', fontWeight: '700', color: p.racker == null ? c.textMuted : (p.racker < 3 ? '#ef4444' : '#16a34a') }}>
-              {p.racker == null ? '—' : `${p.racker} kund`}
-            </Text>
+            <Text style={{ width: 70, color: c.text, fontSize: 12, textAlign: 'right', fontWeight: '600' }}>{fmt(p.m)} m</Text>
+            {farger.map(f => (
+              <Text key={f} style={{ width: 76, fontSize: 12, textAlign: 'right', fontWeight: '700', color: rackFarg(p.racker[f]) }}>
+                {p.racker[f] == null ? '—' : `${p.racker[f]} kund`}
+              </Text>
+            ))}
           </View>
         );
         const kolHuvud = (
           <View style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: c.kortBorder, paddingBottom: 3, marginBottom: 3 }}>
             <Text style={{ width: 54, color: c.textMuted, fontSize: 10, fontWeight: '700' }}>ARTIKEL</Text>
             <Text style={{ flex: 1, color: c.textMuted, fontSize: 10, fontWeight: '700' }}></Text>
-            <Text style={{ width: 58, color: c.textMuted, fontSize: 10, fontWeight: '700', textAlign: 'right' }}>SNITT/KUND</Text>
-            <Text style={{ width: 66, color: c.textMuted, fontSize: 10, fontWeight: '700', textAlign: 'right' }}>RÄCKER TILL</Text>
+            <Text style={{ width: 70, color: c.textMuted, fontSize: 10, fontWeight: '700', textAlign: 'right' }}>SNITT/KUND</Text>
+            {farger.map(f => (
+              <Text key={f} style={{ width: 76, color: c.textMuted, fontSize: 10, fontWeight: '700', textAlign: 'right' }}>{fargKort(f).toUpperCase()}</Text>
+            ))}
           </View>
         );
         return (
           <View key={sys.namn} style={[styles.kort, { backgroundColor: c.kort, borderColor: c.kortBorder, marginBottom: 12, padding: 14 }]}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 6 }}>
               <Text style={{ color: c.textRubrik, fontWeight: '700', fontSize: 16 }}>{sys.namn}</Text>
-              {flaskhals != null ? (
-                <View style={{ backgroundColor: flaskhals < 3 ? '#fee2e2' : '#dcfce7', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 }}>
-                  <Text style={{ color: flaskhals < 3 ? '#ef4444' : '#16a34a', fontWeight: '700', fontSize: 13 }}>
-                    Lagret räcker till ~{flaskhals} kund{flaskhals === 1 ? '' : 'er'}
-                  </Text>
-                </View>
-              ) : (
-                <Text style={{ color: c.textMuted, fontSize: 11 }}>lagersaldo saknas för profilerna</Text>
-              )}
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                {flaskhals.map(({ farg, antal }) => (antal != null ? (
+                  <View key={farg} style={{ backgroundColor: antal < 3 ? '#fee2e2' : '#dcfce7', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 }}>
+                    <Text style={{ color: antal < 3 ? '#ef4444' : '#16a34a', fontWeight: '700', fontSize: 13 }}>
+                      {fargKort(farg)}: ~{antal} kund{antal === 1 ? '' : 'er'}
+                    </Text>
+                  </View>
+                ) : (
+                  <Text key={farg} style={{ color: c.textMuted, fontSize: 11 }}>{fargKort(farg)}: lagersaldo saknas</Text>
+                )))}
+              </View>
             </View>
             <Text style={{ color: c.textMuted, fontSize: 11, marginBottom: 8 }}>
               Snitt {fmt(FORBRUKNING_ESTIMAT.partierPerKund)} partier/kund · {fmt(sumProf)} m profil · {fmt(sumPack)} m packning · {sys.styck} st beslag per kund
-              {flaskhalsArt ? ` · flaskhals: ${flaskhalsArt.a} ${flaskhalsArt.n}` : ''}
+              {' · flaskhals: '}
+              {flaskhals.filter(x => x.art).map(x => `${fargKort(x.farg)} ${x.art.a} ${x.art.n}`).join(' · ') || '–'}
             </Text>
             {kolHuvud}
             <Text style={{ color: '#3b82f6', fontWeight: '700', fontSize: 12, marginTop: 2, marginBottom: 3 }}>Profiler (löpmeter) · {sys.profiler.length} st</Text>
@@ -3455,7 +3511,10 @@ function LagerforslagVy({ kunder, produkter, c }) {
             <Text style={{ color: '#3b82f6', fontWeight: '700', fontSize: 12, marginTop: 8, marginBottom: 3 }}>Packningar (löpmeter) · {sys.packningar.length} st</Text>
             {pack.map(rad)}
             <Text style={{ color: c.textMuted, fontSize: 10, marginTop: 8 }}>
-              "Räcker till" = lagersaldo ÷ snittförbrukning/kund (profiler: stänger × stocklängd; packningar: meter). Flaskhalsen — artikeln som tar slut först — avgör hur många kunder hela lagret räcker till. "—" = artikeln saknas i lagret.
+              "Räcker till" = lagersaldo i färgen ÷ snittförbrukning/kund, avrundat nedåt. Profiler: färgradernas stänger × längd (kapbitar med sin längd);
+              en ofärgad rad och packningar (meter) räknas till alla färger. Flaskhalsen — artikeln som tar slut först — avgör hur många kunder lagret
+              räcker till i färgen; en artikel med saldo 0 ger 0. "—" = artikeln finns inte i lagerlistan och räknas inte
+              {saknas.length ? ` (${saknas.map(x => x.a).join(', ')})` : ''}.
             </Text>
           </View>
         );
@@ -3465,7 +3524,7 @@ function LagerforslagVy({ kunder, produkter, c }) {
         <Text style={{ color: c.textMuted, fontSize: 13 }}>Inga kunder inlagda ännu.</Text>
       )}
 
-      {grupper.map(g => (
+      {grupper.filter(g => valdFarg === 'alla' || g.farg === valdFarg).map(g => (
         <View key={g.paket + g.farg} style={[styles.kort, { backgroundColor: c.kort, borderColor: c.kortBorder, marginBottom: 16, padding: 14 }]}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
             <View>
