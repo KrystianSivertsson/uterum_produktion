@@ -751,8 +751,15 @@ function titelForVy({ aktivFlik, valdKund, valdProdukt }) {
 // Ett ASE60-projekt visas som en kund i listan. Samma objekt behövs både när
 // man klickar i listan och när en /kunder/<kund>/-adress ska matchas mot datan.
 function kundFranAse60Projekt(proj, sparad) {
+  // Finns kunden redan i kunder.json (konfiguratorns AKTIVERA skapar raden med
+  // eget id och ase60ProjectId = projektet) är det DEN raden kundkortet ska
+  // visa och spara till. Med projektets id skapade första sparningen (t.ex. ett
+  // paketbyte) en andra rad som ingen vy sedan läste — valet "försvann", och
+  // planering/logg följde inte med in i kortet. Projektets egna uppgifter
+  // (namn, färg, mått) går före som förut.
   return {
-    id: proj.id, namn: proj.name, farg: proj.color, ase60ProjectId: proj.id,
+    ...(sparad || {}),
+    id: sparad?.id || proj.id, namn: proj.name, farg: proj.color, ase60ProjectId: proj.id,
     matt: proj.units?.map(u => ({ widthMm: u.widthMm, heightMm: u.heightMm, leaves: u.leaves })) || [],
     // alla glasmått (tak + partier) från konfiguratorns AKTIVERA — se exporteraGlasmatt
     glas: sparad?.glas || [],
@@ -2794,8 +2801,11 @@ function LaggTillPaTavlanModal({ valjbara, c, tema, mobil, sparar, onStang, onLa
 function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOppnaKund }) {
   const { tema } = React.useContext(TemaContext) || {};
   const [sok, setSok] = React.useState('');
-  // Klara kunder göms som standard — tavlan ska visa det som ligger kvar.
-  const [visaKlara, setVisaKlara] = React.useState(false);
+  // Vilka rader tavlan visar. 'aktiva' (standard) = det som ligger kvar, klara
+  // göms. Nyckeltalsrutorna väljer sin egen hink — tryck på Klara och se just
+  // de klara, tryck igen och tavlan är tillbaka. 'alla' = "Visa klara"/Kunder.
+  const [urval, setUrval] = React.useState('aktiva');
+  const valjUrval = (u) => setUrval(nu => (nu === u ? 'aktiva' : u));
   const [visaLaggTill, setVisaLaggTill] = React.useState(false);
   // Sorteringsval (leveransdatum som förr). Rader utan datum läggs sist —
   // annars hamnar tomma fält först och skymmer det som faktiskt är planerat.
@@ -2841,13 +2851,35 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
     () => lista.filter(k => !arPlanerad(k)).sort((a, b) => (a.namn || '').localeCompare(b.namn || '', 'sv')),
     [lista]);
 
+  // Ett moment räknas som avrapporterat även när det bockats av på kundkortet
+  // (där dras materialet från lagret) — annars hade planeringen visat 0/4 för en
+  // kund som verkstaden redan kört färdigt.
+  // Måste stå FÖRE rader: useMemo-funktionen körs direkt, och "Minst klart
+  // först" kraschade tavlan när antalKlara låg längre ner (const före init).
+  const momentStatus = (rad, moment) => {
+    const p = rad.planering?.moment?.[moment];
+    if (p?.klar) return { klar: true, av: p.av, tid: p.tid, kalla: 'planering' };
+    const k = rad.klart?.[moment];
+    if (k) return { klar: true, av: k.av, tid: k.tid, kalla: 'kundkort' };
+    return { klar: false };
+  };
+  const antalKlara = (rad) => PLANERING_MOMENT.filter(f => momentStatus(rad, f).klar).length;
+  const nivaFor = (rad) => planeringStatus(rad.planering?.klartDatum, antalKlara(rad), PLANERING_MOMENT.length).niva;
+
   const rader = React.useMemo(() => {
     const q = sok.trim().toLowerCase();
     // En kund där ALLA moment är avbockade är färdigproducerad och hör inte
-    // hemma på produktionstavlan längre. Den göms bara — "Visa klara" tar fram
-    // den igen, inget raderas.
+    // hemma på produktionstavlan längre. Den göms bara — Klara-rutan eller
+    // "Visa klara" tar fram den igen, inget raderas.
+    const iUrval = (k) => {
+      if (urval === 'alla') return true;
+      if (urval === 'klara') return arKlar(k);
+      if (urval === 'sena') return nivaFor(k) === 'sen';
+      if (urval === 'snart') return nivaFor(k) === 'snart';
+      return !arKlar(k);
+    };
     return planerade
-      .filter(k => visaKlara || !arKlar(k))
+      .filter(iUrval)
       .filter(k => !q || (k.namn || '').toLowerCase().includes(q))
       // Vald sortering styr ordningen (leveransdatum som default — datumet
       // kunden är lovad). Lika värden sorteras på namn så ordningen inte
@@ -2866,19 +2898,7 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
         if (!db) return -1;
         return da !== db ? (da < db ? -1 : 1) : namn();
       });
-  }, [planerade, sok, visaKlara, sortering]);
-
-  // Ett moment räknas som avrapporterat även när det bockats av på kundkortet
-  // (där dras materialet från lagret) — annars hade planeringen visat 0/4 för en
-  // kund som verkstaden redan kört färdigt.
-  const momentStatus = (rad, moment) => {
-    const p = rad.planering?.moment?.[moment];
-    if (p?.klar) return { klar: true, av: p.av, tid: p.tid, kalla: 'planering' };
-    const k = rad.klart?.[moment];
-    if (k) return { klar: true, av: k.av, tid: k.tid, kalla: 'kundkort' };
-    return { klar: false };
-  };
-  const antalKlara = (rad) => PLANERING_MOMENT.filter(f => momentStatus(rad, f).klar).length;
+  }, [planerade, sok, urval, sortering]);
 
   // Returnerar om det gick vägen, så att den som lägger till en kund kan stänga
   // väljaren först när servern svarat (och annars låta felrutan synas).
@@ -2940,16 +2960,39 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
   const KOL = { kund: 200, datum: 132, moment: 108, framsteg: 104, status: 140, info: 200 };
   const tabellBredd = KOL.kund + KOL.datum * 3 + KOL.moment * PLANERING_MOMENT.length + KOL.framsteg + KOL.status + KOL.info;
   // Nyckeltalen räknas på ALLA planerade kunder, inte på raderna som råkar synas:
-  // sökrutan och "Visa klara" ska inte kunna flytta siffrorna, då gick de inte
+  // sökrutan och urvalet ska inte kunna flytta siffrorna, då gick de inte
   // att lita på som lägesbild (och Klara hade alltid visat 0 när klara göms).
   // Varje planerad kund hamnar i exakt en hink — klar / sen / snart / på tid —
   // så Kunder är summan de tre andra räknas ur.
   const summering = React.useMemo(() => ({
     kunder: planerade.length,
-    sena: planerade.filter(r => planeringStatus(r.planering?.klartDatum, antalKlara(r), PLANERING_MOMENT.length).niva === 'sen').length,
-    snart: planerade.filter(r => planeringStatus(r.planering?.klartDatum, antalKlara(r), PLANERING_MOMENT.length).niva === 'snart').length,
+    sena: planerade.filter(r => nivaFor(r) === 'sen').length,
+    snart: planerade.filter(r => nivaFor(r) === 'snart').length,
     klara: planerade.filter(arKlar).length,
   }), [planerade]);
+
+  // Nyckeltalsruta som går att trycka på: visar bara sin hink på tavlan.
+  // Vald ruta tonas i sin färg; samma tryck igen går tillbaka till tavlan.
+  // (Funktion, inte komponent — en komponent definierad här remountas varje
+  // omritning.)
+  const nyckeltal = (id, etikett, varde, farg, ram) => {
+    const vald = urval === id;
+    return (
+      <TouchableOpacity key={id} onPress={() => valjUrval(id)}
+        accessibilityRole="button" accessibilityState={{ selected: vald }}
+        style={[styles.kort, {
+          backgroundColor: vald ? `${farg}22` : c.kort,
+          borderColor: vald ? farg : ram,
+          paddingVertical: 8, paddingHorizontal: 12,
+        }]}>
+        <Text style={{ color: vald ? farg : c.textMuted, fontSize: 11, fontWeight: vald ? '700' : '400' }}>
+          {vald ? '▸ ' : ''}{etikett}
+        </Text>
+        <Text style={{ color: id === 'alla' ? (vald ? farg : c.textRubrik) : farg, fontSize: 18, fontWeight: '700' }}>{varde}</Text>
+      </TouchableOpacity>
+    );
+  };
+  const URVAL_TEXT = { klara: 'klara', sena: 'försenade', snart: `klart inom ${PLANERING_VARNING_DAGAR} dagar` };
   // Länkfärg: samma blå som "← Tillbaka till kunder", ljusare i mörkt tema där
   // den annars försvinner mot de tonade radbakgrunderna.
   const lankFarg = tema === 'mörkt' ? '#93c5fd' : '#2563eb';
@@ -2994,26 +3037,14 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
       <Text style={[styles.kategoriRubrik, { color: c.textRubrik, marginBottom: 4 }]}>📅 Planering</Text>
       <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 12 }}>
         Kunder med leveransdatum ligger på tavlan — sätt datum, bocka av momenten allt eftersom,
-        och när allt är klart faller kunden av.
+        och när allt är klart faller kunden av. Tryck på en ruta (t.ex. Klara) för att se just de kunderna.
       </Text>
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12, alignItems: 'center' }}>
-        <View style={[styles.kort, { backgroundColor: c.kort, borderColor: c.kortBorder, paddingVertical: 8, paddingHorizontal: 12 }]}>
-          <Text style={{ color: c.textMuted, fontSize: 11 }}>Kunder</Text>
-          <Text style={{ color: c.textRubrik, fontSize: 18, fontWeight: '700' }}>{summering.kunder}</Text>
-        </View>
-        <View style={[styles.kort, { backgroundColor: c.kort, borderColor: '#ef4444', paddingVertical: 8, paddingHorizontal: 12 }]}>
-          <Text style={{ color: c.textMuted, fontSize: 11 }}>Försenade</Text>
-          <Text style={{ color: '#ef4444', fontSize: 18, fontWeight: '700' }}>{summering.sena}</Text>
-        </View>
-        <View style={[styles.kort, { backgroundColor: c.kort, borderColor: '#f59e0b', paddingVertical: 8, paddingHorizontal: 12 }]}>
-          <Text style={{ color: c.textMuted, fontSize: 11 }}>Inom {PLANERING_VARNING_DAGAR} dagar</Text>
-          <Text style={{ color: '#f59e0b', fontSize: 18, fontWeight: '700' }}>{summering.snart}</Text>
-        </View>
-        <View style={[styles.kort, { backgroundColor: c.kort, borderColor: '#16a34a', paddingVertical: 8, paddingHorizontal: 12 }]}>
-          <Text style={{ color: c.textMuted, fontSize: 11 }}>Klara</Text>
-          <Text style={{ color: '#16a34a', fontSize: 18, fontWeight: '700' }}>{summering.klara}</Text>
-        </View>
+        {nyckeltal('alla', 'Kunder', summering.kunder, '#2563eb', c.kortBorder)}
+        {nyckeltal('sena', 'Försenade', summering.sena, '#ef4444', '#ef4444')}
+        {nyckeltal('snart', `Inom ${PLANERING_VARNING_DAGAR} dagar`, summering.snart, '#f59e0b', '#f59e0b')}
+        {nyckeltal('klara', 'Klara', summering.klara, '#16a34a', '#16a34a')}
         {/* Enda vägen in på tavlan: en kund utan leveransdatum syns inte, så
             utan väljaren hade tavlan stått tom och aldrig gått att fylla. */}
         <TouchableOpacity
@@ -3022,10 +3053,10 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
           <Text style={{ color: '#fff', fontSize: 13, fontWeight: '700' }}>+ Lägg till kund</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => setVisaKlara(v => !v)}
-          style={[styles.kort, { backgroundColor: visaKlara ? '#16a34a22' : c.kort, borderColor: visaKlara ? '#16a34a' : c.kortBorder, paddingVertical: 8, paddingHorizontal: 12, justifyContent: 'center' }]}>
-          <Text style={{ color: visaKlara ? '#16a34a' : c.textMuted, fontSize: 12, fontWeight: '600' }}>
-            {visaKlara ? '✓ Visar klara' : 'Visa klara'}
+          onPress={() => valjUrval('alla')}
+          style={[styles.kort, { backgroundColor: urval === 'alla' ? '#16a34a22' : c.kort, borderColor: urval === 'alla' ? '#16a34a' : c.kortBorder, paddingVertical: 8, paddingHorizontal: 12, justifyContent: 'center' }]}>
+          <Text style={{ color: urval === 'alla' ? '#16a34a' : c.textMuted, fontSize: 12, fontWeight: '600' }}>
+            {urval === 'alla' ? '✓ Visar klara' : 'Visa klara'}
           </Text>
         </TouchableOpacity>
         <TextInput
@@ -3066,15 +3097,21 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
             ? 'Ingen planerad kund matchar sökningen.'
             : planerade.length === 0
               ? 'Tavlan är tom — ingen kund har något leveransdatum ännu.\nTryck "+ Lägg till kund", välj kund och sätt leveransdatumet, så dyker raden upp här.'
-              : 'Alla planerade kunder är klara. Tryck "Visa klara" för att se dem.'}
+              : urval === 'klara' ? 'Ingen planerad kund är klar ännu.'
+                : urval === 'sena' ? 'Ingen kund är försenad.'
+                  : urval === 'snart' ? `Ingen kund ska vara klar inom ${PLANERING_VARNING_DAGAR} dagar.`
+                    : 'Alla planerade kunder är klara. Tryck på Klara för att se dem.'}
         </Text>
       )}
 
-      {/* Sökrutan och "Visa klara" ändrar vad som syns men inte nyckeltalen —
-          säg därför rakt ut hur många rader listan är nere på just nu. */}
-      {rader.length > 0 && rader.length !== planerade.length && (
+      {/* Sökrutan och urvalet ändrar vad som syns men inte nyckeltalen —
+          säg därför rakt ut hur många rader listan är nere på just nu, och
+          vilken ruta som filtrerar. */}
+      {rader.length > 0 && (rader.length !== planerade.length || URVAL_TEXT[urval]) && (
         <Text style={{ color: c.textMuted, fontSize: 12, marginBottom: 6 }}>
-          Visar {rader.length} av {planerade.length} planerade kunder.
+          {URVAL_TEXT[urval]
+            ? `Visar bara ${URVAL_TEXT[urval]}: ${rader.length} av ${planerade.length} planerade kunder — tryck på rutan igen för att visa tavlan som vanligt.`
+            : `Visar ${rader.length} av ${planerade.length} planerade kunder.`}
         </Text>
       )}
 
@@ -6850,6 +6887,40 @@ export default function App() {
                       {valdKund.aktiverad !== false ? 'Aktiverad' : 'Ej aktiverad'}
                     </Text>
                   </TouchableOpacity>
+                  {/* Planeringens läge — samma avbockningar som tavlan (på
+                      tavlan eller avrapporterat här), så att en färdig kund
+                      syns som färdig när man klickar in från tavlan. Bara
+                      visning; momenten bockas av på tavlan. */}
+                  {(() => {
+                    const pl = valdKund.planering || {};
+                    const status = PLANERING_MOMENT.map(f => {
+                      const m = pl.moment?.[f]?.klar ? pl.moment[f] : valdKund.klart?.[f];
+                      return { f, klar: !!m, tid: m?.tid };
+                    });
+                    if (!pl.leveransDatum && !status.some(s => s.klar)) return null;
+                    const antal = status.filter(s => s.klar).length;
+                    const allaKlara = antal === PLANERING_MOMENT.length;
+                    const senast = status.map(s => s.tid || '').sort().pop();
+                    return (
+                      <View style={[styles.kort, { backgroundColor: allaKlara ? '#16a34a14' : c.kort, borderColor: allaKlara ? '#16a34a' : c.kortBorder, marginBottom: 16, padding: 14 }]}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+                          <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: '700', letterSpacing: 0.5 }}>PLANERING</Text>
+                          <Text style={{ color: allaKlara ? '#16a34a' : c.text, fontSize: 13, fontWeight: '700' }}>
+                            {allaKlara ? `✓ Klar${senast ? ` ${kortDatum(senast)}` : ''}` : `${antal}/${PLANERING_MOMENT.length} klart`}
+                          </Text>
+                          {!!pl.leveransDatum && <Text style={{ color: c.textMuted, fontSize: 12 }}>· leverans {pl.leveransDatum}</Text>}
+                        </View>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                          {status.map(({ f, klar }) => (
+                            <View key={f} style={{ paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1,
+                              backgroundColor: klar ? '#dcfce7' : c.input, borderColor: klar ? '#16a34a' : c.inputBorder }}>
+                              <Text style={{ color: klar ? '#15803d' : c.textMuted, fontSize: 11, fontWeight: '600' }}>{klar ? '✓' : '○'} {f}</Text>
+                            </View>
+                          ))}
+                        </View>
+                      </View>
+                    );
+                  })()}
                   {/* Samma info-text som på planeringstavlan — redigerbar här
                       också. Sparas via planerings-endpointen: PUT /api/kunder/:id
                       tar bara emot namn/färg/mått/paket och hade tappat den. */}
