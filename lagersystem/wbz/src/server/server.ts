@@ -384,7 +384,17 @@ export async function startaServer(system: System, port = 5190, val: ServerVal =
 
   // ── HTTP ───────────────────────────────────────────────────────────────
   // En packad kropp (Content-Encoding: gzip, se src/hmi/packa.ts) packas upp här; maxByte gäller den uppackade.
-  // Gränssnittet packar filerna eftersom nginx framför UterumLager (lagersystemet) nekar kroppar över ~1 MB.
+  // Gränssnittet packar filerna eftersom nginx framför UterumLager (lagersystemet) nekar kroppar över 1 MB.
+  // Större filer kommer i bitar till /api/del och anropet självt utan kropp med X-Delar: <id>:<antal>; bitarna
+  // sparas här en stund (DEL_TID_MS) med ett tak i byte, och lasKropp sätter ihop dem.
+  const DEL_TID_MS = 10 * 60 * 1000;
+  const DEL_TAK_BYTE = 64 * 1024 * 1024;
+  const DEL_MAX_PER_FIL = 21 * 1024 * 1024;
+  const bitar = new Map<string, { delar: Buffer[]; byte: number; tid: number }>();
+  const rensaBitar = () => {
+    const nu = Date.now();
+    for (const [id, b] of bitar) if (nu - b.tid > DEL_TID_MS) bitar.delete(id);
+  };
   const lasKropp = (req: http.IncomingMessage, maxByte = 20 * 1024 * 1024): Promise<Buffer> =>
     new Promise((klar, fel) => {
       const delar: Buffer[] = [];
@@ -399,12 +409,47 @@ export async function startaServer(system: System, port = 5190, val: ServerVal =
         delar.push(d);
       });
       req.on('end', () => {
-        const kropp = Buffer.concat(delar);
-        if (String(req.headers['content-encoding'] ?? '').toLowerCase() !== 'gzip') return klar(kropp);
+        let kropp = Buffer.concat(delar);
+        const delHuvud = req.headers['x-delar'];
+        if (typeof delHuvud === 'string' && delHuvud) {
+          const m = /^([A-Za-z0-9-]{8,64}):(\d{1,4})$/.exec(delHuvud);
+          const b = m ? bitar.get(m[1]) : undefined;
+          if (m) bitar.delete(m[1]);
+          const antal = m ? Number(m[2]) : 0;
+          let hel = !!b && antal > 0 && b.delar.length === antal;
+          for (let i = 0; hel && i < antal; i++) if (!b!.delar[i]) hel = false;
+          if (!hel) return fel(new Error('filen kom inte fram hel (bitar saknas): ladda upp den igen'));
+          kropp = Buffer.concat(b!.delar);
+        }
+        if (String(req.headers['content-encoding'] ?? '').toLowerCase() !== 'gzip') {
+          return kropp.length > maxByte ? fel(new Error('för stor kropp')) : klar(kropp);
+        }
         zlib.gunzip(kropp, { maxOutputLength: maxByte }, (e, ut) => (e ? fel(new Error(`kunde inte packa upp filen: ${e.message}`)) : klar(ut)));
       });
       req.on('error', fel);
     });
+  const taEmotBit = async (req: http.IncomingMessage, url: URL): Promise<{ kod: number; svar: { ok: boolean; fel?: string } }> => {
+    const id = url.searchParams.get('id') ?? '';
+    const n = Number(url.searchParams.get('n'));
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(id) || !Number.isInteger(n) || n < 0 || n > 999) return { kod: 400, svar: { ok: false, fel: 'ogiltig bit' } };
+    if (req.headers['content-encoding']) return { kod: 400, svar: { ok: false, fel: 'bitar skickas opackade' } };
+    const bit = await lasKropp(req, 1024 * 1024);
+    rensaBitar();
+    let b = bitar.get(id);
+    let totalt = 0;
+    for (const x of bitar.values()) totalt += x.byte;
+    const forut = b?.delar[n]?.length ?? 0;
+    if (totalt - forut + bit.length > DEL_TAK_BYTE) return { kod: 503, svar: { ok: false, fel: 'servern tar emot för många filer just nu: försök igen om en stund' } };
+    if ((b?.byte ?? 0) - forut + bit.length > DEL_MAX_PER_FIL) return { kod: 413, svar: { ok: false, fel: 'filen är för stor (högst 20 MB)' } };
+    if (!b) {
+      b = { delar: [], byte: 0, tid: Date.now() };
+      bitar.set(id, b);
+    }
+    b.delar[n] = bit;
+    b.byte += bit.length - forut;
+    b.tid = Date.now();
+    return { kod: 200, svar: { ok: true } };
+  };
 
   const json = (res: http.ServerResponse, kod: number, data: unknown) => {
     const text = JSON.stringify(data);
@@ -452,6 +497,10 @@ export async function startaServer(system: System, port = 5190, val: ServerVal =
         if (req.method === 'GET' && url.pathname === '/api/ogonblick') {
           const medIo = url.searchParams.get('io') === '1' || url.searchParams.get('io') === 'true';
           return json(res, 200, ogonblick(medIo));
+        }
+        if (req.method === 'POST' && url.pathname === '/api/del') {
+          const { kod, svar } = await taEmotBit(req, url);
+          return json(res, kod, svar);
         }
         if (req.method === 'GET' && url.pathname === '/api/struktur') return json(res, 200, system.struktur());
         if (req.method === 'GET' && url.pathname === '/api/status') return json(res, 200, status());

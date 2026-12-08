@@ -1766,15 +1766,22 @@ app.get('/api/pdf/:fil', authMiddleware, (req, res) => {
 // Tvillingen och den egna styrningen (källan är homag-styrning på Krystians dator, kopieras hit med
 // homag-styrning/scripts/till-lagersystem.mjs) ligger i lagersystem/wbz och är en egen Node-server: TypeScript som
 // Node kör direkt (type stripping; flaggan sätts på Node 22). Den startas först när någon öppnar /wbz, kör med låg
-// prioritet (nice 10) och bara på 127.0.0.1, och stängs efter WBZ_TOMGANG_MIN minuter utan anrop och utan öppen vy.
+// prioritet (nice 10) och bara på 127.0.0.1, och står sedan kvar som på Krystians dator (samma maskin när vyn öppnas
+// igen). WBZ_TOMGANG_MIN=<minuter> stänger den efter så lång tid utan anrop och utan öppen vy (110 MB i vila 2026-12-08).
 // Lagret proxar /wbz/* dit, HTTP och WebSocket (/wbz/ws). Kraschar simuleringen påverkas inte lagret.
 // Inloggning: lagrets token. Ramen öppnas med ?token= och får kakan lager_wbz, som följer med resten av anropen.
 // /wbz/kundfil/btl|step/<projekt>/<id> lämnar kundkortets filer direkt till simuleringen (ingen uppladdning genom
-// nginx, som nekar kroppar över ~1 MB; simuleringens egna uppladdningar packas med gzip av samma skäl).
+// nginx, som nekar kroppar över 1 MB; simuleringens egna uppladdningar packas med gzip och går i bitar av samma skäl).
+// 3D-modellerna (HOMAG:s delar ur maskinkopian, homag-styrning/dist/modeller) är inte med i git (repot är publikt).
+// De laddas upp en gång med homag-styrning/scripts/modeller-till-lagret.mjs (PUT /wbz/modeller/<namn>) och sparas i
+// data/wbz-modeller/<sha256>.<ändelse>. Lagret tar bara emot en fil vars storlek och sha256 stämmer med
+// wbz/modeller.json (namn + summor, inga modeller), så ingen inloggning behövs för att ladda upp; att se dem kräver
+// inloggning som resten av /wbz. Saknas en modell ritar 3D-vyn en låda i stället, som förut.
 const { spawn } = require('child_process');
 const WBZ_DIR = process.env.WBZ_DIR || path.join(__dirname, 'wbz');
+const WBZ_MODELL_DIR = path.join(DATA_DIR, 'wbz-modeller');
 const WBZ_PORT = Number(process.env.WBZ_PORT || 3029);
-const WBZ_TOMGANG_MS = Number(process.env.WBZ_TOMGANG_MIN || 20) * 60 * 1000;
+const WBZ_TOMGANG_MS = Number(process.env.WBZ_TOMGANG_MIN || 0) * 60 * 1000;
 const WBZ_MINNE_MB = Number(process.env.WBZ_MINNE_MB || 1536);
 const WBZ_KAKA = 'lager_wbz';
 const wbz = { process: null, extern: false, start: null, senast: 0, oppnaWs: 0, logg: [] };
@@ -1833,9 +1840,9 @@ function wbzStarta() {
   return wbz.start;
 }
 
-// Tomgång: stäng simuleringen när ingen använt den på WBZ_TOMGANG_MIN minuter och ingen vy är öppen.
+// Tomgång (bara med WBZ_TOMGANG_MIN): stäng simuleringen när ingen använt den så länge och ingen vy är öppen.
 setInterval(() => {
-  if (wbz.process && !wbz.start && wbz.oppnaWs === 0 && Date.now() - wbz.senast > WBZ_TOMGANG_MS) {
+  if (WBZ_TOMGANG_MS > 0 && wbz.process && !wbz.start && wbz.oppnaWs === 0 && Date.now() - wbz.senast > WBZ_TOMGANG_MS) {
     wbzLoggRad('[lager] stänger WBZ-simuleringen (tomgång)');
     wbz.process.kill();
   }
@@ -1869,10 +1876,51 @@ function wbzSida(titel, text, logg = []) {
     `</body></html>`;
 }
 
+// 3D-modellerna (se överst i avsnittet): wbz/modeller.json säger vilka filer som hör till den här versionen.
+function wbzModellPost(namn) {
+  const lista = readJSON(path.join(WBZ_DIR, 'modeller.json'), {});
+  const p = Object.prototype.hasOwnProperty.call(lista, namn) ? lista[namn] : null;
+  if (!p || !/^[0-9a-f]{64}$/.test(String(p.sha256)) || !Number.isInteger(p.byte)) return null;
+  return { ...p, fil: path.join(WBZ_MODELL_DIR, `${p.sha256}${path.extname(namn).toLowerCase()}`) };
+}
+
+function wbzTaEmotModell(req, res, namn) {
+  const p = wbzModellPost(namn);
+  if (!p) return res.status(404).json({ ok: false, fel: `${namn} hör inte till WBZ-simuleringens modeller (wbz/modeller.json)` });
+  const delar = [];
+  let n = 0;
+  let for_stor = false;
+  req.on('data', (d) => {
+    n += d.length;
+    if (n > p.byte) { for_stor = true; return; }
+    delar.push(d);
+  });
+  req.on('end', () => {
+    const kropp = Buffer.concat(delar);
+    const summa = crypto.createHash('sha256').update(kropp).digest('hex');
+    if (for_stor || kropp.length !== p.byte || summa !== p.sha256) {
+      return res.status(422).json({ ok: false, fel: `${namn} stämmer inte med wbz/modeller.json (storlek eller sha256)` });
+    }
+    try {
+      fs.mkdirSync(WBZ_MODELL_DIR, { recursive: true });
+      const tmp = `${p.fil}.${process.pid}.tmp`;
+      fs.writeFileSync(tmp, kropp);
+      fs.renameSync(tmp, p.fil);
+    } catch (e) {
+      return res.status(500).json({ ok: false, fel: e.message });
+    }
+    res.json({ ok: true, namn, byte: p.byte });
+  });
+  req.on('error', () => {});
+}
+
 async function wbzMellanled(req, res) {
   const url = new URL(req.url, 'http://lokal');
   // /wbz utan snedstreck: relativa adresser i gränssnittet kräver /wbz/.
   if (url.pathname === '/' && !req.originalUrl.split('?')[0].endsWith('/')) return res.redirect(302, `wbz/${url.search}`);
+
+  const modell = url.pathname.match(/^\/modeller\/([a-z0-9][a-z0-9.-]*\.(?:glb|json))$/);
+  if (modell && req.method === 'PUT') return wbzTaEmotModell(req, res, modell[1]);
 
   const tokenIUrl = url.searchParams.get('token');
   const inloggad = wbzInloggad(req, tokenIUrl);
@@ -1895,6 +1943,16 @@ async function wbzMellanled(req, res) {
     res.setHeader('Content-Type', 'application/octet-stream');
     res.setHeader('Cache-Control', 'no-store');
     return res.sendFile(path.resolve(fil.filePath));
+  }
+
+  if (modell && (req.method === 'GET' || req.method === 'HEAD')) {
+    const p = wbzModellPost(modell[1]);
+    if (p && fs.existsSync(p.fil)) {
+      res.setHeader('Content-Type', modell[1].endsWith('.json') ? 'application/json; charset=utf-8' : 'model/gltf-binary');
+      res.setHeader('Cache-Control', 'no-cache');
+      return res.sendFile(p.fil);
+    }
+    // inte uppladdad: simuleringen svarar 404 och 3D-vyn ritar en låda
   }
 
   try {

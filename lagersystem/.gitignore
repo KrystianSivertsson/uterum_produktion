@@ -51,6 +51,7 @@ data/btl.json
 data/btl/
 data/step.json
 data/step/
+data/wbz-modeller/
 data/stampling.json
 
 # typescript
