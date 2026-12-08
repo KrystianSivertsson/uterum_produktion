@@ -1907,10 +1907,11 @@ async function wbzMellanled(req, res) {
   const huvuden = { ...req.headers, host: `127.0.0.1:${WBZ_PORT}` };
   delete huvuden.cookie;
   delete huvuden.authorization;
-  // STEP-planeringen av ett helt uterum tar närmare en minut, och nginx ger upp efter 60 s tystnad. För de anropen
-  // (svaret är alltid JSON som gränssnittet läser med .json() och prövar på .ok) skickar lagret efter 20 s rubrikerna
-  // och sedan ett blanksteg var 20:e s tills svaret kommer; blanksteg före JSON är tillåtet.
-  const vantaJson = req.method === 'POST' && /^\/api\/step(\/3d)?$/.test(url.pathname);
+  // Planeringen tar en dryg minut för ett helt uterum (takstolsfilen 88 kB: 62 s lokalt i /api/simulera, STEP 45 s),
+  // och nginx ger upp efter 60 s tystnad (504, en HTML-sida som gränssnittet inte kan läsa). Alla POST /api/* svarar
+  // med JSON som gränssnittet läser med .json() och prövar på .ok, så lagret skickar efter 20 s rubrikerna och sedan
+  // ett blanksteg var 20:e s tills svaret kommer; blanksteg före JSON är tillåtet.
+  const vantaJson = req.method === 'POST' && url.pathname.startsWith('/api/');
   let hallVid = null;
   let tick = null;
   const slutaHalla = () => { clearTimeout(hallVid); clearInterval(tick); };
