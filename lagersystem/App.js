@@ -25,9 +25,9 @@ const API = typeof window !== 'undefined'
 const ASE60_URL = typeof window !== 'undefined'
   ? `${window.location.origin}/ase60/`
   : 'https://three.nordiska.io/ase60/';
-// SIMULERING_URL definieras efter BAS nedan (behöver bas-prefixet /UterumLager
-// i prod, eftersom /simulator INTE är nginx-proxad — den nås via appens egen
-// proxade väg /UterumLager/simulator/).
+// Simuleringsfliken visar den nya editorn/simulatorn (3d-simulator, Editor 2.0),
+// se SimuleringVy nedan. Den gamla inbäddade kopian (lagersystem/simulator,
+// {BAS}/simulator/) används inte längre av appen.
 
 function urlBase64ToUint8Array(base64String) {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -607,15 +607,6 @@ function harledBas() {
 }
 const BAS = harledBas();
 
-// SBZ151 3D-simulatorn serveras av lagersystem-servern på {BAS}/simulator. I
-// prod är /simulator INTE nginx-proxad (fångas av en annan app), men
-// /UterumLager/* rutas till uterum-lager-servern och nginx strippar prefixet →
-// serverns /simulator-route svarar. Lokalt (BAS='') blir det origin/simulator/.
-// Simulatorns egna fetch:ar är relativa så de följer med under samma prefix.
-const SIMULERING_URL = typeof window !== 'undefined'
-  ? `${window.location.origin}${BAS}/simulator/?embed=true&controls=1`
-  : 'https://three.nordiska.io/UterumLager/simulator/?embed=true&controls=1';
-
 // ─── Öppna i editor ───────────────────────────────────────────────────────
 // Kundkortets ECW/AUF öppnas i 3d-simulatorns editor (redigera, postprocessa,
 // simulera) i ett eget fönster. Filen hämtas HÄR med inloggningen och lämnas
@@ -689,6 +680,46 @@ function oppnaIEditor(filUrl, filename, token) {
         : `Editorn svarar inte på ${adress.origin}.\nStarta den på den här datorn (3d-simulator: npm run server:krystian) och försök igen.`);
     }, 20000);
     setTimeout(() => { if (!klar) stada(); }, 120000);
+  });
+}
+
+// ─── Simulering ────────────────────────────────────────────────────────────
+// Fliken Simulering visar den nya editorn/simulatorn (Editor 2.0, ?ui=2) i en
+// ram: samma editor och samma inloggning som "Öppna i editor". Lagret hämtar ett
+// engångsintyg (GET /api/editor-intyg); editorn tar emot det, sätter sin
+// sessionskaka och laddar om sig utan intyget. Ett nytt intyg hämtas varje gång
+// fliken öppnas. Editorn ligger på en annan adress i samma domän
+// (elu.nordiska.io i three.nordiska.io), så kakan följer med i ramen.
+// Är editorn inte kopplad på servern (lokalt) används editorn på den egna
+// datorn, som "Öppna i editor".
+function SimuleringVy({ token, c }) {
+  const [adress, setAdress] = useState(null);
+  const [fel, setFel] = useState(null);
+  useEffect(() => {
+    let avbruten = false;
+    setAdress(null);
+    setFel(null);
+    fetch(`${API}/api/editor-intyg`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((k) => {
+        if (avbruten) return;
+        let u;
+        try { u = new URL(k && k.editorUrl ? k.editorUrl : editorUrlLokal()); }
+        catch { setFel('Ogiltig editoradress.'); return; }
+        u.searchParams.set('ui', '2');
+        if (k && k.intyg) u.searchParams.set('intyg', k.intyg);
+        setAdress(u.toString());
+      });
+    return () => { avbruten = true; };
+  }, [token]);
+
+  if (fel) return <Text style={{ color: c.text, padding: 16 }}>{fel}</Text>;
+  if (!adress) return <Text style={{ color: c.textMuted, padding: 16 }}>Öppnar simulatorn …</Text>;
+  return React.createElement('iframe', {
+    src: adress,
+    style: { width: '100%', height: '100%', border: 'none', borderRadius: 8 },
+    title: 'Alufräs simulering',
   });
 }
 
@@ -7584,12 +7615,9 @@ export default function App() {
             </View>
           )}
 
-          {!valdProdukt && arSimulering && Platform.OS === 'web' && React.createElement('iframe', {
-            key: 'simulering',
-            src: SIMULERING_URL,
-            style: { width: '100%', height: '100%', border: 'none', borderRadius: 8 },
-            title: 'Alufräs simulering',
-          })}
+          {!valdProdukt && arSimulering && Platform.OS === 'web' && (
+            <SimuleringVy key="simulering" token={token} c={c} />
+          )}
 
           {!valdProdukt && arPlanering && (
             <PlaneringVy kunder={kunder} ase60Projekt={ase60Projekt} token={token} c={c} mobil={mobil}
