@@ -10,6 +10,9 @@ const pdfParse = require('pdf-parse/lib/pdf-parse.js'); // PDF → text (Schüco
 
 const app = express();
 app.set('trust proxy', 1);
+// WBZ-simuleringen (Träfräs) före express.json och HTTPS-redirecten: proxyn skickar kroppen orörd vidare.
+// Funktionen står under "WBZ-SIMULERINGEN" längre ner. /UterumLager/wbz = samma sak lokalt utan nginx.
+app.use(['/wbz', '/UterumLager/wbz'], (req, res, next) => wbzMellanled(req, res, next));
 // 200mb: base64-kodade PDF-dokument från ASE60, samt batch-beredningen som
 // skickar upp flera färdiga kunddokument (~4mb styck med inbäddade CAD-bilder)
 // i ETT anrop till /api/beredning/zip.
@@ -1759,10 +1762,240 @@ app.get('/api/pdf/:fil', authMiddleware, (req, res) => {
   res.sendFile(filePath);
 });
 
+// --- WBZ-SIMULERINGEN (Träfräs bearbetning: Weinmann WBZ160/13) ---
+// Tvillingen och den egna styrningen (källan är homag-styrning på Krystians dator, kopieras hit med
+// homag-styrning/scripts/till-lagersystem.mjs) ligger i lagersystem/wbz och är en egen Node-server: TypeScript som
+// Node kör direkt (type stripping; flaggan sätts på Node 22). Den startas först när någon öppnar /wbz, kör med låg
+// prioritet (nice 10) och bara på 127.0.0.1, och stängs efter WBZ_TOMGANG_MIN minuter utan anrop och utan öppen vy.
+// Lagret proxar /wbz/* dit, HTTP och WebSocket (/wbz/ws). Kraschar simuleringen påverkas inte lagret.
+// Inloggning: lagrets token. Ramen öppnas med ?token= och får kakan lager_wbz, som följer med resten av anropen.
+// /wbz/kundfil/btl|step/<projekt>/<id> lämnar kundkortets filer direkt till simuleringen (ingen uppladdning genom
+// nginx, som nekar kroppar över ~1 MB; simuleringens egna uppladdningar packas med gzip av samma skäl).
+const { spawn } = require('child_process');
+const WBZ_DIR = process.env.WBZ_DIR || path.join(__dirname, 'wbz');
+const WBZ_PORT = Number(process.env.WBZ_PORT || 3029);
+const WBZ_TOMGANG_MS = Number(process.env.WBZ_TOMGANG_MIN || 20) * 60 * 1000;
+const WBZ_MINNE_MB = Number(process.env.WBZ_MINNE_MB || 1536);
+const WBZ_KAKA = 'lager_wbz';
+const wbz = { process: null, extern: false, start: null, senast: 0, oppnaWs: 0, logg: [] };
+
+function wbzLoggRad(text) {
+  for (const rad of String(text).split(/\r?\n/)) if (rad.trim()) wbz.logg.push(rad.slice(0, 400));
+  if (wbz.logg.length > 80) wbz.logg.splice(0, wbz.logg.length - 80);
+}
+
+function wbzSvarar() {
+  return new Promise((klar) => {
+    const r = http.get({ host: '127.0.0.1', port: WBZ_PORT, path: '/api/status', timeout: 2000 }, (res) => {
+      res.resume();
+      klar(res.statusCode === 200);
+    });
+    r.on('error', () => klar(false));
+    r.on('timeout', () => { r.destroy(); klar(false); });
+  });
+}
+
+function wbzStarta() {
+  if ((wbz.process || wbz.extern) && !wbz.start) return Promise.resolve();
+  if (wbz.start) return wbz.start;
+  wbz.start = (async () => {
+    // Svarar redan något på porten (t.ex. en simulering som överlevde en omstart av lagret) används det.
+    if (await wbzSvarar()) { wbz.extern = true; wbz.senast = Date.now(); return; }
+    wbz.extern = false;
+    const main = path.join(WBZ_DIR, 'src', 'server', 'main.ts');
+    if (!fs.existsSync(main)) throw new Error(`WBZ-simuleringen finns inte på servern (${main}).`);
+    const nodeArg = [];
+    if (Number(process.versions.node.split('.')[0]) < 23) nodeArg.push('--experimental-strip-types');
+    nodeArg.push('--disable-warning=ExperimentalWarning', `--max-old-space-size=${WBZ_MINNE_MB}`, main);
+    const [kommando, argv] = process.platform === 'win32' ? [process.execPath, nodeArg] : ['nice', ['-n', '10', process.execPath, ...nodeArg]];
+    wbz.logg = [];
+    wbzLoggRad(`[lager] startar WBZ-simuleringen på 127.0.0.1:${WBZ_PORT} med node ${process.version}`);
+    const p = spawn(kommando, argv, { cwd: WBZ_DIR, env: { ...process.env, PORT: String(WBZ_PORT), WBZ_VARD: '127.0.0.1' }, stdio: ['ignore', 'pipe', 'pipe'] });
+    wbz.process = p;
+    let slut = null;
+    p.stdout.on('data', (d) => wbzLoggRad(d));
+    p.stderr.on('data', (d) => wbzLoggRad(d));
+    p.on('error', (e) => { wbzLoggRad(`[lager] ${e.message}`); slut = slut || e; if (wbz.process === p) wbz.process = null; });
+    p.on('exit', (kod, signal) => {
+      wbzLoggRad(`[lager] WBZ-simuleringen avslutades (kod ${kod}, signal ${signal})`);
+      slut = slut || new Error(`WBZ-simuleringen avslutades (kod ${kod}).`);
+      if (wbz.process === p) wbz.process = null;
+    });
+    const t0 = Date.now();
+    while (Date.now() - t0 < 90 * 1000) {
+      if (slut) throw slut;
+      if (await wbzSvarar()) { wbz.senast = Date.now(); return; }
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    p.kill();
+    throw new Error('WBZ-simuleringen svarade inte inom 90 s.');
+  })().finally(() => { wbz.start = null; });
+  return wbz.start;
+}
+
+// Tomgång: stäng simuleringen när ingen använt den på WBZ_TOMGANG_MIN minuter och ingen vy är öppen.
+setInterval(() => {
+  if (wbz.process && !wbz.start && wbz.oppnaWs === 0 && Date.now() - wbz.senast > WBZ_TOMGANG_MS) {
+    wbzLoggRad('[lager] stänger WBZ-simuleringen (tomgång)');
+    wbz.process.kill();
+  }
+}, 60 * 1000).unref();
+process.on('exit', () => { if (wbz.process) wbz.process.kill(); });
+
+function wbzKakor(req) {
+  const ut = {};
+  for (const del of String(req.headers.cookie || '').split(';')) {
+    const i = del.indexOf('=');
+    if (i > 0) {
+      try { ut[del.slice(0, i).trim()] = decodeURIComponent(del.slice(i + 1).trim()); } catch { /* trasig kaka */ }
+    }
+  }
+  return ut;
+}
+
+function wbzInloggad(req, tokenIUrl) {
+  const token = tokenIUrl || wbzKakor(req)[WBZ_KAKA];
+  if (!token) return null;
+  const user = readJSON(TOKENS_FILE, {})[token];
+  return user ? { token, user } : null;
+}
+
+function wbzSida(titel, text, logg = []) {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return `<!doctype html><html lang="sv"><meta charset="utf-8"><title>WBZ-simulering</title>` +
+    `<body style="margin:0;background:#0c0d0f;color:#e7e9ec;font:14px/1.5 system-ui,sans-serif;padding:40px">` +
+    `<h1 style="font-size:20px;font-weight:600;margin:0 0 8px">${esc(titel)}</h1><p style="color:#a6adb7;max-width:640px">${esc(text)}</p>` +
+    (logg.length ? `<pre style="background:#141619;border:1px solid #31363d;border-radius:8px;padding:12px;white-space:pre-wrap;color:#a6adb7;font-size:12px">${esc(logg.join('\n'))}</pre>` : '') +
+    `</body></html>`;
+}
+
+async function wbzMellanled(req, res) {
+  const url = new URL(req.url, 'http://lokal');
+  // /wbz utan snedstreck: relativa adresser i gränssnittet kräver /wbz/.
+  if (url.pathname === '/' && !req.originalUrl.split('?')[0].endsWith('/')) return res.redirect(302, `wbz/${url.search}`);
+
+  const tokenIUrl = url.searchParams.get('token');
+  const inloggad = wbzInloggad(req, tokenIUrl);
+  if (!inloggad) {
+    return res.status(401).type('html').send(wbzSida('Inte inloggad', 'Öppna WBZ-simuleringen från lagret (Träfräs bearbetning → WBZ-simulering), så loggas du in.'));
+  }
+  if (tokenIUrl) {
+    const kaka = (p) => `${WBZ_KAKA}=${encodeURIComponent(inloggad.token)}; Path=${p}; HttpOnly; SameSite=Lax${req.secure ? '; Secure' : ''}`;
+    res.append('Set-Cookie', kaka('/UterumLager/wbz'));
+    res.append('Set-Cookie', kaka('/wbz'));
+  }
+
+  const kundfil = url.pathname.match(/^\/kundfil\/(btl|step)\/([^/]+)\/([^/]+)$/);
+  if (kundfil) {
+    const index = readJSON(kundfil[1] === 'btl' ? BTL_INDEX_FILE : STEP_INDEX_FILE, []);
+    const projekt = decodeURIComponent(kundfil[2]);
+    const id = decodeURIComponent(kundfil[3]);
+    const fil = index.find((f) => String(f.projectId) === projekt && String(f.id) === id);
+    if (!fil || !fil.filePath || !fs.existsSync(fil.filePath)) return res.status(404).json({ error: 'Filen finns inte längre' });
+    res.setHeader('Content-Type', 'application/octet-stream');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.sendFile(path.resolve(fil.filePath));
+  }
+
+  try {
+    await wbzStarta();
+  } catch (e) {
+    return res.status(503).type('html').send(wbzSida('WBZ-simuleringen startade inte', e.message, wbz.logg.slice(-30)));
+  }
+  wbz.senast = Date.now();
+  url.searchParams.delete('token'); // lagrets token stannar i lagret
+  const huvuden = { ...req.headers, host: `127.0.0.1:${WBZ_PORT}` };
+  delete huvuden.cookie;
+  delete huvuden.authorization;
+  // STEP-planeringen av ett helt uterum tar närmare en minut, och nginx ger upp efter 60 s tystnad. För de anropen
+  // (svaret är alltid JSON som gränssnittet läser med .json() och prövar på .ok) skickar lagret efter 20 s rubrikerna
+  // och sedan ett blanksteg var 20:e s tills svaret kommer; blanksteg före JSON är tillåtet.
+  const vantaJson = req.method === 'POST' && /^\/api\/step(\/3d)?$/.test(url.pathname);
+  let hallVid = null;
+  let tick = null;
+  const slutaHalla = () => { clearTimeout(hallVid); clearInterval(tick); };
+  if (vantaJson) {
+    hallVid = setTimeout(() => {
+      if (res.headersSent) return;
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
+      res.write(' ');
+      tick = setInterval(() => { res.write(' '); wbz.senast = Date.now(); }, 20 * 1000);
+    }, 20 * 1000);
+    res.on('close', slutaHalla);
+  }
+  const preq = http.request({ host: '127.0.0.1', port: WBZ_PORT, method: req.method, path: url.pathname + url.search, headers: huvuden }, (pres) => {
+    slutaHalla();
+    wbz.senast = Date.now();
+    if (res.headersSent) { pres.pipe(res); return; } // rubrikerna redan skickade (se ovan): bara kroppen
+    const ut = { ...pres.headers };
+    delete ut.connection;
+    res.writeHead(pres.statusCode || 502, ut);
+    pres.pipe(res);
+  });
+  preq.on('error', (e) => {
+    slutaHalla();
+    if (!res.headersSent) res.status(502).type('html').send(wbzSida('WBZ-simuleringen svarar inte', e.message, wbz.logg.slice(-30)));
+    else res.end(vantaJson ? JSON.stringify({ ok: false, fel: `WBZ-simuleringen svarade inte: ${e.message}` }) : undefined);
+  });
+  req.pipe(preq);
+}
+
+function wbzUppgradera(req, socket, head) {
+  if (!wbzInloggad(req)) {
+    socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+    return;
+  }
+  const vag = String(req.url || '').replace(/^(\/UterumLager)?\/wbz/, '') || '/';
+  socket.on('error', () => socket.destroy());
+  wbzStarta().then(() => {
+    const huvuden = { ...req.headers, host: `127.0.0.1:${WBZ_PORT}` };
+    delete huvuden.cookie;
+    const preq = http.request({ host: '127.0.0.1', port: WBZ_PORT, method: 'GET', path: vag, headers: huvuden });
+    preq.on('upgrade', (pres, psocket, phead) => {
+      let svar = 'HTTP/1.1 101 Switching Protocols\r\n';
+      for (let i = 0; i < pres.rawHeaders.length; i += 2) svar += `${pres.rawHeaders[i]}: ${pres.rawHeaders[i + 1]}\r\n`;
+      socket.write(svar + '\r\n');
+      if (phead && phead.length) socket.write(phead);
+      if (head && head.length) psocket.write(head);
+      wbz.oppnaWs++;
+      wbz.senast = Date.now();
+      let stangd = false;
+      const stang = () => {
+        if (stangd) return;
+        stangd = true;
+        wbz.oppnaWs--;
+        wbz.senast = Date.now();
+        socket.destroy();
+        psocket.destroy();
+      };
+      socket.on('close', stang);
+      psocket.on('close', stang);
+      psocket.on('error', stang);
+      psocket.pipe(socket);
+      socket.pipe(psocket);
+    });
+    preq.on('response', (pres) => {
+      pres.resume();
+      socket.end(`HTTP/1.1 ${pres.statusCode} ${pres.statusMessage}\r\nConnection: close\r\n\r\n`);
+    });
+    preq.on('error', () => socket.destroy());
+    preq.end();
+  }).catch(() => socket.destroy());
+}
+
 // --- WebSocket (chat) ---
+// Uppgraderingar fördelas här: /ws = chatten (som förut), /wbz/… = WBZ-simuleringen; allt annat stängs.
+// (Chattens server tar inte längre uppgraderingarna själv: med path-filter avvisar ws alla andra vägar med 400.)
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, path: '/ws' });
+const wss = new WebSocketServer({ noServer: true });
 const clients = new Map();
+function hanteraUppgradering(req, socket, head) {
+  const vag = String(req.url || '').split('?')[0];
+  if (vag === '/ws') return wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
+  if (/^(\/UterumLager)?\/wbz\//.test(vag)) return wbzUppgradera(req, socket, head);
+  socket.destroy();
+}
+server.on('upgrade', hanteraUppgradering);
 
 wss.on('connection', (ws, req) => {
   const url = new URL(req.url, 'http://localhost');
@@ -1895,6 +2128,6 @@ const keyPath  = path.join(__dirname, 'certs', 'key.pem');
 if (fs.existsSync(certPath) && fs.existsSync(keyPath)) {
   const HTTPS_PORT = process.env.HTTPS_PORT || 3443;
   const httpsServer = https.createServer({ cert: fs.readFileSync(certPath), key: fs.readFileSync(keyPath) }, app);
-  new WebSocketServer({ server: httpsServer, path: '/ws' }).on('connection', (...args) => wss.emit('connection', ...args));
+  httpsServer.on('upgrade', hanteraUppgradering);
   httpsServer.listen(HTTPS_PORT, '0.0.0.0', () => console.log(`HTTPS kör på https://localhost:${HTTPS_PORT}`));
 }

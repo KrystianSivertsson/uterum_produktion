@@ -1,0 +1,2513 @@
+{
+ "GEW_111_S2MinVal": {
+  "varde": 29416,
+  "modul": "111",
+  "text": "Fraeseinheit 111 entspannt S2 Teachwert",
+  "fil": "f2-111-A10.fix"
+ },
+ "GEW_111_S3MaxVal": {
+  "varde": 1902,
+  "modul": "111",
+  "text": "Fraeseinheit 111 gespannt ohne WZ S3 Teachwert",
+  "fil": "f2-111-A10.fix"
+ },
+ "GEW_111_S4MinVal": {
+  "varde": 5050,
+  "modul": "111",
+  "text": "Fraeseinheit 111 gespannt mit WZ S4 Teachwert Min",
+  "fil": "f2-111-A10.fix"
+ },
+ "GEW_111_S4MaxVal": {
+  "varde": 10201,
+  "modul": "111",
+  "text": "Fraeseinheit 111 gespannt mit WZ S4 Teachwert Max",
+  "fil": "f2-111-A10.fix"
+ },
+ "GED_111_SerialNumberSpindle": {
+  "varde": 43524,
+  "modul": "111",
+  "text": "Fraeseinheit 111 Seriennummer Spindel",
+  "fil": "f2-111-A10.fix"
+ },
+ "GED_111_DeviceIDSpindle": {
+  "varde": 10101,
+  "modul": "111",
+  "text": "Fraeseinheit 111 Geraetekennung der Spindel",
+  "fil": "f2-111-A10.fix"
+ },
+ "GEX_903_f2": {
+  "varde": "TRUE",
+  "modul": "903",
+  "text": "F2 Semaphore",
+  "fil": "f2-111-A10.fix"
+ },
+ "GED_001_Maschinentyp": {
+  "varde": 0,
+  "modul": "001",
+  "text": "Maschinentyp 39X -> X=0 WBX, X=1 WTX, X=2 WMX, X=3 WLV, X=4 WHP, X=5 Sonder, X=6 WEX",
+  "fil": "f2.fix"
+ },
+ "GED_001_Maschinen_Variante": {
+  "varde": 0,
+  "modul": "001",
+  "text": "Maschinen Variante 1=WMS, 2=WMP",
+  "fil": "f2.fix"
+ },
+ "GED_001_VARIANTE_vevar1": {
+  "varde": 501,
+  "modul": "001",
+  "text": "Variante in der Datei vevar1 500=alt, 501=neu",
+  "fil": "f2.fix"
+ },
+ "GED_001_Maschinennummer": {
+  "varde": 390794660,
+  "modul": "001",
+  "text": "Maschinennummer 390xxxxxx",
+  "fil": "f2.fix"
+ },
+ "GEW_001_CTMNr_BE1": {
+  "varde": 1,
+  "modul": "001",
+  "text": "BE1 CTM Nummer 13 5+8",
+  "fil": "f2.fix"
+ },
+ "GEW_001_SpindelNr_BE1": {
+  "varde": 1,
+  "modul": "001",
+  "text": "BE1 Spindelnummer 3",
+  "fil": "f2.fix"
+ },
+ "GEW_001_CTMNr_BE2": {
+  "varde": 2,
+  "modul": "001",
+  "text": "BE2 CTM Nummer 25 17+8",
+  "fil": "f2.fix"
+ },
+ "GEW_001_SpindelNr_BE2": {
+  "varde": 2,
+  "modul": "001",
+  "text": "BE2 Spindelnummer 2",
+  "fil": "f2.fix"
+ },
+ "GEW_001_CTMNr_BE2_2": {
+  "varde": 3,
+  "modul": "001",
+  "text": "BE2 CTM Nummer 3",
+  "fil": "f2.fix"
+ },
+ "GEW_001_CTMNr_BE3": {
+  "varde": 6,
+  "modul": "001",
+  "text": "BE3 CTM Nummer 37 29+8",
+  "fil": "f2.fix"
+ },
+ "GEW_001_SpindelNr_BE3": {
+  "varde": 3,
+  "modul": "001",
+  "text": "BE3 Spindelnummer 1",
+  "fil": "f2.fix"
+ },
+ "GEW_001_CTMNr_BE4": {
+  "varde": 9,
+  "modul": "001",
+  "text": "BE4 CTM Nummer 41 33+8",
+  "fil": "f2.fix"
+ },
+ "GEW_001_SpindelNr_BE4": {
+  "varde": 4,
+  "modul": "001",
+  "text": "BE4 Spindelnummer 4",
+  "fil": "f2.fix"
+ },
+ "GED_001_Name_Maschinentyp": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Maschinentyp 1=WBZ, 2=WBS",
+  "fil": "f2.fix"
+ },
+ "GED_001_Baugroesse": {
+  "varde": 160,
+  "modul": "001",
+  "text": "Baugroesse 110, 120, 130, 160",
+  "fil": "f2.fix"
+ },
+ "GEW_051_SpindleNr": {
+  "varde": 1,
+  "enhet": "mm",
+  "modul": "051",
+  "text": "Wechsler 1 Spindelachsnummer WZW 1",
+  "fil": "f2.fix"
+ },
+ "GEW_051_CTMNr": {
+  "varde": 7,
+  "enhet": "mm",
+  "modul": "051",
+  "text": "Wechsler 1 CTM-Nr bzw. Werkzeugentnahmestellennummer",
+  "fil": "f2.fix"
+ },
+ "GEW_051_TableNr": {
+  "varde": 1,
+  "enhet": "mm",
+  "modul": "051",
+  "text": "Wechsler 1 Tischzuordungsnummer",
+  "fil": "f2.fix"
+ },
+ "GEW_051_ESNr": {
+  "varde": 7,
+  "modul": "051",
+  "text": "Wechsler 1 Entnahmestellennummer alt=6 / neu=7",
+  "fil": "f2.fix"
+ },
+ "GED_903_f2": {
+  "varde": 1,
+  "modul": "903",
+  "text": "F2 Semaphore",
+  "fil": "f2.fix"
+ },
+ "GET_903_TimeoutWDC": {
+  "varde": "t#120000ms",
+  "enhet": "S",
+  "modul": "903",
+  "text": "Zeit für Timeoutmeldung Wood-Commander",
+  "fil": "f2.fix"
+ },
+ "GED_001_Betriebsart_schnell_oder_ausreisfreies_Fraesen": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Betriebsart: 0=schnell / 1=ausreisfreies Fraesen",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Winkel_Zapfenvorfraesen": {
+  "varde": 25,
+  "modul": "001",
+  "text": "Winkel Zapfenvorfraesen",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Taschentiefe_erhoehen": {
+  "varde": 0,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Taschentiefe erhoehen",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Taschenlaenge_erhoehen": {
+  "varde": 0,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Taschenlaenge verlaengern",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Taschenbreite_erhoehen": {
+  "varde": 0,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Taschenbreite verbreitern",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Taschenmittelpunkt_an_Rand_verlegen": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Taschenmittelpunkt an Rand verlegen 0=aus / 1=ein",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Taschen_Kante_anfraesen": {
+  "varde": 0,
+  "modul": "001",
+  "text": "Bei Taschen mit Fingerfraeser die Kanten anfraesen 0=aus / 1=ein",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Stegbreite_Taschen": {
+  "varde": 0,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Stegbreite beim Aufsägen von Taschen",
+  "fil": "f2_k.fix"
+ },
+ "GED_131_Werkzeugdrehzahl": {
+  "varde": 3280,
+  "enhet": "1/min",
+  "modul": "131",
+  "text": "Werkzeugdrehzahl",
+  "fil": "f2_k.fix"
+ },
+ "GED_131_Rest_aufsaegen_ein": {
+  "varde": 1,
+  "modul": "131",
+  "text": "Restaufsägen 0=aus / 1=ein / 2=aus Sonderfunktion",
+  "fil": "f2_k.fix"
+ },
+ "GED_131_Brennholzlaenge": {
+  "varde": 95,
+  "enhet": "mm",
+  "modul": "131",
+  "text": "bei 1 = Brennholzlänge / bei 2 = Gut- oder Restteilseite",
+  "fil": "f2_k.fix"
+ },
+ "GED_131_Schnittverlaengerung": {
+  "varde": 10,
+  "enhet": "mm",
+  "modul": "131",
+  "text": "Schnittverlängerung zum Durchsägen",
+  "fil": "f2_k.fix"
+ },
+ "GED_131_Keil_aufsaegen": {
+  "varde": 400,
+  "enhet": "mm",
+  "modul": "131",
+  "text": "Länge ab wann der Keil zersägt wird 0=aus",
+  "fil": "f2_k.fix"
+ },
+ "GED_210_Schieberintervall_Walzenfraeser": {
+  "varde": 30,
+  "enhet": "s",
+  "modul": "210",
+  "text": "Späneschieberintervall beim Walzenfräser WK 215 in Sekunden",
+  "fil": "f2_k.fix"
+ },
+ "GED_210_Schieberintervall_rest_Werkezeuge": {
+  "varde": 60,
+  "enhet": "s",
+  "modul": "210",
+  "text": "Späneschieberintervall bei allen anderen Werkzeugen in Sekunden",
+  "fil": "f2_k.fix"
+ },
+ "GEX_618_Automatischer_Quertransport_ein": {
+  "varde": "TRUE",
+  "modul": "618",
+  "text": "Quertransport 0=aus / 1=ein",
+  "fil": "f2_k.fix"
+ },
+ "GED_903_f2_k": {
+  "varde": 1,
+  "modul": "903",
+  "text": "Semaphore",
+  "fil": "f2_k.fix"
+ },
+ "GED_001_Distanz_X_Null_zum_Lichttaster_vorn": {
+  "varde": 14966,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Abstand der Mess-Lichttaster X",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_ohne_Quertransport_Balkenlaenge_beim_Abtransport_wieder_nach_Zufuhrseite": {
+  "varde": 30000,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Reststuecklaenge: Zufuhr / Abfuhr",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_max_Laenge_Abfuhr": {
+  "varde": 99999,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "max. Laenge der Abfuhr",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Bescheisserle_beim_Uebergeben_10tel_mm": {
+  "varde": 10,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "in 1/10mm: Korrektur beim Uebergeben von X1->X2 (Bsp:0.3mm=3)",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Bescheisserle_beim_Umspannen_der_Suchfahrt_zurueck_in_10tel_mm": {
+  "varde": 0,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "in 1/10mm: Korrektur beim Umspannen der Suchfahrt zurueck (Bsp:0.3mm=3)",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Reduzierte_Balkendimension": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Reduzierte Balkendimension 1=max 2=reduzierte 3=Balkenbreite",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Winterbetrieb": {
+  "varde": 2,
+  "modul": "001",
+  "text": "Längere Vereinzelungszeiten 1=aus 2=ein",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Balkenanfang_nochmal_messen": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Lichtaster Balkenanfang auf Fehlmessung prüfen 0=nein / 1=ja",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Kappen_ausschalten": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Kappen 0=ein 1=A-Achsschnitte aus 2=komplett aus",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Korrektur_X_Ablage_bei_Umkanten": {
+  "varde": 0,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Korrektur der X-Ablageposition beim umkanten",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Betriebsart_Anschlagleisten": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Betriebsart_Anschlagleisten: 0=unten bleiben bei Grundstellung und Umkanten / 1=auf",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Querschnitt_reduzierte_Geschwindigkeit": {
+  "varde": 26000,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Querschnitt fuer die reduzierte Geschwindigkeit der X-Achsen",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Greiferposition_auf_dem_Holz": {
+  "varde": -550,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Mass, um welches der Zufuhrgreifer auf dem Balken packt",
+  "fil": "f2_s.fix"
+ },
+ "GED_012_Alles_verzoegert_aus": {
+  "varde": 3000,
+  "enhet": "ms",
+  "modul": "012",
+  "text": "Verzoegerung Antriebe aus",
+  "fil": "f2_s.fix"
+ },
+ "GED_105_Schmierung_pause": {
+  "varde": 3,
+  "enhet": "min",
+  "modul": "105",
+  "text": "Schmierpause",
+  "fil": "f2_s.fix"
+ },
+ "GED_105_Schmierung_max_Pumpenzeit_V1": {
+  "varde": 20000,
+  "enhet": "s",
+  "modul": "105",
+  "text": "Überwachungszeit maximale Pumpenzeit",
+  "fil": "f2_s.fix"
+ },
+ "GEX_122_Overrideueberwachung_ein": {
+  "varde": "TRUE",
+  "modul": "122",
+  "text": "Overrideüberwachung Untergrenze Ein / Aus",
+  "fil": "f2_s.fix"
+ },
+ "GEW_122_Overrideueberwachung_Untergrenze": {
+  "varde": 3,
+  "enhet": "%",
+  "modul": "122",
+  "text": "Unterfluraggregat Overrideüberwachung: Untergrenze Override",
+  "fil": "f2_s.fix"
+ },
+ "GET_122_Overrideueberwachung_Zeit_1": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "122",
+  "text": "Unterfluraggregat Overrideüberwachung Wartezeit bis Vorschub Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_122_Overrideueberwachung_Zeit_2": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "122",
+  "text": "Unterfluraggregat Overrideüberwachung Wartezeit bis Spindel Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_122_Zyklus_angehalten": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "122",
+  "text": "Unterfluraggregat Zyklus angehalten Wartezeit bis Spindel Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_122_Spaeneschieberintervall": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "122",
+  "text": "Spaeneschieberintervall Unterflur",
+  "fil": "f2_s.fix"
+ },
+ "GED_111_Max_Belastung_Spindel": {
+  "varde": 100,
+  "enhet": "%",
+  "modul": "111",
+  "text": "max. Belastung fuers Fraesen",
+  "fil": "f2_s.fix"
+ },
+ "GEW_111_Regelung_Fraesen": {
+  "varde": 1,
+  "modul": "111",
+  "text": "max. Regelung fuers Fraesen 0=aus / 1=ein",
+  "fil": "f2_s.fix"
+ },
+ "GEX_111_Overrideueberwachung_ein": {
+  "varde": "TRUE",
+  "modul": "111",
+  "text": "Overrideüberwachung Untergrenze Ein / Aus",
+  "fil": "f2_s.fix"
+ },
+ "GEW_111_Overrideueberwachung_Untergrenze": {
+  "varde": 3,
+  "enhet": "%",
+  "modul": "111",
+  "text": "Spindel Overrideüberwachung: Untergrenze Override",
+  "fil": "f2_s.fix"
+ },
+ "GET_111_Overrideueberwachung_Zeit_1": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "111",
+  "text": "Spindel Overrideüberwachung Wartezeit bis Vorschub Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_111_Overrideueberwachung_Zeit_2": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "111",
+  "text": "Spindel Overrideüberwachung Wartezeit bis Spindel Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_111_Zyklus_angehalten": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "111",
+  "text": "Spindel Zyklus angehalten Wartezeit bis Spindel Stop",
+  "fil": "f2_s.fix"
+ },
+ "GEX_131_Overrideueberwachung_ein": {
+  "varde": "TRUE",
+  "modul": "131",
+  "text": "Overrideüberwachung Untergrenze Ein / Aus",
+  "fil": "f2_s.fix"
+ },
+ "GEW_131_Overrideueberwachung_Untergrenze": {
+  "varde": 3,
+  "enhet": "%",
+  "modul": "131",
+  "text": "Saegespindel Overrideüberwachung: Untergrenze Override",
+  "fil": "f2_s.fix"
+ },
+ "GET_131_Overrideueberwachung_Zeit_1": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "131",
+  "text": "Saegespindel Overrideüberwachung Wartezeit bis Vorschub Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_131_Overrideueberwachung_Zeit_2": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "131",
+  "text": "Saegespindel Overrideüberwachung Wartezeit bis Saegespindel Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_131_Zyklus_angehalten": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "131",
+  "text": "Saegespindel Zyklus angehalten Wartezeit bis Saegespindel Stop",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Horizontal_gespannt_1": {
+  "varde": "t#2000ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit bis Vorschub horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Horizontal_gespannt_2": {
+  "varde": "t#500ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit bis Vorschub horizontal bei reduzierter Balkendimension gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Horizontal_geloest": {
+  "varde": "t#80ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit bis Vorschub horizontal geloest ist",
+  "fil": "f2_s.fix"
+ },
+ "GED_210_Vertikal_entlasten": {
+  "varde": 2,
+  "modul": "210",
+  "text": "Vertikal entlasten 0=kurz oeffnen 1=entlasten 2=laenger oeffnen",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Vertikal_gespannt_1": {
+  "varde": "t#1000ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit bis Vorschub vertikal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Vertikal_gespannt_2": {
+  "varde": "t#1000ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit bis Vorschub vertikal bei reduzierter Balkendimension gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Vertikal_geloest": {
+  "varde": "t#80ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit bis Vorschub vertikal geloest ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Entlasten_aus_bei_Vertikal_entlasten_0": {
+  "varde": "T#300ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit Entlasten aus bei \"Vertikal entlasten = 0\"",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Entlasten_aus_bei_Vertikal_entlasten_1": {
+  "varde": "T#500ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit Entlasten aus bei \"Vertikal entlasten = 1\"",
+  "fil": "f2_s.fix"
+ },
+ "GET_210_Entlasten_aus_bei_Vertikal_entlasten_2": {
+  "varde": "T#1000ms",
+  "enhet": "ms",
+  "modul": "210",
+  "text": "Zeit Entlasten aus bei \"Vertikal entlasten = 2\"",
+  "fil": "f2_s.fix"
+ },
+ "GED_261_Betriebsart_Absaugung": {
+  "varde": 1,
+  "modul": "261",
+  "text": "Absaugung 0=aus 1=mit dem Saegemoter 2=mit dem CNC-Programm",
+  "fil": "f2_s.fix"
+ },
+ "GED_261_Rueckmeldung_Absaugung_angeschlosssen": {
+  "varde": 0,
+  "modul": "261",
+  "text": "Absaugung Rueckmeldung 0=nicht angeschlossen 1=angeschlossen",
+  "fil": "f2_s.fix"
+ },
+ "GET_331_Nachlauf_Band": {
+  "varde": "t#10000ms",
+  "enhet": "s",
+  "modul": "331",
+  "text": "Nachlaufzeit fuer Band",
+  "fil": "f2_s.fix"
+ },
+ "GET_332_Nachlauf_Band": {
+  "varde": "t#10000ms",
+  "enhet": "s",
+  "modul": "332",
+  "text": "Nachlaufzeit fuer Band",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Anschlagleiste_oben": {
+  "varde": "t#2000ms",
+  "enhet": "s",
+  "modul": "610",
+  "text": "Zeit bis Anschlagleiste oben ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Diagnose_Anschlagleiste_ab": {
+  "varde": "t#6000ms",
+  "enhet": "s",
+  "modul": "610",
+  "text": "Diagnosezeit Anschlagleiste ab",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Vorschub_horizontal_gespannt_1": {
+  "varde": "t#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bis Vorschub horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Vorschub_horizontal_gespannt_2": {
+  "varde": "t#600ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei reduzierte Balkendimension bis Vorschub horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Vorschub_horizontal_gespannt_Winterb": {
+  "varde": "t#1700ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit für spanner bei kalten Umgebungtemp. verlaengern",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Vorschub_horizontal_geloest": {
+  "varde": "t#6000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bis Vorschub horizontal geloest ist",
+  "fil": "f2_s.fix"
+ },
+ "GED_610_Greifer_entlasten": {
+  "varde": 0,
+  "modul": "610",
+  "text": "Greifer entlasten: 0=nein / 1=ja",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_50mm_bis_100mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 50mm bis 100mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_101mm_bis_150mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 101mm bis 150mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_151mm_bis_200mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 151mm bis 200mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_201mm_bis_250mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 201mm bis 250mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_251mm_bis_300mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 251mm bis 300mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_301mm_bis_350mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 301mm bis 350mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_351mm_bis_400mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 351mm bis 400mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_X1_Greifer_horizontal_gespannt_401mm_bis_450mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zeit bei Balken 401mm bis 450mm Breite bis X1 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Zufuhr_Messfahrt_Umschaltzeit": {
+  "varde": "T#1100ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Zufuhr Messfahrt Umschaltzeit",
+  "fil": "f2_s.fix"
+ },
+ "GET_610_Bremszylinder_oben": {
+  "varde": "T#500ms",
+  "enhet": "ms",
+  "modul": "610",
+  "text": "Bremszylinder oben",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Stop_Bandvorlauf_wenn_Wenden_beendet": {
+  "varde": "t#3000ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Stop_Bandvorlauf_wenn_Wenden_beendet",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Bereich_Ablegepos_belegt_max_Freifahrzeit": {
+  "varde": "T#0ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Bereich_Ablegepos_belegt_max_Freifahrzeit, 0ms=deaktiv(bei 0394130577 = 3000ms)",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Beschicker_Stoerung": {
+  "varde": "t#100000ms",
+  "enhet": "s",
+  "modul": "618",
+  "text": "Beschicker Störung",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Band_zurueck_fuer_Balkenluecke": {
+  "varde": "t#1500ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Band zurück für Balkenlücke",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Maximale_Bandvorlaufzeit_bis_zum_Stopper": {
+  "varde": "t#10000ms",
+  "enhet": "s",
+  "modul": "618",
+  "text": "Maximale Bandvorlaufzeit bis zum Stopper",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Band_vor_bis_Stopper_frei_sind": {
+  "varde": "t#200ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Band vorlauf bis Stopper frei sind",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwinge_maximale_Transportzeit": {
+  "varde": "t#3000ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Maximale Transportzeit mit der Schwinge",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Lichttaster_am_Anschlag_verzoegert": {
+  "varde": "t#300ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Lichttaster am Anschlag verzögert",
+  "fil": "f2_s.fix"
+ },
+ "GEX_618_Lichttaster_am_Stopper_verzoegert": {
+  "varde": "t#2000ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Lichttaster am Stopper verzögert",
+  "fil": "f2_s.fix"
+ },
+ "GEX_618_Automatischer_Quertransport_schnell": {
+  "varde": "FALSE",
+  "modul": "618",
+  "text": "Quertransport schnell 0=aus / 1=ein",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwenkspanner_auf_1": {
+  "varde": "t#1200ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Schwenkspanner auf schnell",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwenkspanner_auf_2": {
+  "varde": "t#2400ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Schwenkspanner auf langsam",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwenkspanner_ab_1": {
+  "varde": "t#2000ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Schwenkspanner ab schnell",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwenkspanner_ab_2": {
+  "varde": "t#3000ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Schwenkspanner ab langsam",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwenkspanner_drehen_vor": {
+  "varde": "t#800ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Schwenkspanner drehen vor",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Schwenkspanner_drehen_zurueck": {
+  "varde": "t#800ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Schwenkspanner drehen zurueck",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Stopper_unten_1": {
+  "varde": "t#700ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Stopper unten schnell",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Stopper_unten_2": {
+  "varde": "t#2200ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Stopper unten langsam",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Stopper_oben_1": {
+  "varde": "t#700ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Stopper oben schnell",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Stopper_oben_2": {
+  "varde": "t#1200ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Stopper oben langsam",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Unterstuetzung_oben": {
+  "varde": "T#800ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Unterstuetzung oben",
+  "fil": "f2_s.fix"
+ },
+ "GET_618_Unterstuetzung_unten": {
+  "varde": "T#800ms",
+  "enhet": "ms",
+  "modul": "618",
+  "text": "Unterstuetzung unten",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_horizontal_gespannt_1": {
+  "varde": "t#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Abfuhr horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_horizontal_gespannt_2": {
+  "varde": "t#1000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Abfuhr bei reduzierte Balkendimension bis Vorschub horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_horizontal_gespannt_Winterb": {
+  "varde": "t#700ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit für spanner bei kalten Umgebungtemp. verlaengern",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_horizontal_geloest": {
+  "varde": "t#600ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Spanner horizontal gelöst sind",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spannfolge": {
+  "varde": "t#1000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Spannfolge: Verzoegerung horizontal spannen",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_50mm_bis_100mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 50mm bis 100mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_101mm_bis_150mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 101mm bis 150mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_151mm_bis_200mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 151mm bis 200mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_201mm_bis_250mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 201mm bis 250mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_251mm_bis_300mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 251mm bis 300mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_301mm_bis_350mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 301mm bis 350mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_351mm_bis_400mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 351mm bis 400mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_X2_Greifer_horizontal_gespannt_401mm_bis_450mm": {
+  "varde": "T#2000ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bei Balken 401mm bis 450mm Breite bis X2 Greifer horizontal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_vertikal_gespannt_1": {
+  "varde": "t#800ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Abfuhr vertikal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_vertikal_gespannt_2": {
+  "varde": "t#800ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Abfuhr bei reduzierte Balkendimension bis Vorschub vertikal gespannt ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_vertikal_gespannt_Winterb": {
+  "varde": "t#700ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit für spanner bei kalten Umgebungtemp. verlaengern",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Spanner_vertikal_geloest": {
+  "varde": "t#300ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Spanner vertikal gelöst sind",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Klemmung_geschlossen": {
+  "varde": "t#200ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit bis Klemmung geschlossen ist",
+  "fil": "f2_s.fix"
+ },
+ "GET_710_Klappe_vorzeitig_ab": {
+  "varde": "t#2500ms",
+  "enhet": "ms",
+  "modul": "710",
+  "text": "Zeit Klappe vorzeitig ab",
+  "fil": "f2_s.fix"
+ },
+ "GET_902_WupWorks_Lebenszeichenpruefung": {
+  "varde": "t#60000ms",
+  "enhet": "s",
+  "modul": "902",
+  "text": "Intervall WupWorks Lebenszeichenpruefung",
+  "fil": "f2_s.fix"
+ },
+ "GED_Kommunikation_Betriebsart": {
+  "varde": "FALSE",
+  "modul": "Kommunikation",
+  "text": "Betriebsart: 0=alt 1=neu",
+  "fil": "f2_s.fix"
+ },
+ "GED_903_f2_s": {
+  "varde": 1,
+  "modul": "903",
+  "text": "F2_s Semaphore",
+  "fil": "f2_s.fix"
+ },
+ "GED_001_Wupworks_V1": {
+  "varde": 0,
+  "modul": "001",
+  "text": "1=Wupworks Version 3 aktiv, 0=Wupworks Version 4 aktiv",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Automatischer_Start": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Automatischer_Start",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Betriebsart_Messe": {
+  "varde": 0,
+  "modul": "001",
+  "text": "1=Betriebsart_Messe aktiv, 0=Betriebsart_Messe nicht aktiv",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Programmliste_Beleg": {
+  "varde": 0,
+  "modul": "001",
+  "text": "Programmliste PC85-Beleg: 0=aus,1=Einzelstart pro Zeile,2=Automatischer Ablauf",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Einzelsatz_quitteren": {
+  "varde": "TRUE",
+  "modul": "001",
+  "text": "Einzelsatz quittieren 0=nein / 1=ja",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Gutteile_mit_Spaeneschieber_abtransportieren": {
+  "varde": 150,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Gutteile mit Späneschieber abtransportieren",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Anschnitte_mit_Spaeneschieber_abtransportieren": {
+  "varde": 500,
+  "enhet": "mm",
+  "modul": "001",
+  "text": "Anschnitte mit Späneschieber abtransportieren",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Meldung_beim_KN_mit_X2": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Meldung beim Kennzeichnen: 0=aus 1=X2 2=X1 und X2",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Text_verschieben_in_Y": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Drucktext in Y verschieben 0=evtl.zentrieren 1=aus 2=Y-Null 3=Y-Breite",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Drucken_mit_Liste": {
+  "varde": 0,
+  "modul": "001",
+  "text": "Domino Drucken mit Liste 0=Einzeltexte 1=Liste",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK1_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 1 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK2_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 2 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK4_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 4 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK17_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 17 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK52_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 52 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK56_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 56 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK62_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 62 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK135_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 135 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK138_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 138 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK139_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 139 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK142_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 142 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK144_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 144 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK215_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung 215 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK_Reserve_1_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung Reserve 1 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_WK_Reserve_2_und_offener_Hauptspannung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Bearbeiten mit Werkzeugkennung Reserve 2 und offener Hauptspannung 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_vertikaler_Bohrung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei vertikaler Bohrung",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_vertikaler_Tasche_mit_Schaftfraeser": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei vertikaler Tasche mit Schaftfraeser",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_horizontaler_Bohrung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei horizontaler Bohrung",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_horizontaler_Tasche_mit_Schaftfraeser": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei horizontaler Tasche mit Schaftfraeser",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Saegungen": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Saegungen",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Schwalbenschwanzfraesung": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Schwalbenschwanzfraesung",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Halbem_Zapfen": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 7",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_8": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 8",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_9": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 9",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_10": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 10",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_11": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 11",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_12": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 12",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_13": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 13",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_14": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 14",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_X2_mitspannen_bei_Bearbeitung_15": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "X2 mitspannen bei Bearbeitung 15",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_MU122_Unterflur_vorhanden": {
+  "varde": "TRUE",
+  "modul": "001",
+  "text": "MU122 Unterflur vorhanden 0=nein 1=ja",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_1": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 1 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_2": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 2 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_3": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 3 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_4": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 4 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_5": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 5 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_6": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 6 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_7": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 7 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_8": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 8 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_9": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 9 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_10": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 10 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_11": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 11 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_12": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 12 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_13": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 13 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_14": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 14 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GEX_001_Reserve_Bit_15": {
+  "varde": "FALSE",
+  "modul": "001",
+  "text": "Reserve Bit 15 V.E.P7[67]",
+  "fil": "f2_x.fix"
+ },
+ "GED_001_Vorwahl_Transportbandseite": {
+  "varde": 1,
+  "modul": "001",
+  "text": "Transportbandseite: 1=Gutteile Abfuhrseite / 2=Gutteile Zufuhrseite",
+  "fil": "f2_x.fix"
+ },
+ "GED_122_Schwenkbereich_Motor_2_Unterflur_Ya": {
+  "varde": 800,
+  "enhet": "mm",
+  "modul": "122",
+  "text": "Verriegelung Gehause zum Unterflur - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_122_Schwenkbereich_Motor_2_Unterflur_Ye": {
+  "varde": 1600,
+  "enhet": "mm",
+  "modul": "122",
+  "text": "Verriegelung Gehause zum Unterflur - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GEB_122_Max_Belastung_blockiert": {
+  "varde": 150,
+  "enhet": "%",
+  "modul": "122",
+  "text": "in % Gerateauslastung",
+  "fil": "f2_x.fix"
+ },
+ "GED_051_Freigabe_Werkzeugwechsel_vor_zurueck": {
+  "varde": 490,
+  "enhet": "mm",
+  "modul": "051",
+  "text": "Freigabe Werkzeugwechsel vor / zurueck",
+  "fil": "f2_x.fix"
+ },
+ "GEW_111_Max_Belastung_blockiert": {
+  "varde": 150,
+  "enhet": "%",
+  "modul": "111",
+  "text": "max. Belastung fuer Blockiertmeldung",
+  "fil": "f2_x.fix"
+ },
+ "GED_111_Verzoegerung_Blockiert": {
+  "varde": 500,
+  "enhet": "ms",
+  "modul": "111",
+  "text": "Verzoegerung Blockiertmeldung",
+  "fil": "f2_x.fix"
+ },
+ "GEW_111_Max_Belastung_Feedhold": {
+  "varde": 120,
+  "enhet": "%",
+  "modul": "111",
+  "text": "max. Belastung fuer Feedhold",
+  "fil": "f2_x.fix"
+ },
+ "GED_111_Verzoegerung_Feedhold": {
+  "varde": 500,
+  "enhet": "ms",
+  "modul": "111",
+  "text": "Verzoegerung Feedhold",
+  "fil": "f2_x.fix"
+ },
+ "GEW_111_OverrideUeberwachung": {
+  "varde": 70,
+  "enhet": "%",
+  "modul": "111",
+  "text": "Schwelle der Override-Ueberwachung in % 0=aus",
+  "fil": "f2_x.fix"
+ },
+ "GED_111_VerzOverrideUeberwachung": {
+  "varde": 10,
+  "enhet": "s",
+  "modul": "111",
+  "text": "Verzoegerung Override Ueberwachung",
+  "fil": "f2_x.fix"
+ },
+ "GED_111_Spindel_oben": {
+  "varde": 750,
+  "enhet": "mm",
+  "modul": "111",
+  "text": "Position Spindel oben",
+  "fil": "f2_x.fix"
+ },
+ "GEX_111_Spindel_ohne_Regelung": {
+  "varde": "FALSE",
+  "modul": "111",
+  "text": "Spindel ohne Regelung",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_min_Belastung": {
+  "varde": 2,
+  "enhet": "%",
+  "modul": "131",
+  "text": "Minimale Geräteauslastung",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Max_Belastung_blockiert": {
+  "varde": 150,
+  "enhet": "%",
+  "modul": "131",
+  "text": "Maximale Geräteauslastung",
+  "fil": "f2_x.fix"
+ },
+ "GET_131_Max_Belastung_blockiert": {
+  "varde": "t#500ms",
+  "enhet": "ms",
+  "modul": "131",
+  "text": "Maximale Geräteauslastung verzögert",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Max_Belastung_Feedhold": {
+  "varde": 120,
+  "enhet": "%",
+  "modul": "131",
+  "text": "Maximale Geräteauslastung bei Feedhold",
+  "fil": "f2_x.fix"
+ },
+ "GET_131_Max_Belastung_Feedhold": {
+  "varde": "t#50ms",
+  "enhet": "ms",
+  "modul": "131",
+  "text": "Maximale Geräteauslastung bei Feedhold verzögert",
+  "fil": "f2_x.fix"
+ },
+ "GER_131_Getriebefaktor_Motor_bis_Saegeblatt": {
+  "varde": 873,
+  "modul": "131",
+  "text": "Getriebefaktor*1000 (Bsp:0.956=956)",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_reduzierte_Werkzeugdrehzahl": {
+  "varde": 2000,
+  "enhet": "1/min",
+  "modul": "131",
+  "text": "Werkzeugdrehzahl reduziert",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Beschleunigungszeit": {
+  "varde": 10,
+  "enhet": "s",
+  "modul": "131",
+  "text": "Werkzeug Beschleunigung",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Verzoegerungszeit": {
+  "varde": 10,
+  "enhet": "s",
+  "modul": "131",
+  "text": "Werkzeug Verzoegerung",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Verzoegerungszeit_2": {
+  "varde": 30,
+  "enhet": "s",
+  "modul": "131",
+  "text": "Werkzeug Verzoegerung 2",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Getriebefaktor_Flex25_E1": {
+  "varde": -6,
+  "modul": "131",
+  "text": "Getriebfaktor Flex25 C zu A E1-Wert Standard=8 Flex25A=-6",
+  "fil": "f2_x.fix"
+ },
+ "GED_131_Saege_oben": {
+  "varde": 8700,
+  "modul": "131",
+  "text": "(in 1/10mm) Position Saege oben",
+  "fil": "f2_x.fix"
+ },
+ "GER_210_Getriebefaktor_Balkenbreite": {
+  "varde": 655,
+  "modul": "210",
+  "text": "Balkenbreite Getriebefaktor*10 (Bsp:73.1 = 731)",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenbreite_Offset": {
+  "varde": 30,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenbreite Offset",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenbreite_Fenster_fuer_Fehlermeldung": {
+  "varde": 10,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenbreite Bereich für die Fehlermeldung",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenbreite_Wert_ab_dem_offen_gilt": {
+  "varde": 440,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenbreite Wert ab dem offen gilt",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenbreite_bei_Simulation": {
+  "varde": 120,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenbreite bei Simulation",
+  "fil": "f2_x.fix"
+ },
+ "GER_210_Getriebefaktor_Balkenhoehe": {
+  "varde": 655,
+  "modul": "210",
+  "text": "Balkenhöhe Getriebefaktor*10 (Bsp:73.1 =731",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenhoehe_Offset": {
+  "varde": -85,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenhöhe Offset",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenhoehe_Fenster_fuer_Fehlermeldung": {
+  "varde": 10,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenhöhe Bereich für die Fehlermeldung",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenhoehe_Wert_ab_dem_vertikal_als_offen_gilt": {
+  "varde": 190,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenhöhe Wert ab dem vertikal als offen gilt",
+  "fil": "f2_x.fix"
+ },
+ "GED_210_Balkenhoehe_bei_Simulation": {
+  "varde": 60,
+  "enhet": "mm",
+  "modul": "210",
+  "text": "Balkenhöhe bei Simulation",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Freigabe_Bereich_Y_Achse_und_Werkzeugwechsel": {
+  "varde": 490,
+  "modul": "470",
+  "text": "Freigabe Bereich Y-Achse + Werkzeugwechsel",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_hinten_Saege_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett hinten - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_hinten_Saege_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett hinten - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_hinten_Saege_Ya": {
+  "varde": -500,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett hinten - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_hinten_Saege_Ye": {
+  "varde": -100,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett hinten - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_hinten_Saege_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett hinten - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_hinten_Saege_Ze": {
+  "varde": 300,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett hinten - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Saege_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett vorne - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Saege_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett vorne - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Saege_Ya": {
+  "varde": 1180,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett vorne - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Saege_Ye": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett vorne - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Saege_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett vorne - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Saege_Ze": {
+  "varde": 360,
+  "modul": "470",
+  "text": "Verriegelung Säge zum Maschinenbett vorne - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Markierer_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Markierer zum Maschinenbett vorne - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Markierer_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Markierer zum Maschinenbett vorne - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Markierer_Ya": {
+  "varde": 470,
+  "modul": "470",
+  "text": "Verriegelung Markierer zum Maschinenbett vorne - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Markierer_Ye": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung Markierer zum Maschinenbett vorne - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Markierer_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Markierer zum Maschinenbett vorne - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Markierer_Ze": {
+  "varde": 100,
+  "modul": "470",
+  "text": "Verriegelung Markierer zum Maschinenbett vorne - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Drucker_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Drucker zum Maschinenbett vorne - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Drucker_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Drucker zum Maschinenbett vorne - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Drucker_Ya": {
+  "varde": 470,
+  "modul": "470",
+  "text": "Verriegelung Drucker zum Maschinenbett vorne - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Drucker_Ye": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung Drucker zum Maschinenbett vorne - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Drucker_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Drucker zum Maschinenbett vorne - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Maschinenbett_vorne_Drucker_Ze": {
+  "varde": 100,
+  "modul": "470",
+  "text": "Verriegelung Drucker zum Maschinenbett vorne - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_im_Kollisionsbereich_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner im Kollisionsbereich - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_im_Kollisionsbereich_Xe": {
+  "varde": 250,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner im Kollisionsbereich - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_im_Kollisionsbereich_Ya": {
+  "varde": -155,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner im Kollisionsbereich - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_im_Kollisionsbereich_Ye": {
+  "varde": 2000,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner im Kollisionsbereich - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_im_Kollisionsbereich_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner im Kollisionsbereich - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_im_Kollisionsbereich_Ze": {
+  "varde": 866,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner im Kollisionsbereich - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_im_Kollisionsbereich_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und X2-Spanner im Kollisionsbereich - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_im_Kollisionsbereich_Xe": {
+  "varde": 250,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und X2-Spanner im Kollisionsbereich - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_im_Kollisionsbereich_Ya": {
+  "varde": -155,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und X2-Spanner im Kollisionsbereich - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_im_Kollisionsbereich_Ye": {
+  "varde": 2000,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und X2-Spanner im Kollisionsbereich - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_im_Kollisionsbereich_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und X2-Spanner im Kollisionsbereich - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_im_Kollisionsbereich_Ze": {
+  "varde": 340,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und X2-Spanner im Kollisionsbereich - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_Xe": {
+  "varde": 428,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_Ya": {
+  "varde": -155,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_Ye": {
+  "varde": 2000,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_X2_Spanner_Ze": {
+  "varde": 866,
+  "modul": "470",
+  "text": "Verriegelung Saege und X2-Spanner - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Markierer_X2_Spanner_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Markierer/Drucker und X2-Spanner - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Markierer_X2_Spanner_Xe": {
+  "varde": 148,
+  "modul": "470",
+  "text": "Verriegelung Markierer/Drucker und X2-Spanner - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Markierer_X2_Spanner_Ya": {
+  "varde": -155,
+  "modul": "470",
+  "text": "Verriegelung Markierer/Drucker und X2-Spanner - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Markierer_X2_Spanner_Ye": {
+  "varde": 2000,
+  "modul": "470",
+  "text": "Verriegelung Markierer/Drucker und X2-Spanner - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Markierer_X2_Spanner_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Markierer/Drucker und X2-Spanner - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Markierer_X2_Spanner_Ze": {
+  "varde": 866,
+  "modul": "470",
+  "text": "Verriegelung Markierer/Drucker und X2-Spanner - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Laenge_Sperrbereich_X": {
+  "varde": 448,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Länge Sperrbereich X",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Xe": {
+  "varde": 20000,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Za": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Vertikalspanner_Ze": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Vertikalspanner - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Horizontalspanner_Laenge_Sperrbereich_X": {
+  "varde": 448,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Horizontalspanner - Länge Sperrbereich X",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Horizontalspanner_Xe": {
+  "varde": 20000,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Horizontalspanner - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Horizontalspanner_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Horizontalspanner - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Horizontalspanner_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Horizontalspanner - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Horizontalspanner_Za": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Horizontalspanner - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Horizontalspanner_Ze": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Horizontalspanner - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Beweglicher_Anschlag_Laenge_Sperrbereich_X": {
+  "varde": 448,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und beweglicher Anschlag - Länge Sperrbereich X",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Beweglicher_Anschlag_Xe": {
+  "varde": 20000,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und beweglicher Anschlag - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Beweglicher_Anschlag_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und beweglicher Anschlag - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Beweglicher_Anschlag_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und beweglicher Anschlag - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Beweglicher_Anschlag_Za": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und beweglicher Anschlag - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Beweglicher_Anschlag_Ze": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und beweglicher Anschlag - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Schwinge_auto_Zufuhr_Laenge_Sperrbereich_X": {
+  "varde": 900,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Schwinge der automatischen Zufuhr - Länge Sperrbereich X",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Schwinge_auto_Zufuhr_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Schwinge der automatischen Zufuhr - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Schwinge_auto_Zufuhr_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Schwinge der automatischen Zufuhr - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Schwinge_auto_Zufuhr_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Schwinge der automatischen Zufuhr - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Schwinge_auto_Zufuhr_Za": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Schwinge der automatischen Zufuhr - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X_Achse_Schwinge_auto_Zufuhr_Ze": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X-Achse und Schwinge der automatischen Zufuhr - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_auto_Abfuhr_Xa": {
+  "varde": 450,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Schieber automatische Abfuhr - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_auto_Abfuhr_Xe": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Schieber automatische Abfuhr - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_auto_Abfuhr_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Schieber automatische Abfuhr - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_auto_Abfuhr_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Schieber automatische Abfuhr - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_auto_Abfuhr_Za": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Schieber automatische Abfuhr - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_auto_Abfuhr_Ze": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Schieber automatische Abfuhr - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_Klappen_Abfuhr_Xa": {
+  "varde": 450,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Abschnitt Ablage Abfuhr hinten - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_Klappen_Abfuhr_Xe": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Abschnitt Ablage Abfuhr hinten - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_Klappen_Abfuhr_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Abschnitt Ablage Abfuhr hinten - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_Klappen_Abfuhr_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Abschnitt Ablage Abfuhr hinten - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_Klappen_Abfuhr_Za": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Abschnitt Ablage Abfuhr hinten - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_und_Klappen_Abfuhr_Ze": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung X2-Achse und Abschnitt Ablage Abfuhr hinten - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Kipptisch_Xa": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Kipptisch - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Kipptisch_Xe": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Kipptisch - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Kipptisch_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Kipptisch - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Kipptisch_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Kipptisch - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Kipptisch_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Kipptisch - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Kipptisch_Ze": {
+  "varde": 340,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Kipptisch - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Spaeneschieber_Xa": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Spaeneschieber - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Spaeneschieber_Xe": {
+  "varde": 1,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Spaeneschieber - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Spaeneschieber_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Spaeneschieber - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Spaeneschieber_Ye": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Spaeneschieber - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Spaeneschieber_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Spaeneschieber - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Z_Achse_und_Spaeneschieber_Ze": {
+  "varde": 245,
+  "modul": "470",
+  "text": "Verriegelung Z-Achse und Spaeneschieber - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Spindel_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung X2 Spanner zur Spindel - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Spindel_Xe": {
+  "varde": 428,
+  "modul": "470",
+  "text": "Verriegelung X2 Spanner zur Spindel - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Spindel_Ya": {
+  "varde": 550,
+  "modul": "470",
+  "text": "Verriegelung X2 Spanner zur Spindel - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Spindel_Ye": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung X2 Spanner zur Spindel - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Spindel_Za": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung X2 Spanner zur Spindel - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Spindel_Ze": {
+  "varde": 750,
+  "modul": "470",
+  "text": "Verriegelung X2 Spanner zur Spindel - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Spindel_Unterflur_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Spindel zum Unterflur - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Spindel_Unterflur_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Spindel zum Unterflur - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Spindel_Unterflur_Ya": {
+  "varde": -100,
+  "modul": "470",
+  "text": "Verriegelung Spindel zum Unterflur - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Spindel_Unterflur_Ye": {
+  "varde": 1765,
+  "modul": "470",
+  "text": "Verriegelung Spindel zum Unterflur - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Spindel_Unterflur_Za": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Spindel zum Unterflur - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Spindel_Unterflur_Ze": {
+  "varde": 500,
+  "modul": "470",
+  "text": "Verriegelung Spindel zum Unterflur - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Spindel_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Unterflur zur Spindel - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Spindel_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Unterflur zur Spindel - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Spindel_Ya": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Unterflur zur Spindel - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Spindel_Ye": {
+  "varde": 450,
+  "modul": "470",
+  "text": "Verriegelung Unterflur zur Spindel - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Spindel_Za": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Unterflur zur Spindel - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Spindel_Ze": {
+  "varde": 450,
+  "modul": "470",
+  "text": "Verriegelung Unterflur zur Spindel - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_Unterflur_Xa": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Saege zum Unterflur - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_Unterflur_Xe": {
+  "varde": 0,
+  "modul": "470",
+  "text": "Verriegelung Saege zum Unterflur - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_Unterflur_Ya": {
+  "varde": -100,
+  "modul": "470",
+  "text": "Verriegelung Saege zum Unterflur - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_Unterflur_Ye": {
+  "varde": 1765,
+  "modul": "470",
+  "text": "Verriegelung Saege zum Unterflur - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_Unterflur_Za": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Saege zum Unterflur - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Saege_Unterflur_Ze": {
+  "varde": 500,
+  "modul": "470",
+  "text": "Verriegelung Saege zum Unterflur - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_Unterflur_Xa": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung X2_Achse zum Unterflur - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_Unterflur_Xe": {
+  "varde": 428,
+  "modul": "470",
+  "text": "Verriegelung X2_Achse zum Unterflur - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_Unterflur_Ya": {
+  "varde": -100,
+  "modul": "470",
+  "text": "Verriegelung X2_Achse zum Unterflur - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_Unterflur_Ye": {
+  "varde": 1760,
+  "modul": "470",
+  "text": "Verriegelung X2_Achse zum Unterflur - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_Unterflur_Za": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung X2_Achse zum Unterflur - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X2_Achse_Unterflur_Ze": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung X2_Achse zum Unterflur - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Tisch_Unterflur_Xa": {
+  "varde": 5,
+  "modul": "470",
+  "text": "Verriegelung Tisch zum Unterflur - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Tisch_Unterflur_Xe": {
+  "varde": 15,
+  "modul": "470",
+  "text": "Verriegelung Tisch zum Unterflur - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Tisch_Unterflur_Ya": {
+  "varde": -100,
+  "modul": "470",
+  "text": "Verriegelung Tisch zum Unterflur - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Tisch_Unterflur_Ye": {
+  "varde": 1760,
+  "modul": "470",
+  "text": "Verriegelung Tisch zum Unterflur - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Tisch_Unterflur_Za": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Tisch zum Unterflur - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Tisch_Unterflur_Ze": {
+  "varde": 9999,
+  "modul": "470",
+  "text": "Verriegelung Tisch zum Unterflur - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Abdeckblech_Xa": {
+  "varde": 5,
+  "modul": "470",
+  "text": "Verriegelung Unterflurfraeser zum Abdeckblech - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Abdeckblech_Xe": {
+  "varde": 15,
+  "modul": "470",
+  "text": "Verriegelung Unterflurfraeser zum Abdeckblech - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Abdeckblech_Ya": {
+  "varde": 1000,
+  "modul": "470",
+  "text": "Verriegelung Unterflurfraeser zum Abdeckblech - Ya",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Abdeckblech_Ye": {
+  "varde": 1760,
+  "modul": "470",
+  "text": "Verriegelung Unterflurfraeser zum Abdeckblech - Ye",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Abdeckblech_Za": {
+  "varde": -9999,
+  "modul": "470",
+  "text": "Verriegelung Unterflurfraeser zum Abdeckblech - Za",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Unterflur_Abdeckblech_Ze": {
+  "varde": 100,
+  "modul": "470",
+  "text": "Verriegelung Unterflurfraeser zum Abdeckblech - Ze",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X1_Greifer_und_Portal_Xa": {
+  "varde": -20000,
+  "modul": "470",
+  "text": "Verriegelung X1 Greifer zum Portal - Xa",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_X1_Greifer_und_Portal_Xe": {
+  "varde": -10000,
+  "modul": "470",
+  "text": "Verriegelung X1 Greifer zum Portal - Xe",
+  "fil": "f2_x.fix"
+ },
+ "GED_470_Anschlagleiste_Freigabe_beim_Drucken": {
+  "varde": 2300,
+  "modul": "470",
+  "text": "Freigabe Anschlagleiste vorne beim Drucken",
+  "fil": "f2_x.fix"
+ },
+ "GET_610_Diagnose_horizontal_loesen": {
+  "varde": "t#5000ms",
+  "enhet": "s",
+  "modul": "610",
+  "text": "Diagnose horizontal lösen",
+  "fil": "f2_x.fix"
+ },
+ "GEX_710_Bremse_vorhanden": {
+  "varde": "TRUE",
+  "modul": "710",
+  "text": "Bremszylinder vorhanden 0=aus / 1=ein",
+  "fil": "f2_x.fix"
+ },
+ "GED_710_Ablegeposition": {
+  "varde": 500,
+  "enhet": "mm",
+  "modul": "710",
+  "text": "Ablegeposition Softwareendschalter X2 - mm 0=Version 1",
+  "fil": "f2_x.fix"
+ },
+ "GED_710_Fusstaster_aktiv": {
+  "varde": 20000,
+  "enhet": "mm",
+  "modul": "710",
+  "text": "Länge ab welcher der Fusstaster aktiv ist",
+  "fil": "f2_x.fix"
+ },
+ "GED_710_Fusstaster_Betriebsart": {
+  "varde": 0,
+  "modul": "710",
+  "text": "Betriebsart: 0= ohne schieben / 1= mit schieben",
+  "fil": "f2_x.fix"
+ },
+ "GED_710_Lichtgittermodus": {
+  "varde": 1,
+  "enhet": "mm",
+  "modul": "710",
+  "text": "Lichtschrankenmodus 0=Dunkelschaltend ELG 1=Hellschaltend MLG",
+  "fil": "f2_x.fix"
+ },
+ "GED_903_f2_x": {
+  "varde": 1,
+  "modul": "903",
+  "text": "F2_x Semaphore",
+  "fil": "f2_x.fix"
+ }
+}

@@ -1,0 +1,1683 @@
+[
+ {
+  "m": 0,
+  "syn": "MNS_SNS",
+  "text": "programmierter Halt, unbedingt   ???"
+ },
+ {
+  "m": 1,
+  "syn": "MNS_SNS",
+  "text": "programmierter Halt, bedingt"
+ },
+ {
+  "m": 2,
+  "syn": "keine",
+  "text": "Programm-Ende"
+ },
+ {
+  "m": 3,
+  "syn": "MVS_SLM",
+  "axel": "S",
+  "text": "Spindel Rechtslauf"
+ },
+ {
+  "m": 4,
+  "syn": "MVS_SLM",
+  "axel": "S",
+  "text": "Spindel Linkslauf"
+ },
+ {
+  "m": 5,
+  "syn": "MVS_SLM",
+  "axel": "S",
+  "text": "Spindel Halt"
+ },
+ {
+  "m": 6,
+  "syn": "MVS_SVS",
+  "axel": "S",
+  "text": "Werkzeugwechsel"
+ },
+ {
+  "m": 7,
+  "syn": "MOS",
+  "text": "Absaugung 1 ein"
+ },
+ {
+  "m": 8,
+  "syn": "MVS_SVS",
+  "text": "Absaugung 2 ein"
+ },
+ {
+  "m": 9,
+  "syn": "MOS",
+  "text": "Absaugung 1 aus"
+ },
+ {
+  "m": 10,
+  "syn": "MNS_SNS",
+  "axel": "S",
+  "text": "Tastung schliessen / klemmen"
+ },
+ {
+  "m": 11,
+  "syn": "MNS_SNS",
+  "axel": "S",
+  "text": "Tastung oeffnen / Klemmung loesen"
+ },
+ {
+  "m": 12,
+  "syn": "MVS_SVS",
+  "axel": "S",
+  "text": "Ablasen ein"
+ },
+ {
+  "m": 13,
+  "syn": "MNS_SNS",
+  "axel": "S",
+  "text": "Ablasen aus"
+ },
+ {
+  "m": 15,
+  "syn": "MNS_SNS",
+  "axel": "Z",
+  "text": "Aggregat in Arbeitsstellung"
+ },
+ {
+  "m": 16,
+  "syn": "MNS_SNS",
+  "axel": "Z",
+  "text": "Aggregat in Ruhestellung"
+ },
+ {
+  "m": 17,
+  "syn": "keine",
+  "text": "Unterprogrammende"
+ },
+ {
+  "m": 29,
+  "syn": "keine",
+  "text": "Programmende ohne Meldung an SPS"
+ },
+ {
+  "m": 30,
+  "syn": "MOS",
+  "text": "Programmende"
+ },
+ {
+  "m": 32,
+  "syn": "MOS",
+  "text": "Program Abbruch"
+ },
+ {
+  "m": 35,
+  "syn": "MNS_SNS",
+  "axel": "Z",
+  "text": "Werkzeugklemmung auf WZW 8/12"
+ },
+ {
+  "m": 36,
+  "syn": "MNS_SNS",
+  "axel": "Z",
+  "text": "Werkzeugklemmung zu WZW 8/12"
+ },
+ {
+  "m": 65,
+  "syn": "MVS_SNS",
+  "axel": "Z",
+  "text": "Referenzfahrt Werkzeugwechsler"
+ },
+ {
+  "m": 181,
+  "syn": "MVS_SNS",
+  "axel": "Z",
+  "text": "Werkzeugwechsel rechtsdrehen 8/12"
+ },
+ {
+  "m": 182,
+  "syn": "MVS_SNS",
+  "axel": "Z",
+  "text": "Werkzeugwechsel linksdrehen 8/12"
+ },
+ {
+  "m": 185,
+  "syn": "MVS_SNS",
+  "text": "Schutz/Absaugehaube auf"
+ },
+ {
+  "m": 186,
+  "syn": "MVS_SNS",
+  "text": "Schutz/Absaugehaube ab"
+ },
+ {
+  "m": 191,
+  "syn": "MVS_SNS",
+  "text": "El. Schnittstelle Hauptstrom 1 Ein"
+ },
+ {
+  "m": 192,
+  "syn": "MVS_SNS",
+  "text": "El. Schnittstelle Hauptstrom 1 Aus"
+ },
+ {
+  "m": 193,
+  "syn": "MVS_SNS",
+  "text": "El. Schnittstelle Hauptstrom 2 Ein"
+ },
+ {
+  "m": 194,
+  "syn": "MVS_SNS",
+  "text": "El. Schnittstelle Hauptstrom 2 Aus"
+ },
+ {
+  "m": 219,
+  "syn": "MOS",
+  "text": "Spindelkonus abblasen"
+ },
+ {
+  "m": 240,
+  "syn": "MVS_SNS",
+  "text": "Alle Einheiten auf"
+ },
+ {
+  "m": 241,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 242,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 243,
+  "syn": "MVS_SNS",
+  "text": "Achsen lastfrei einschalten"
+ },
+ {
+  "m": 244,
+  "syn": "MVS_SNS",
+  "text": "Achsen lastfrei ausschalten"
+ },
+ {
+  "m": 245,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 246,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 247,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 248,
+  "syn": "MVS_SNS",
+  "text": "Zentralschmierung einschalten"
+ },
+ {
+  "m": 249,
+  "syn": "MVS_SNS",
+  "text": "Programm .start0 beendet"
+ },
+ {
+  "m": 250,
+  "syn": "MVS_SNS",
+  "text": "Zentralschmierung OK"
+ },
+ {
+  "m": 251,
+  "syn": "MNS_SNS",
+  "text": "Dummy (Spindelrueckzug nach oben"
+ },
+ {
+  "m": 252,
+  "syn": "MNS_SNS",
+  "text": "Dummy (Spindelrueckzug nach unten"
+ },
+ {
+  "m": 253,
+  "syn": "MVS_SNS",
+  "text": "Zentralschmierung ausschalten"
+ },
+ {
+  "m": 254,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 255,
+  "syn": "MVS_SNS",
+  "text": "Werkzeugwechsler Werkzeug aufräumen"
+ },
+ {
+  "m": 256,
+  "syn": "MVS_SNS",
+  "text": "\"Achtung doppelt belegt\" einmal Werkzeugwechsler, einmal MU711 Daten löschen"
+ },
+ {
+  "m": 257,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 258,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 259,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 260,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 261,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 262,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 263,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 264,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 265,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 266,
+  "syn": "MVS_SNS",
+  "text": "Säge Vektoraggregat Flex 5 Bremse loesen (festes Werkzeug"
+ },
+ {
+  "m": 267,
+  "syn": "MVS_SNS",
+  "text": "Säge Vektoraggregat Flex 5 Bremse schliessen (festes Werkzeug"
+ },
+ {
+  "m": 268,
+  "syn": "MOS",
+  "text": "Säge Verriegelungsbolzen ohne Quittierung aktiv (schuetteln festes Werkzeug"
+ },
+ {
+  "m": 269,
+  "syn": "MOS",
+  "text": "Säge Verriegelungsbolzen ohne Quittierung deaktiv (schuetteln festes Werkzeug"
+ },
+ {
+  "m": 270,
+  "syn": "MVS_SNS",
+  "text": "Spindel Vektoraggregat Bolzen aktiv / Klemmung lösen"
+ },
+ {
+  "m": 271,
+  "syn": "MVS_SNS",
+  "text": "Spindel Vektoraggregat Bolzen Grundstellung / Klemmung spannen"
+ },
+ {
+  "m": 272,
+  "syn": "MVS_SNS",
+  "text": "441 Pickup Saegeblattklemmung auf offen abfragen"
+ },
+ {
+  "m": 273,
+  "syn": "MVS_SNS",
+  "text": "Pickup auf Grundstellung fahren"
+ },
+ {
+  "m": 274,
+  "syn": "MVS_SNS",
+  "text": "Säge Vektoraggregat Version 1+2 Verriegelungsbolzen aktiv"
+ },
+ {
+  "m": 275,
+  "syn": "MVS_SNS",
+  "text": "Säge Vektoraggregat Version 1+2 Verriegelungsbolzen deaktiv"
+ },
+ {
+  "m": 276,
+  "syn": "MVS_SNS",
+  "text": "Abfrage Schwingungssensor aktiv"
+ },
+ {
+  "m": 277,
+  "syn": "MVS_SNS",
+  "text": "NC-Satz quitieren"
+ },
+ {
+  "m": 278,
+  "syn": "MVS_SNS",
+  "text": "Balken eingelegt quittieren"
+ },
+ {
+  "m": 279,
+  "syn": "MVS_SNS",
+  "text": "Programm-Halt zum Pressen"
+ },
+ {
+  "m": 280,
+  "syn": "MVS_SNS",
+  "text": "Nagelplattenpresse Automatik pressen bis Druck 1"
+ },
+ {
+  "m": 281,
+  "syn": "MVS_SNS",
+  "text": "Nagelplattenpresse Automatik pressen bis Druck 2"
+ },
+ {
+  "m": 282,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 283,
+  "syn": "MOS",
+  "text": "210 Bauteilbreitenkontrolle ausschalten !!unquittiert!!"
+ },
+ {
+  "m": 284,
+  "syn": "MVS_SNS",
+  "text": "001 Bauteilmasse quittieren"
+ },
+ {
+  "m": 285,
+  "syn": "MVS_SNS",
+  "text": "210 Lichtaster Balken-Vorderkante pruefen"
+ },
+ {
+  "m": 286,
+  "syn": "MVS_SNS",
+  "text": "210 Beweglicher Anschlag vor"
+ },
+ {
+  "m": 287,
+  "syn": "MVS_SNS",
+  "text": "210 Beweglicher Anschlag zurück"
+ },
+ {
+  "m": 288,
+  "syn": "MVS_SNS",
+  "text": "210 Spaeneschieber zur Zufuhrseite"
+ },
+ {
+  "m": 289,
+  "syn": "MVS_SNS",
+  "text": "210 Spaeneschieber zur Abfuhrseite"
+ },
+ {
+  "m": 290,
+  "syn": "MVS_SNS",
+  "text": "210 Spaeneschieber vor und zurueck auf die Reise schicken"
+ },
+ {
+  "m": 291,
+  "syn": "MVS_SNS",
+  "text": "210 Spaeneschieber unquitiert zur Abfuhrseite"
+ },
+ {
+  "m": 292,
+  "syn": "MVS_SNS",
+  "text": "210 Zufuhrspannung horizontal spannen"
+ },
+ {
+  "m": 293,
+  "syn": "MVS_SNS",
+  "text": "210 Spannen voreilend"
+ },
+ {
+  "m": 294,
+  "syn": "MVS_SNS",
+  "text": "210 Zufuhrspannung horizontal loesen"
+ },
+ {
+  "m": 295,
+  "syn": "MVS_SNS",
+  "text": "210 Zufuhrspannung vertikal spannen"
+ },
+ {
+  "m": 296,
+  "syn": "MVS_SNS",
+  "text": "210 Messung Nulpunktverschiebung"
+ },
+ {
+  "m": 297,
+  "syn": "MVS_SNS",
+  "text": "210 Zufuhrspannung vertikal loesen"
+ },
+ {
+  "m": 298,
+  "syn": "MVS_SNS",
+  "text": "210 Zufuhrspannung Bremse zu"
+ },
+ {
+  "m": 299,
+  "syn": "MVS_SNS",
+  "text": "210 Zufuhrspannung Bremse loesen"
+ },
+ {
+  "m": 300,
+  "syn": "MVS_SNS",
+  "text": "151 Markierer Grundstellung (langer Hub und Zusatzhub)"
+ },
+ {
+  "m": 301,
+  "syn": "MVS_SNS",
+  "text": "151 Markierer ab (langer Hub)"
+ },
+ {
+  "m": 302,
+  "syn": "MVS_SNS",
+  "text": "151 Unterstuetzung ein"
+ },
+ {
+  "m": 303,
+  "syn": "MVS_SNS",
+  "text": "122 Markierer Unterflur Grundstellung"
+ },
+ {
+  "m": 304,
+  "syn": "MVS_SNS",
+  "text": "122 Markierer Unterflur Arbeitsstellung"
+ },
+ {
+  "m": 305,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 306,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 307,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 308,
+  "syn": "MVS_SNS",
+  "text": "151 Markierer Zusatzhub auf"
+ },
+ {
+  "m": 309,
+  "syn": "MVS_SNS",
+  "text": "151 Markierer Zusatzhub start (auf/oder ab)"
+ },
+ {
+  "m": 310,
+  "syn": "MVS_SNS",
+  "text": "151 Signierer Abblasen ein (wird nur in der SPS benuetzt"
+ },
+ {
+  "m": 311,
+  "syn": "MVS_SNS",
+  "text": "151 Signierer Abblasen aus (wird nur in der SPS benuetzt"
+ },
+ {
+  "m": 312,
+  "syn": "MVS_SNS",
+  "text": "151 Signierer Grundstellung"
+ },
+ {
+  "m": 313,
+  "syn": "MVS_SNS",
+  "text": "151 Signierer ab"
+ },
+ {
+  "m": 314,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 315,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 316,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 317,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 318,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 319,
+  "syn": "MOS",
+  "text": "151 Signierer Text start"
+ },
+ {
+  "m": 320,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 321,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 322,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 323,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 324,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 325,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 326,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 327,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 328,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 329,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 330,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 331,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 332,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 333,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 334,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 335,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 336,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 337,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 338,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 339,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 340,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 341,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 342,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 343,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 344,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 345,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 346,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 347,
+  "syn": "MVS_SNS",
+  "text": "131 Seage Motor Drehfeld wieder fangen und Gas"
+ },
+ {
+  "m": 348,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor austrudeln lassen"
+ },
+ {
+  "m": 349,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 350,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor Arbeitsdrehzahl aus"
+ },
+ {
+  "m": 351,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor Arbeitsdrehzahl ein"
+ },
+ {
+  "m": 352,
+  "syn": "MOS",
+  "text": "131 Saege Motor Vorab ein Rechtslauf"
+ },
+ {
+  "m": 353,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor ein Rechtslauf"
+ },
+ {
+  "m": 354,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor ein Linkslauf"
+ },
+ {
+  "m": 355,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor aus"
+ },
+ {
+  "m": 356,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor Vorab aus"
+ },
+ {
+  "m": 357,
+  "syn": "MVS_SNS",
+  "text": "131 Saege Motor Vorab ein Linkslauf"
+ },
+ {
+  "m": 358,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 359,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 360,
+  "syn": "MVS_SNS",
+  "text": "901 Werkzeugwechsler vor"
+ },
+ {
+  "m": 361,
+  "syn": "MVS_SNS",
+  "text": "901 Werkzeugwechsler zurueck"
+ },
+ {
+  "m": 362,
+  "syn": "MVS_SNS",
+  "text": "051 Werkzeugwechsler Abdeckung oeffnen"
+ },
+ {
+  "m": 363,
+  "syn": "MVS_SNS",
+  "text": "051 Werkzeugwechsler Abdeckung schliessen"
+ },
+ {
+  "m": 364,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 365,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 366,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 367,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 368,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 369,
+  "syn": "MVS_SNS",
+  "text": "710 Abfrage, ob die Klappe der Ueberlaenge unten ist"
+ },
+ {
+  "m": 370,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Greifer horizontal loesen"
+ },
+ {
+  "m": 371,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 372,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Greifer horizontal spannen"
+ },
+ {
+  "m": 373,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Greifer vertikal loesen"
+ },
+ {
+  "m": 374,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 375,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Greifer vertikal spannen"
+ },
+ {
+  "m": 376,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Auflagetisch Arbeitsstellung"
+ },
+ {
+  "m": 377,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Auflagetisch Grundstellung"
+ },
+ {
+  "m": 378,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Klemmung Auflagetisch schliessen"
+ },
+ {
+  "m": 379,
+  "syn": "MVS_SNS",
+  "text": "710 Achse X2 Klemmung Auflagetisch oeffnen"
+ },
+ {
+  "m": 380,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "131 Konus abblasen ein"
+ },
+ {
+  "m": 381,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "131 Konus abblasen aus"
+ },
+ {
+  "m": 382,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "111 Flex5 Bolzen ein"
+ },
+ {
+  "m": 383,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "111 Flex5 Bolzen aus"
+ },
+ {
+  "m": 384,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 385,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 386,
+  "syn": "MVS_SNS",
+  "text": "710 CNC fragt SPS: ist Abfuhr in Grundstellung?"
+ },
+ {
+  "m": 387,
+  "syn": "MVS_SNS",
+  "text": "710 Abfuhr Quertransport in Grundstellung fahren"
+ },
+ {
+  "m": 388,
+  "syn": "MVS_SNS",
+  "text": "710 Abfuhr Quertransport Balken ausfördern"
+ },
+ {
+  "m": 389,
+  "syn": "MVS_SNS",
+  "text": "710 Abfuhr Teile in der SPS speichern"
+ },
+ {
+  "m": 390,
+  "syn": "MVS_SNS",
+  "text": "710 Abfuhr Bremse Grundstellung"
+ },
+ {
+  "m": 391,
+  "syn": "MVS_SNS",
+  "text": "710 Abfuhr Bremse ein"
+ },
+ {
+  "m": 392,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 393,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 394,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 395,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 396,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 397,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 398,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 399,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 400,
+  "syn": "MVS_SNS",
+  "text": "Achsverriegelung aus"
+ },
+ {
+  "m": 401,
+  "syn": "MVS_SNS",
+  "text": "Achsverriegelung ein"
+ },
+ {
+  "m": 402,
+  "syn": "MVS_SNS",
+  "text": "Achswerte Abspeichern"
+ },
+ {
+  "m": 403,
+  "syn": "MVS_SNS",
+  "text": "Achswerte fuer freifahren Abspeichern"
+ },
+ {
+  "m": 404,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 405,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 406,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 407,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 408,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 409,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 410,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 411,
+  "syn": "MNS_SNS",
+  "axel": "Z",
+  "text": "FLEX5-Aggregat Andockvorrichtung  nach unten"
+ },
+ {
+  "m": 412,
+  "syn": "MNS_SNS",
+  "axel": "Z",
+  "text": "FLEX5-Aggregat Andockvorrichtung  nach oben"
+ },
+ {
+  "m": 413,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 414,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 415,
+  "syn": "MOS",
+  "text": "Hauptprogramm Fixtool..."
+ },
+ {
+  "m": 416,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 417,
+  "syn": "MVS_SNS",
+  "text": "Spindel verzoegert aus"
+ },
+ {
+  "m": 418,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 419,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 420,
+  "syn": "MOS",
+  "text": "frei"
+ },
+ {
+  "m": 421,
+  "syn": "MOS",
+  "text": "frei"
+ },
+ {
+  "m": 422,
+  "syn": "MOS",
+  "text": "Spindelkuehlung ein"
+ },
+ {
+  "m": 423,
+  "syn": "MOS",
+  "text": "Spindelkuehlung aus"
+ },
+ {
+  "m": 424,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 425,
+  "syn": "MOS",
+  "text": "WUPWorks naechste Datei"
+ },
+ {
+  "m": 426,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 427,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 428,
+  "syn": "MVS_SNS",
+  "text": "618 Zufuhr Quertransport in Grundstellung fahren"
+ },
+ {
+  "m": 429,
+  "syn": "MVS_SNS",
+  "text": "618 Zufuhr Quertransport Balken anfordern"
+ },
+ {
+  "m": 430,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 431,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 432,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 433,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 434,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 435,
+  "syn": "MVS_SNS",
+  "text": "151 Japanischer Drucker vor"
+ },
+ {
+  "m": 436,
+  "syn": "MVS_SNS",
+  "text": "151 Japanischer Drucker zurück"
+ },
+ {
+  "m": 437,
+  "syn": "MVS_SNS",
+  "text": "151 Japanischer Drucker Start"
+ },
+ {
+  "m": 438,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 439,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 440,
+  "syn": "MVS_SNS",
+  "text": "122 Unterfluraggregat Abfallschieber vor"
+ },
+ {
+  "m": 441,
+  "syn": "MVS_SNS",
+  "text": "122 Unterfluraggregat Abfallschieber zurueck"
+ },
+ {
+  "m": 442,
+  "syn": "MVS_SNS",
+  "text": "122 Unterfluraggregat Abfallschieber Zyklus vor-zurueck"
+ },
+ {
+  "m": 443,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 444,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 445,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 446,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 447,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 448,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 449,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 450,
+  "syn": "MVS_SNS",
+  "text": "610 Horizontale Rolle vor"
+ },
+ {
+  "m": 451,
+  "syn": "MVS_SNS",
+  "text": "610 Horizontale Rolle Grundstellung"
+ },
+ {
+  "m": 452,
+  "syn": "MVS_SNS",
+  "text": "610 Wendestation ab und loesen"
+ },
+ {
+  "m": 453,
+  "syn": "MVS_SNS",
+  "text": "610 Wendestation auf und spannen"
+ },
+ {
+  "m": 454,
+  "syn": "MVS_SNS",
+  "text": "610 X1 Spanner offen"
+ },
+ {
+  "m": 455,
+  "syn": "MVS_SNS",
+  "text": "610 Umkanten"
+ },
+ {
+  "m": 456,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Holz Haltezylinder fuer Umkanten ab"
+ },
+ {
+  "m": 457,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Holz Haltezylinder fuer Umkanten auf"
+ },
+ {
+  "m": 458,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Greifer horizontal spannen"
+ },
+ {
+  "m": 459,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Greifer horizontal oeffnen"
+ },
+ {
+  "m": 460,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Greifer vertikal spannen"
+ },
+ {
+  "m": 461,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Greifer vertikal oeffnen"
+ },
+ {
+  "m": 462,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Messfahrt 1 \"suche Balkenende\" vorwaerts"
+ },
+ {
+  "m": 463,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Messfahrt 2 \"fahre zum Balkenanfang\""
+ },
+ {
+  "m": 464,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Messfahrt 3 \"suche Balkenende\" rueckwaerts"
+ },
+ {
+  "m": 465,
+  "syn": "MVS_SNS",
+  "text": "610 Zufuhr Lichtaster pruefen"
+ },
+ {
+  "m": 466,
+  "syn": "MVS_SNS",
+  "text": "610 Anschlagleiste auf"
+ },
+ {
+  "m": 467,
+  "syn": "MVS_SNS",
+  "text": "610 Anschlagleiste ab"
+ },
+ {
+  "m": 468,
+  "syn": "MVS_SNS",
+  "text": "610 Anschlagleiste vorn auf"
+ },
+ {
+  "m": 469,
+  "syn": "MVS_SNS",
+  "text": "610 Anschlagleiste vorn ab"
+ },
+ {
+  "m": 470,
+  "syn": "MVS_SNS",
+  "text": "618 Quertransport Balken einfoerdern laeuft"
+ },
+ {
+  "m": 471,
+  "syn": "MVS_SNS",
+  "text": "618 Anhebeschienen ab"
+ },
+ {
+  "m": 472,
+  "syn": "MVS_SNS",
+  "text": "618 Zufuhr Balken umkannten starten"
+ },
+ {
+  "m": 473,
+  "syn": "MVS_SNS",
+  "text": "618 Band x ms zurueck"
+ },
+ {
+  "m": 474,
+  "syn": "MVS_SNS",
+  "text": "618 Warten bis balken wieder eingefoerdert"
+ },
+ {
+  "m": 475,
+  "syn": "MVS_SNS",
+  "text": "610 Greifer entlasten"
+ },
+ {
+  "m": 476,
+  "syn": "MOS",
+  "axel": "S",
+  "text": "Pruefluft Pneumatikschnittstelle Y10.1 EIN"
+ },
+ {
+  "m": 477,
+  "syn": "MOS",
+  "axel": "S",
+  "text": "Pruefluft Pneumatikschnittstelle Y10.1 AUS"
+ },
+ {
+  "m": 478,
+  "syn": "MOS",
+  "axel": "S",
+  "text": "Pruefluft Pneumatikschnittstelle Y11.1 EIN"
+ },
+ {
+  "m": 479,
+  "syn": "MOS",
+  "axel": "S",
+  "text": "Pruefluft Pneumatikschnittstelle Y11.1 AUS"
+ },
+ {
+  "m": 480,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "Abfrage Drucksensor Druck erreicht"
+ },
+ {
+  "m": 481,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "Abfrage Drucksensor Druck abgefallen"
+ },
+ {
+  "m": 482,
+  "syn": "MVS_SNS",
+  "axel": "Z",
+  "text": "Kammwechsler einruecken"
+ },
+ {
+  "m": 483,
+  "syn": "MVS_SNS",
+  "axel": "Z",
+  "text": "Kammwechsler ausruecken"
+ },
+ {
+  "m": 484,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 485,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 486,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 487,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 488,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 489,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 490,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 491,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 492,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 493,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 494,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 495,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 496,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 497,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 498,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 499,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 500,
+  "syn": "MVS_SNS",
+  "text": "Dummy"
+ },
+ {
+  "m": 501,
+  "syn": "MOS",
+  "text": "Dummy"
+ },
+ {
+  "m": 502,
+  "syn": "MOS",
+  "text": "Dummy"
+ },
+ {
+  "m": 503,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 504,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 505,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 506,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 507,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 508,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 509,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 510,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 511,
+  "syn": "MVS_SNS",
+  "text": ""
+ },
+ {
+  "m": 512,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 513,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 514,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 515,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 516,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 517,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 518,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 519,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 520,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 521,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 522,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 523,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 524,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 525,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 526,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 527,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 528,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 529,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 530,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 531,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 532,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 533,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 534,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 535,
+  "syn": "MVS_SNS",
+  "text": "frei"
+ },
+ {
+  "m": 536,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "Werkzeug entspannen Y10.2 EIN"
+ },
+ {
+  "m": 537,
+  "syn": "MVS_SNS",
+  "axel": "S",
+  "text": "Werkzeug spannen Y10.2 AUS"
+ }
+]

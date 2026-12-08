@@ -1,0 +1,201 @@
+{
+  "fbb64048564c04f056c686284e850946d5ea760604525b722ad76fcfd86f0d34": {
+    "btl": "step-btl-facit/uterum-takstolar-2026-11-26T09-37-43.btl",
+    "btlSha256": "61b666df3c54f01677082f9c1e386f1c780d05a9580c0bba76014f7ef1e19674",
+    "delar": [
+      {
+        "step": "frontBeam_0_0",
+        "btlIndex": 9,
+        "axlar": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "step": "backBeam_1_1",
+        "btlIndex": 10,
+        "axlar": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "step": "rafter_2_2",
+        "btlIndex": 0,
+        "axlar": [
+          1,
+          2,
+          -3
+        ]
+      },
+      {
+        "step": "rafter_3_3",
+        "btlIndex": 1,
+        "axlar": [
+          1,
+          2,
+          -3
+        ]
+      },
+      {
+        "step": "rafter_4_4",
+        "btlIndex": 2,
+        "axlar": [
+          1,
+          2,
+          -3
+        ]
+      },
+      {
+        "step": "sideBeam_beam_5_5",
+        "btlIndex": 3,
+        "axlar": [
+          -1,
+          -2,
+          3
+        ],
+        "varning": "STEP och original-BTL har olika geometri vid sidobärlinans urtag."
+      },
+      {
+        "step": "sideBeam_beam_6_6",
+        "btlIndex": 4,
+        "axlar": [
+          -1,
+          -2,
+          3
+        ],
+        "varning": "STEP och original-BTL har olika geometri vid sidobärlinans urtag."
+      },
+      {
+        "step": "backPost_0_m0",
+        "btlIndex": 5,
+        "axlar": [
+          -1,
+          -3,
+          -2
+        ]
+      },
+      {
+        "step": "backPost_1_m1",
+        "btlIndex": 6,
+        "axlar": [
+          1,
+          -2,
+          -3
+        ]
+      },
+      {
+        "step": "frontPost_2_m2",
+        "btlIndex": 7,
+        "axlar": [
+          -1,
+          -2,
+          3
+        ]
+      },
+      {
+        "step": "frontPost_3_m3",
+        "btlIndex": 8,
+        "axlar": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "step": "kil_4_m4",
+        "btlIndex": 11,
+        "axlar": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "step": "kil_5_m5",
+        "btlIndex": 13,
+        "axlar": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "step": "kil_6_m6",
+        "btlIndex": 15,
+        "axlar": [
+          1,
+          3,
+          2
+        ],
+        "varning": "Originalets BTL-ämne är 417,3 mm och STEP-delen sträcker sig 428,8 mm i längdaxeln."
+      },
+      {
+        "step": "kil_7_m7",
+        "btlIndex": 12,
+        "axlar": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "step": "kil_8_m8",
+        "btlIndex": 14,
+        "axlar": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "step": "kil_9_m9",
+        "btlIndex": 16,
+        "axlar": [
+          1,
+          3,
+          2
+        ],
+        "varning": "Originalets BTL-ämne är 417,3 mm och STEP-delen sträcker sig 428,8 mm i längdaxeln."
+      },
+      {
+        "step": "kortling_10_m10",
+        "btlIndex": 17,
+        "axlar": [
+          -1,
+          3,
+          -2
+        ]
+      },
+      {
+        "step": "kortling_11_m11",
+        "btlIndex": 19,
+        "axlar": [
+          1,
+          2,
+          -3
+        ]
+      },
+      {
+        "step": "kortling_12_m12",
+        "btlIndex": 18,
+        "axlar": [
+          1,
+          3,
+          -2
+        ]
+      },
+      {
+        "step": "kortling_13_m13",
+        "btlIndex": 20,
+        "axlar": [
+          -1,
+          2,
+          -3
+        ]
+      }
+    ]
+  }
+}

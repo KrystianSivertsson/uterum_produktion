@@ -1,0 +1,4526 @@
+[
+ {
+  "namn": "IW_FBD_CU_471_A1_0",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW0",
+  "textDe": "CU_ZSW",
+  "textSv": "Control Unit statusord (telegram 390), bit 3 = störning",
+  "bmk": "=001+E01-A30"
+ },
+ {
+  "namn": "IX_24V_CU_471_K3",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "471",
+  "adress": "%IX1.0",
+  "textDe": "Rückführkreis Achsen 1",
+  "textSv": "Återkopplingskrets axlar 1 (CU-ingång X122.1, kopplad till STO-funktion p9620 – säkerhetshårdvara)",
+  "bmk": "=001+E01-A30-X122.1"
+ },
+ {
+  "namn": "IX_24V_CU_471_US",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "471",
+  "adress": "%IX1.1",
+  "textDe": "Unterspannung",
+  "textSv": "Underspänning (CU X122)",
+  "bmk": "=001+E01-A30-X122.2"
+ },
+ {
+  "namn": "IX_24V_CU_471_U1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "471",
+  "adress": "%IX1.9",
+  "textDe": "Messtaster 01",
+  "textSv": "Mätprob 01 (snabb ingång på CU X122, Z1-axeln)",
+  "bmk": "=001+E01-A30-X122.10"
+ },
+ {
+  "namn": "IW_FBD_SL_471_N200_0",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW4",
+  "textDe": "E_ZSW1",
+  "textSv": "Matningsenhet N200 statusord 1: bit0 tillslagsberedd, 1 driftberedd, 2 drift, 3 störning, 6 tillslagsspärr, 11 förladdning klar, 12 nätkontaktor sluten",
+  "bmk": "=001+E01-N200"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW5",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M10_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID3",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW8",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW9",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW10",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M10_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID6",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M10_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID7",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW16",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M10_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID9",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M10_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID10",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW22",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW23",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW24",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M10_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW25",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW26",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M11_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID14",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW30",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW31",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW32",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M11_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID17",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M11_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID18",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW38",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M11_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID20",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M11_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID21",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW44",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW45",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW46",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M11_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW47",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW48",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M20_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID25",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW52",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW53",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW54",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M20_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID28",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M20_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID29",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW60",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M20_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID31",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M20_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID32",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW66",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW67",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW68",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M20_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW69",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW70",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M30_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID36",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW74",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW75",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW76",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M30_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID39",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M30_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID40",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW82",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M30_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID42",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M30_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID43",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW88",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW89",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW90",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M30_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW91",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW92",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M40_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID47",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW96",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW97",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW98",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M40_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID50",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M40_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID51",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW104",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M40_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID53",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "ID_FBD_AX_471_M40_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%ID54",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW110",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW111",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW112",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_AX_471_M40_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%IW113",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "IW_FBD_CU_472_A1_0",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW114",
+  "textDe": "CU_ZSW",
+  "textSv": "Control Unit statusord (telegram 390), bit 3 = störning",
+  "bmk": "=001+E01-A30"
+ },
+ {
+  "namn": "IX_24V_CU_472_K3",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "472",
+  "adress": "%IX115.0",
+  "textDe": "Rückführkreis Achsen 1",
+  "textSv": "Återkopplingskrets axlar 1 (CU-ingång X122.1, kopplad till STO-funktion p9620 – säkerhetshårdvara)",
+  "bmk": "=001+E01-A30-X122.1"
+ },
+ {
+  "namn": "IX_24V_CU_472_US",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "472",
+  "adress": "%IX115.1",
+  "textDe": "Unterspannung",
+  "textSv": "Underspänning (CU X122)",
+  "bmk": "=001+E01-A30-X122.2"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW118",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M31_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID60",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW122",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW123",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW124",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M31_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID63",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M31_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID64",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW130",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M31_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID66",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M31_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID67",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW136",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW137",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW138",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M31_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW139",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW140",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M42_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID71",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW144",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW145",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW146",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M42_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID74",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M42_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID75",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW152",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M42_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID77",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M42_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID78",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW158",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW159",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW160",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M42_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW161",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW162",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M22_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID82",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW166",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW167",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW168",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M22_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID85",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M22_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID86",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW174",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M22_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID88",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M22_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID89",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW180",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW181",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW182",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M22_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW183",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW184",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M32_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID93",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW188",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW189",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW190",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M32_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID96",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M32_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID97",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW196",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M32_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID99",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "ID_FBD_AX_472_M32_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID100",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW202",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW203",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW204",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_M32_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW205",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_ZSW1",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW206",
+  "textDe": "ZSW1, Zustandswort 1, r2089[0]",
+  "textSv": "Telegram 116, statusord 1 – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "ID_FBD_AX_472_N127_NISTB",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID104",
+  "textDe": "NIST_B, Drehzahlistwert B, r0063[0]",
+  "textSv": "Telegram 116, varvtal ärvärde (32 bit) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_ZSW2",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW210",
+  "textDe": "ZSW2, Zustandswort 2, r2089[1]",
+  "textSv": "Telegram 116, statusord 2 – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_MELDW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW211",
+  "textDe": "MELDW, Meldungswort, r2089[2]",
+  "textSv": "Telegram 116, meddelandeord – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_G1ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW212",
+  "textDe": "G1_ZSW, Geber 1 Zustandswort, r0481[0]",
+  "textSv": "Telegram 116, givare 1 statusord – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "ID_FBD_AX_472_N127_G1XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID107",
+  "textDe": "G1_XIST1, Geber 1 Lageistwert 1, r0482[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 1 (cykliskt) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "ID_FBD_AX_472_N127_G1XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID108",
+  "textDe": "G1_XIST2, Geber 1 lageistwert 2, r0483[0]",
+  "textSv": "Telegram 116, givare 1 lägesärvärde 2 (absolut/ref) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_G2ZSW",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW218",
+  "textDe": "G2_ZSW, Geber 2 Zustandswort, r0481[1]",
+  "textSv": "Telegram 116, givare 2 statusord – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "ID_FBD_AX_472_N127_G2XIST1",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID110",
+  "textDe": "G2_XIST1, Geber 2 Lageistwert 1, r0482[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 1 – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "ID_FBD_AX_472_N127_G2XIST2",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%ID111",
+  "textDe": "G2_XIST2, Geber 2 lageistwert 2, r0483[1]",
+  "textSv": "Telegram 116, givare 2 lägesärvärde 2 – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_AISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW224",
+  "textDe": "AIST_GLATT, Momentenausnutzung, r0081",
+  "textSv": "Telegram 116, momentutnyttjande (glättat) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_MSOLLGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW225",
+  "textDe": "MSOLL_GLATT, Drehmomentsollwert gesamt, r00079[1]",
+  "textSv": "Telegram 116, momentbörvärde (glättat) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_PISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW226",
+  "textDe": "PIST_GLATT, Wirkleistung geglättet, r0082[1]",
+  "textSv": "Telegram 116, aktiv effekt (glättad) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IW_FBD_AX_472_N127_ITISTGLATT",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%IW227",
+  "textDe": "ITIST_GLATT, Stromistwert momentenbildend, r0078[1]",
+  "textSv": "Telegram 116, momentbildande ström (glättad) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "IB_FBD_A_017_A3_1",
+  "riktning": "in",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%IB460",
+  "textDe": "Eingänge",
+  "textSv": "Ingångsbyte från IO-Link-panelen 017-A3 (knappar/delta/abs/status)",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "IB_FBD_A_017_A3_2",
+  "riktning": "in",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%IB461",
+  "textDe": "Eingänge",
+  "textSv": "Ingångsbyte från IO-Link-panelen 017-A3 (knappar/delta/abs/status)",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "IB_FBD_A_017_A3_3",
+  "riktning": "in",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%IB462",
+  "textDe": "Eingänge",
+  "textSv": "Ingångsbyte från IO-Link-panelen 017-A3 (knappar/delta/abs/status)",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "IB_FBD_A_017_A3_4",
+  "riktning": "in",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%IB463",
+  "textDe": "Eingänge",
+  "textSv": "Ingångsbyte från IO-Link-panelen 017-A3 (knappar/delta/abs/status)",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "IX_24V_W2_051_S10",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.0",
+  "textDe": "WERKZEUG SPANNER LOESEN",
+  "textSv": "Verktygsväxlare: lossa verktygsspännare (kommando)",
+  "bmk": "=051-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_W2_051_S11",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.1",
+  "textDe": "REFERENZFAHRT",
+  "textSv": "Verktygsmagasin: referenskörning",
+  "bmk": "=051-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_W2_051_S12",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.2",
+  "textDe": "MAGAZIN DREHEN LINKS",
+  "textSv": "Verktygsmagasin vrid vänster (ingång = tryckknapp/kommando, utgång = motor)",
+  "bmk": "=051-BC10-DI0.2"
+ },
+ {
+  "namn": "IX_24V_W2_051_S13",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.3",
+  "textDe": "MAGAZIN DREHEN RECHTS",
+  "textSv": "Verktygsmagasin vrid höger (ingång = tryckknapp/kommando, utgång = motor)",
+  "bmk": "=051-BC10-DI0.3"
+ },
+ {
+  "namn": "IX_24V_W2_051_S5",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.4",
+  "textDe": "ZAEHLIMPULS",
+  "textSv": "Verktygsmagasin räknepuls",
+  "bmk": "=051-BC10-DI0.4"
+ },
+ {
+  "namn": "IX_24V_W2_051_S20",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.5",
+  "textDe": "PLATZABTASTUNG D0",
+  "textSv": "Magasinplatsavkänning bit D0",
+  "bmk": "=051-BC10-DI0.5"
+ },
+ {
+  "namn": "IX_24V_W2_051_S21",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.6",
+  "textDe": "PLATZABTASTUNG D1",
+  "textSv": "Magasinplatsavkänning bit D1",
+  "bmk": "=051-BC10-DI0.6"
+ },
+ {
+  "namn": "IX_24V_W2_051_S22",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.7",
+  "textDe": "PLATZABTASTUNG D2",
+  "textSv": "Magasinplatsavkänning bit D2",
+  "bmk": "=051-BC10-DI0.7"
+ },
+ {
+  "namn": "IX_24V_W2_051_S23",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.8",
+  "textDe": "PLATZABTASTUNG D3",
+  "textSv": "Magasinplatsavkänning bit D3",
+  "bmk": "=051-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_W2_051_S6",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX232.9",
+  "textDe": "BREMSE AKTIV",
+  "textSv": "Verktygsväxlarmagasin: broms aktiv",
+  "bmk": "=051-BC10-DI1.1"
+ },
+ {
+  "namn": "IV_FBD_SK_131_A101",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "131",
+  "adress": "%ID118",
+  "textDe": "KEB-FU",
+  "textSv": "KEB-frekvensomriktare såg, process-PDO (CANopen nod 50)",
+  "bmk": "=001+E01-A101"
+ },
+ {
+  "namn": "IX_24V_A4_001_Q2101",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "001",
+  "adress": "%IX251.0",
+  "textDe": "Motorschutz Kühlaggregat",
+  "textSv": "Motorskydd kylaggregat (elskåp)",
+  "bmk": "=001+E01-BC20.3-DI0.0"
+ },
+ {
+  "namn": "IX_24V_A4_001_A2101",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "001",
+  "adress": "%IX251.1",
+  "textDe": "STOERUNG KUEHLGERAET",
+  "textSv": "Störning kylaggregat elskåp",
+  "bmk": "=001+E01-BC20.3-DI0.1"
+ },
+ {
+  "namn": "IX_24V_A4_012_A315",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "012",
+  "adress": "%IX251.2",
+  "textDe": "STEUERUNG IST EIN",
+  "textSv": "Styrspänning är till – återkoppling (nödstoppskrets sluten)",
+  "bmk": "=001+E01-BC20.3-DI0.2"
+ },
+ {
+  "namn": "IX_24V_A4_012_A341",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "012",
+  "adress": "%IX251.3",
+  "textDe": "SCHUTZTUER GESCHLOSSEN",
+  "textSv": "Skyddsdörr stängd – återkoppling från säkerhetskretsen",
+  "bmk": "=001+E01-BC20.3-DI0.3"
+ },
+ {
+  "namn": "IX_24V_A4_012_A351",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "012",
+  "adress": "%IX251.4",
+  "textDe": "RUECKMELDUNG ANTRIEB EIN",
+  "textSv": "Återkoppling \"Drivdon till\" från säkerhetskretsen (= Not-Halt global OK)",
+  "bmk": "=001+E01-BC20.3-DI1.0"
+ },
+ {
+  "namn": "IX_24V_A4_051_F54",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX251.5",
+  "textDe": "VERSORGUNG WERKZEUGWECHSLER",
+  "textSv": "Matning verktygsväxlare OK",
+  "bmk": "=001+E01-BC20.3-DI1.1"
+ },
+ {
+  "namn": "IX_24V_A4_101_Q61",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "101",
+  "adress": "%IX251.6",
+  "textDe": "Motorschutz Spindelkühlung",
+  "textSv": "Motorskydd spindelkylning",
+  "bmk": "=001+E01-BC20.3-DI1.2"
+ },
+ {
+  "namn": "IX_24V_A4_131_S496",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX251.7",
+  "textDe": "DREHZAHLUEBERWACHUNG",
+  "textSv": "Varvtalsövervakning såg (stillestånds-/varvvakt)",
+  "bmk": "=001+E01-BC20.3-DI1.3"
+ },
+ {
+  "namn": "IX_24V_A4_131_Q101",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX251.8",
+  "textDe": "MOTORSCHUTZ SAEGE",
+  "textSv": "Motorskydd såg",
+  "bmk": "=001+E01-BC20.3-DI2.0"
+ },
+ {
+  "namn": "IX_24V_A4_122_Q1501",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX251.9",
+  "textDe": "MOTORSCHUTZ SPINDEL",
+  "textSv": "Motorskydd spindel (underfräs 122)",
+  "bmk": "=001+E01-BC20.3-DI2.1"
+ },
+ {
+  "namn": "IX_24V_A4_122_K1511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX251.10",
+  "textDe": "Motor 1",
+  "textSv": "Underfräs: motor 1 (kontaktor/återkoppling)",
+  "bmk": "=001+E01-BC20.3-DI2.2"
+ },
+ {
+  "namn": "IX_24V_A4_122_K1521",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX251.11",
+  "textDe": "Motor 2",
+  "textSv": "Underfräs: motor 2 (kontaktor/återkoppling)",
+  "bmk": "=001+E01-BC20.3-DI2.3"
+ },
+ {
+  "namn": "IX_24V_A4_618_Q65",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX251.12",
+  "textDe": "Motorschutz Zuführsystem",
+  "textSv": "Motorskydd inmatningssystem",
+  "bmk": "=001+E01-BC20.3-DI3.0"
+ },
+ {
+  "namn": "IX_24V_A4_470_Q61",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "470",
+  "adress": "%IX251.13",
+  "textDe": "Motorschutzschalter Achsantriebe",
+  "textSv": "Motorskyddsbrytare axeldrivningar",
+  "bmk": "=001+E01-BC20.3-DI3.1"
+ },
+ {
+  "namn": "IX_24V_A4_331_S61",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "331",
+  "adress": "%IX251.14",
+  "textDe": "UEBERLASTSICHERUNG",
+  "textSv": "Överlastskydd transportenhet",
+  "bmk": "=001+E01-BC20.3-DI3.2"
+ },
+ {
+  "namn": "IX_24V_A4_331_Q61",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "331",
+  "adress": "%IX251.15",
+  "textDe": "MOTORSCHUTZ TRANSPORTEINHEIT",
+  "textSv": "Motorskydd transportenhet",
+  "bmk": "=001+E01-BC20.3-DI3.3"
+ },
+ {
+  "namn": "IX_24V_A4_332_Q61",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "332",
+  "adress": "%IX252.0",
+  "textDe": "MOTORSCHUTZ TRANSPORTEINHEIT",
+  "textSv": "Motorskydd transportenhet",
+  "bmk": "=001+E01-BC20.3-DI4.0"
+ },
+ {
+  "namn": "IX_24V_A4_261_K21",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "261",
+  "adress": "%IX252.1",
+  "textDe": "ABSAUGUNG LAEUFT",
+  "textSv": "Utsug går – återkoppling",
+  "bmk": "=001+E01-BC20.3-DI4.1"
+ },
+ {
+  "namn": "IX_24V_A4_710_Q65",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX252.2",
+  "textDe": "MOTORSCHUTZ ABFUHR",
+  "textSv": "Motorskydd utmatning",
+  "bmk": "=001+E01-BC20.3-DI4.2"
+ },
+ {
+  "namn": "IX_EKN_A2_001_KL104_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "001",
+  "adress": "%IX252.4",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=001+E01-BC20.3-0"
+ },
+ {
+  "namn": "IX_EKN_A2_001_KL104_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "001",
+  "adress": "%IX252.5",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=001+E01-BC20.3-0"
+ },
+ {
+  "namn": "IX_EKO_A2_131_KL108_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX252.6",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=001+E01-BC20.3-0"
+ },
+ {
+  "namn": "IX_EKO_A2_131_KL108_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX252.7",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=001+E01-BC20.3-0"
+ },
+ {
+  "namn": "IX_24V_F2_111_B551",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX256.0",
+  "textDe": "WZW Fehler oben",
+  "textSv": "Verktygsväxling fel uppe (spindel)",
+  "bmk": "=111 =121-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_F2_111_B552",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX256.1",
+  "textDe": "WZW Fehler unten",
+  "textSv": "Verktygsväxling fel nere (spindel)",
+  "bmk": "=111 =121-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_F2_111_B586",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX256.8",
+  "textDe": "SERIENNUMMER",
+  "textSv": "Spindel: serienummer (seriell ID-läsning, in/ut)",
+  "bmk": "=111 =121-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_F2_111_B587",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX256.9",
+  "textDe": "KOLBENSTANGE",
+  "textSv": "Verktygsspänning: kolvstångsläge (givare)",
+  "bmk": "=111 =121-BC10-DI1.1"
+ },
+ {
+  "namn": "IX_24V_F2_111_A595",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX257.0",
+  "textDe": "Spindelsteht Drehzahlüberwachung",
+  "textSv": "Spindel står – varvtalsövervakning",
+  "bmk": "=111 =121-BC10-DI2.0"
+ },
+ {
+  "namn": "IX_24V_F2_111_S598",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX257.1",
+  "textDe": "Werkzeug freigeben",
+  "textSv": "Verktyg frigivet (spindel)",
+  "bmk": "=111 =121-BC10-DI2.1"
+ },
+ {
+  "namn": "IX_24V_F2_111_S561",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX257.8",
+  "textDe": "VERRIEGELUNGSBOLZEN GRUNDSTELLUNG",
+  "textSv": "Låsbult i grundläge – givare",
+  "bmk": "=111 =121-BC10-DI3.0"
+ },
+ {
+  "namn": "IX_24V_F2_111_S562",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX257.9",
+  "textDe": "VERRIEGELUNGSBOLZEN AKTIV",
+  "textSv": "Låsbult aktiv – givare",
+  "bmk": "=111 =121-BC10-DI3.1"
+ },
+ {
+  "namn": "IX_24V_F2_101_B65",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "101",
+  "adress": "%IX258.0",
+  "textDe": "Durchfluss Spindelkuehlung ok",
+  "textSv": "Flöde spindelkylning OK",
+  "bmk": "=111 =121-BC10-DI4.0"
+ },
+ {
+  "namn": "IW_24V_FA_111_B588",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "111",
+  "adress": "%IW260",
+  "textDe": "SPANNSATZ",
+  "textSv": "Spindel: spännsats (analog lägesgivare verktygsspänning)",
+  "bmk": "=111 =121-BC10-AI0.0"
+ },
+ {
+  "namn": "IX_EKN_F2_111_KL101_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX263.0",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=111 =121-BC10-0"
+ },
+ {
+  "namn": "IX_EKN_F2_111_KL101_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%IX263.1",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=111 =121-BC10-0"
+ },
+ {
+  "namn": "IX_24V_S2_131_S511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX266.0",
+  "textDe": "VERRIEGELUNGSBOLZEN GRUNDSTELLUNG",
+  "textSv": "Låsbult i grundläge – givare",
+  "bmk": "=131-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_S2_131_S512",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX266.1",
+  "textDe": "VERRIEGELUNGSBOLZEN AKTIV",
+  "textSv": "Låsbult aktiv – givare",
+  "bmk": "=131-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_S2_151_S511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%IX266.8",
+  "textDe": "EINHEIT OBEN",
+  "textSv": "Märkenhet uppe – givare",
+  "bmk": "=131-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_S2_151_S512",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%IX266.9",
+  "textDe": "EINHEIT UNTEN",
+  "textSv": "Märkenhet nere – givare",
+  "bmk": "=131-BC10-DI1.1"
+ },
+ {
+  "namn": "IX_24V_S2_151_S521",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%IX267.0",
+  "textDe": "ZUSATZHUB OBEN",
+  "textSv": "Extra slag uppe – givare",
+  "bmk": "=131-BC10-DI2.0"
+ },
+ {
+  "namn": "IX_24V_S2_151_S522",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%IX267.1",
+  "textDe": "ZUSATZHUB UNTEN",
+  "textSv": "Extra slag nere – givare",
+  "bmk": "=131-BC10-DI2.1"
+ },
+ {
+  "namn": "IX_EKN_S2_131_KL104_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX267.8",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=131-BC10-0"
+ },
+ {
+  "namn": "IX_EKN_S2_131_KL104_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%IX267.9",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=131-BC10-0"
+ },
+ {
+  "namn": "IX_24V_G2_210_S511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX270.0",
+  "textDe": "SPANNER 1 HORIZONTAL OFFEN",
+  "textSv": "Spännare 1 horisontell öppen – givare",
+  "bmk": "=001+S11-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_G2_210_B526",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX270.1",
+  "textDe": "BALKENANFANG ERKANNT",
+  "textSv": "Balkbörjan detekterad (fotocell i spännsystemet)",
+  "bmk": "=001+S11-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_G2_210_S531",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX270.8",
+  "textDe": "BEWEGLICHER ANSCHLAGBACKEN HINTEN",
+  "textSv": "Rörlig anslagsback är bak – givare",
+  "bmk": "=001+S11-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_G2_210_S571",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX270.9",
+  "textDe": "SPAENESCHIEBER VORNE",
+  "textSv": "Spånskjutare fram – givare",
+  "bmk": "=001+S11-BC10-DI1.1"
+ },
+ {
+  "namn": "IX_24V_G2_210_S572",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX271.0",
+  "textDe": "SPAENESCHIEBER HINTEN",
+  "textSv": "Spånskjutare bak – givare",
+  "bmk": "=001+S11-BC10-DI2.0"
+ },
+ {
+  "namn": "IX_24V_G2_001_S3061",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "001",
+  "adress": "%IX271.1",
+  "textDe": "DRUCKLUFT VORHANDEN",
+  "textSv": "Tryckluft finns (tryckvakt)",
+  "bmk": "=001+S11-BC10-DI2.1"
+ },
+ {
+  "namn": "IX_24V_G2_051_S601",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX271.8",
+  "textDe": "WERKZEUGWECHSLER IST VORNE",
+  "textSv": "Verktygsväxlare är fram – givare",
+  "bmk": "=001+S11-BC10-DI3.0"
+ },
+ {
+  "namn": "IX_24V_G2_051_S602",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%IX271.9",
+  "textDe": "WERKZEUGWECHSLER IST HINTEN",
+  "textSv": "Verktygsväxlare är bak – givare",
+  "bmk": "=001+S11-BC10-DI3.1"
+ },
+ {
+  "namn": "IX_24V_G2_105_A74FS",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "105",
+  "adress": "%IX272.0",
+  "textDe": "FUELLSTAND",
+  "textSv": "Centralsmörjning: nivå",
+  "bmk": "=001+S11-BC10-DI4.0"
+ },
+ {
+  "namn": "IX_24V_G2_105_A75DR",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "105",
+  "adress": "%IX272.1",
+  "textDe": "DRUCK ERREICHT",
+  "textSv": "Centralsmörjning: tryck uppnått",
+  "bmk": "=001+S11-BC10-DI4.1"
+ },
+ {
+  "namn": "IX_24V_G2_122_S521",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX272.8",
+  "textDe": "Motor in Bereitstellung",
+  "textSv": "Underfräsmotor i beredskapsläge",
+  "bmk": "=001+S11-BC10-DI5.0"
+ },
+ {
+  "namn": "IX_24V_G2_122_S522",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX272.9",
+  "textDe": "Motor in Grundstellung",
+  "textSv": "Underfräsmotor i grundläge",
+  "bmk": "=001+S11-BC10-DI5.1"
+ },
+ {
+  "namn": "IX_24V_G2_122_S523",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX273.0",
+  "textDe": "Schieber Grundstellung",
+  "textSv": "Skjutspjäll underfräs grundläge (utgång resp. givare)",
+  "bmk": "=001+S11-BC10-DI6.0"
+ },
+ {
+  "namn": "IX_24V_G2_122_S524",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%IX273.1",
+  "textDe": "Schieber vorne",
+  "textSv": "Skjutspjäll underfräs fram – givare",
+  "bmk": "=001+S11-BC10-DI6.1"
+ },
+ {
+  "namn": "IW_24V_GA_210_A541",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "210",
+  "adress": "%IW275",
+  "textDe": "ANALOGWERT BALKENHOEHE",
+  "textSv": "Analogvärde balkhöjd (mätning i spännsystemet)",
+  "bmk": "=001+S11-BC10-AI0.0"
+ },
+ {
+  "namn": "IW_24V_GA_210_A546",
+  "riktning": "in",
+  "typ": "WORD",
+  "modul": "210",
+  "adress": "%IW277",
+  "textDe": "ANALOGWERT BALKENBREITE",
+  "textSv": "Analogvärde balkbredd (mätning i spännsystemet)",
+  "bmk": "=001+S11-BC10-AI0.1"
+ },
+ {
+  "namn": "IX_EKN_G2_210_KL104_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX278.0",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=001+S11-BC10-0"
+ },
+ {
+  "namn": "IX_EKN_G2_210_KL104_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%IX278.1",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=001+S11-BC10-0"
+ },
+ {
+  "namn": "IX_24V_Z2_610_S511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX282.0",
+  "textDe": "VORSCHUB HORIZONTAL SPANNEN",
+  "textSv": "Matarvagn horisontell spänd – givare",
+  "bmk": "=610-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_Z2_610_S512",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX282.1",
+  "textDe": "VORSCHUB HORIZONTAL GELOEST",
+  "textSv": "Matarvagn horisontell lossad – givare",
+  "bmk": "=610-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_Z2_610_S514",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX282.8",
+  "textDe": "ANSCHLAG UNTEN",
+  "textSv": "Anslag (inmatning) är nere – givare",
+  "bmk": "=610-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_Z2_610_S516",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX282.9",
+  "textDe": "ANSCHLAG VORNE UNTEN",
+  "textSv": "Främre anslag är nere – givare",
+  "bmk": "=610-BC10-DI1.1"
+ },
+ {
+  "namn": "IX_24V_Z2_610_S518",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX283.0",
+  "textDe": "Bremszylinder unten",
+  "textSv": "Bromscylinder är nere – givare",
+  "bmk": "=610-BC10-DI2.0"
+ },
+ {
+  "namn": "IX_24V_Z2_610_B523",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX283.1",
+  "textDe": "BALKENENDE ERKANNT",
+  "textSv": "Balkslut detekterat (fotocell i inmatningen)",
+  "bmk": "=610-BC10-DI2.1"
+ },
+ {
+  "namn": "IX_24V_Z2_610_S561",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX283.8",
+  "textDe": "Rolle horizontal Grundstellung",
+  "textSv": "Horisontell rulle i grundläge – givare",
+  "bmk": "=610-BC10-DI3.0"
+ },
+ {
+  "namn": "IX_EKN_Z2_610_KL104_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX284.0",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=610-BC10-0"
+ },
+ {
+  "namn": "IX_EKN_Z2_610_KL104_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%IX284.1",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=610-BC10-0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_Q101",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX288.0",
+  "textDe": "MOTORSCHUTZ BAND",
+  "textSv": "Motorskydd band (autom. inmatning)",
+  "bmk": "=618 Erweiterung-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_B511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX288.1",
+  "textDe": "LUECKE VORHANDEN",
+  "textSv": "Lucka (mellanrum) finns på bandet – givare",
+  "bmk": "=618 Erweiterung-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_B512",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX288.8",
+  "textDe": "PLATZ AN STOPPER BELEGT",
+  "textSv": "Plats vid stoppare belagd – givare",
+  "bmk": "=618 Erweiterung-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_B513",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX288.9",
+  "textDe": "ROLLENBAHN BELEGT",
+  "textSv": "Rullbana belagd – givare",
+  "bmk": "=618 Erweiterung-BC10-DI1.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S522",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX289.0",
+  "textDe": "SCHWINGE 1 UNTEN",
+  "textSv": "Lyftarm 1 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI2.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S523",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX289.1",
+  "textDe": "SCHWINGE 2 UNTEN",
+  "textSv": "Lyftarm 2 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI2.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S524",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX289.8",
+  "textDe": "SCHWINGE 3 UNTEN",
+  "textSv": "Lyftarm 3 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI3.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S525",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX289.9",
+  "textDe": "SCHWINGE 4 UNTEN",
+  "textSv": "Lyftarm 4 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI3.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S526",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX290.0",
+  "textDe": "SCHWINGE 5 UNTEN",
+  "textSv": "Lyftarm 5 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI4.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S541",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX290.1",
+  "textDe": "SCHWINGE 6 UNTEN",
+  "textSv": "Lyftarm 6 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI4.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S542",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX290.8",
+  "textDe": "SCHWINGE 7 UNTEN",
+  "textSv": "Lyftarm 7 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI5.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S543",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX290.9",
+  "textDe": "SCHWINGE 8 UNTEN",
+  "textSv": "Lyftarm 8 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI5.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S544",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX291.0",
+  "textDe": "SCHWINGE 9 UNTEN",
+  "textSv": "Lyftarm 9 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI6.0"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S545",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX291.1",
+  "textDe": "SCHWINGE 10 UNTEN",
+  "textSv": "Lyftarm 10 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI6.1"
+ },
+ {
+  "namn": "IX_24V_Q2_618_S546",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX291.8",
+  "textDe": "SCHWINGE 11 UNTEN",
+  "textSv": "Lyftarm 11 nere – givare",
+  "bmk": "=618 Erweiterung-BC10-DI7.0"
+ },
+ {
+  "namn": "IX_EKN_Q2_618_KL104_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX292.0",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=618 Erweiterung-BC10-0"
+ },
+ {
+  "namn": "IX_EKN_Q2_618_KL104_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%IX292.1",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=618 Erweiterung-BC10-0"
+ },
+ {
+  "namn": "IX_24V_Y2_710_S511",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX296.0",
+  "textDe": "Auflagetisch Grundstellung",
+  "textSv": "Avlastningsbord grundläge (utgång resp. givare)",
+  "bmk": "=710-BC10-DI0.0"
+ },
+ {
+  "namn": "IX_24V_Y2_710_S513",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX296.1",
+  "textDe": "SPANNER HORIZONTAL OFFEN",
+  "textSv": "Spännare horisontell öppen – givare (utmatning)",
+  "bmk": "=710-BC10-DI0.1"
+ },
+ {
+  "namn": "IX_24V_Y2_710_S515",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX296.8",
+  "textDe": "SPANNER VERTIKAL OFFEN",
+  "textSv": "Spännare vertikal öppen – givare (utmatning)",
+  "bmk": "=710-BC10-DI1.0"
+ },
+ {
+  "namn": "IX_24V_Y2_710_Q101",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX296.9",
+  "textDe": "MOTORSCHUTZ AUSSCHIEBER",
+  "textSv": "Motorskydd utskjutare",
+  "bmk": "=710-BC10-DI1.1"
+ },
+ {
+  "namn": "IX_24V_Y2_710_B107",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX297.0",
+  "textDe": "AUSSCHIEBER EINGEFAHREN",
+  "textSv": "Utskjutare indragen – givare",
+  "bmk": "=710-BC10-DI2.0"
+ },
+ {
+  "namn": "IX_24V_Y2_710_S541",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX297.1",
+  "textDe": "KLAPPE UNTEN",
+  "textSv": "Lucka nere – givare",
+  "bmk": "=710-BC10-DI2.1"
+ },
+ {
+  "namn": "IX_24V_Y2_710_S542",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX297.8",
+  "textDe": "KLAPPE OBEN",
+  "textSv": "Lucka uppe – givare",
+  "bmk": "=710-BC10-DI3.0"
+ },
+ {
+  "namn": "IX_24V_Y2_710_S544",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX297.9",
+  "textDe": "Rollenbremse aus",
+  "textSv": "Rullbroms från – givare",
+  "bmk": "=710-BC10-DI3.1"
+ },
+ {
+  "namn": "IX_24V_Y2_710_B553",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX298.0",
+  "textDe": "Kein Material Vorhanden 1",
+  "textSv": "Inget material finns 1 (utmatning) – givare",
+  "bmk": "=710-BC10-DI4.0"
+ },
+ {
+  "namn": "IX_EKN_Y2_710_KL110_0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX298.8",
+  "textSv": "Matningsplint (KL9110): matningsspänning finns",
+  "bmk": "=710-BC10-0"
+ },
+ {
+  "namn": "IX_EKN_Y2_710_KL110_1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%IX298.9",
+  "textSv": "Matningsplint (KL9110): säkring defekt / kortslutning",
+  "bmk": "=710-BC10-0"
+ },
+ {
+  "namn": "IV_FBD_A_122_N1501",
+  "riktning": "in",
+  "typ": "DINT",
+  "modul": "122",
+  "adress": "%ID150",
+  "textDe": "PDO vom Antrieb N1501 (KEB Drive)",
+  "textSv": "Process-PDO från KEB-drivdon N1501 (underfrässpindel)",
+  "bmk": "=001+E01-N1501"
+ },
+ {
+  "namn": "QW_FBD_CU_471_A1_0",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW0",
+  "textDe": "CU_STW",
+  "textSv": "Control Unit styrord (telegram 390), bl.a. bit 2 = Safety-teststopp",
+  "bmk": "=001+E01-A30"
+ },
+ {
+  "namn": "QX_24V_CU_471_US",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "471",
+  "adress": "%QX1.8",
+  "textDe": "Unterspannung",
+  "textSv": "Underspänning (CU X122)",
+  "bmk": "=001+E01-A30-X122.9"
+ },
+ {
+  "namn": "QW_FBD_SL_471_N200_0",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW4",
+  "textDe": "E_STW1",
+  "textSv": "Matningsenhet N200 styrord 1 (telegram 370): bit0 EIN/AUS1, bit1 AUS2, bit3 drift, bit7 kvittera, bit10 styrning från PLC",
+  "bmk": "=001+E01-N200"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M10_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW5",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M10_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD3",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M10_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW8",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M10_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW9",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M10_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW10",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M10_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW11",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M10_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD6",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M10_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD7",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel X1 (motor M10); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M10"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M11_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW16",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M11_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD9",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M11_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW20",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M11_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW21",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M11_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW22",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M11_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW23",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M11_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD12",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M11_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD13",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel X2 (motor M11); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M11"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M20_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW28",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M20_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD15",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M20_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW32",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M20_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW33",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M20_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW34",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M20_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW35",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M20_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD18",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M20_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD19",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel Y1 (motor M20); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M20"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M30_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW40",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M30_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD21",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M30_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW44",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M30_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW45",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M30_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW46",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M30_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW47",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M30_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD24",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M30_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD25",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel Z1 (motor M30); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M30"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M40_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW52",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M40_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD27",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M40_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW56",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M40_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW57",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M40_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW58",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QW_FBD_AX_471_M40_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "471",
+  "adress": "%QW59",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M40_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD30",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QD_FBD_AX_471_M40_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "471",
+  "adress": "%QD31",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel C1M (motor M40); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M40"
+ },
+ {
+  "namn": "QW_FBD_CU_472_A1_0",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW64",
+  "textDe": "CU_STW",
+  "textSv": "Control Unit styrord (telegram 390), bl.a. bit 2 = Safety-teststopp",
+  "bmk": "=001+E01-A30"
+ },
+ {
+  "namn": "QX_24V_CU_472_M60",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "472",
+  "adress": "%QX65.8",
+  "textDe": "Spindel 1 steht",
+  "textSv": "Spindel 1 står (utgång till CU X122.9)",
+  "bmk": "=001+E01-A30-X122.9"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M31_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW68",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M31_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD35",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M31_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW72",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M31_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW73",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M31_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW74",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M31_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW75",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M31_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD38",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M31_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD39",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel Z2 (motor M31); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M31"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M42_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW80",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M42_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD41",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M42_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW84",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M42_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW85",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M42_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW86",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M42_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW87",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M42_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD44",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M42_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD45",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel C2 (motor M42); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M42"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M22_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW92",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M22_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD47",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M22_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW96",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M22_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW97",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M22_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW98",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M22_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW99",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M22_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD50",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M22_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD51",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel Y3 (motor M22); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M22"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M32_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW104",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M32_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD53",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M32_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW108",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M32_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW109",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M32_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW110",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QW_FBD_AX_472_M32_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW111",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M32_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD56",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QD_FBD_AX_472_M32_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD57",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel Z3 (motor M32); axeltelegram ägs av CNC",
+  "bmk": "=001+S11-M32"
+ },
+ {
+  "namn": "QW_FBD_AX_472_N127_STW1",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW116",
+  "textDe": "STW1, Steuerwort 1",
+  "textSv": "Telegram 116, styrord 1 – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QD_FBD_AX_472_N127_NSOLLB",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD59",
+  "textDe": "NSOLL_B, Drehzahlsollwert B, p1155",
+  "textSv": "Telegram 116, varvtalsbörvärde (32 bit) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QW_FBD_AX_472_N127_STW2",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW120",
+  "textDe": "STW2, Steuerwort 2",
+  "textSv": "Telegram 116, styrord 2 – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QW_FBD_AX_472_N127_MOMRED",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW121",
+  "textDe": "MOMRED, Momentenreduzierung, p1542",
+  "textSv": "Telegram 116, momentreducering – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QW_FBD_AX_472_N127_G1STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW122",
+  "textDe": "G1_STW, Geber 1 Steuerwort, p0480[0]",
+  "textSv": "Telegram 116, givare 1 styrord – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QW_FBD_AX_472_N127_G2STW",
+  "riktning": "ut",
+  "typ": "WORD",
+  "modul": "472",
+  "adress": "%QW123",
+  "textDe": "G2_STW, Geber 2 Steuerwort, p0480[1]",
+  "textSv": "Telegram 116, givare 2 styrord – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QD_FBD_AX_472_N127_XERR",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD62",
+  "textDe": "XERR, Lageabweichung, p1190",
+  "textSv": "Telegram 116, lägesavvikelse (DSC) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QD_FBD_AX_472_N127_KPC",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "472",
+  "adress": "%QD63",
+  "textDe": "KPC, Lageregler-Verstärkungsfaktor, p1191",
+  "textSv": "Telegram 116, lägesregler-förstärkning (DSC) – axel S3 (spindel) (motor N127); axeltelegram ägs av CNC",
+  "bmk": "=001+E01-N127"
+ },
+ {
+  "namn": "QB_FBD_A_017_A3_1",
+  "riktning": "ut",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%QB256",
+  "textDe": "Ausgänge",
+  "textSv": "Utgångsbyte till IO-Link-panelen 017-A3",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "QB_FBD_A_017_A3_2",
+  "riktning": "ut",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%QB257",
+  "textDe": "Ausgänge",
+  "textSv": "Utgångsbyte till IO-Link-panelen 017-A3",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "QB_FBD_A_017_A3_3",
+  "riktning": "ut",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%QB258",
+  "textDe": "Ausgänge",
+  "textSv": "Utgångsbyte till IO-Link-panelen 017-A3",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "QB_FBD_A_017_A3_4",
+  "riktning": "ut",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%QB259",
+  "textDe": "Ausgänge",
+  "textSv": "Utgångsbyte till IO-Link-panelen 017-A3",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "QB_FBD_A_017_A3_5",
+  "riktning": "ut",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%QB260",
+  "textDe": "Ausgänge",
+  "textSv": "Utgångsbyte till IO-Link-panelen 017-A3",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "QB_FBD_A_017_A3_6",
+  "riktning": "ut",
+  "typ": "BYTE",
+  "modul": "017",
+  "adress": "%QB261",
+  "textDe": "Ausgänge",
+  "textSv": "Utgångsbyte till IO-Link-panelen 017-A3",
+  "bmk": "=001+E01-A3"
+ },
+ {
+  "namn": "QX_24N_W2_051_K1",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%QX131.0",
+  "textDe": "MAGAZIN DREHEN LINKS",
+  "textSv": "Verktygsmagasin vrid vänster (ingång = tryckknapp/kommando, utgång = motor)",
+  "bmk": "=051-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_W2_051_K11",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%QX131.1",
+  "textDe": "MAGAZIN DREHEN RECHTS",
+  "textSv": "Verktygsmagasin vrid höger (ingång = tryckknapp/kommando, utgång = motor)",
+  "bmk": "=051-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_W2_051_K2",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%QX131.2",
+  "textDe": "MAGAZIN POSITION ERREICHT",
+  "textSv": "Verktygsmagasin position nådd (utgång till magasinstyrning)",
+  "bmk": "=051-BC10-DO0.2"
+ },
+ {
+  "namn": "QV_FBD_SK_131_A101",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "131",
+  "adress": "%QD68",
+  "textDe": "KEB-FU",
+  "textSv": "KEB-frekvensomriktare såg, process-PDO (CANopen nod 50)",
+  "bmk": "=001+E01-A101"
+ },
+ {
+  "namn": "QX_24V_A4_012_K318",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "012",
+  "adress": "%QX145.0",
+  "textDe": "STEUERUNG EIN",
+  "textSv": "Begäran \"Styrspänning till\" till säkerhetskretsen (K318)",
+  "bmk": "=001+E01-BC20.3-DO0.0"
+ },
+ {
+  "namn": "QX_24V_A4_012_K348",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "012",
+  "adress": "%QX145.1",
+  "textDe": "SCHUTZTUER EIN",
+  "textSv": "Skyddsdörr \"till\"/frigivning till säkerhetskretsen (K348) – sätts när spindeln står",
+  "bmk": "=001+E01-BC20.3-DO0.1"
+ },
+ {
+  "namn": "QX_24V_A4_012_K358",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "012",
+  "adress": "%QX145.2",
+  "textDe": "ANTRIEB EIN",
+  "textSv": "Begäran \"Drivdon till\" till säkerhetskretsen (kontaktor/säkerhetsrelä, K358)",
+  "bmk": "=001+E01-BC20.3-DO0.2"
+ },
+ {
+  "namn": "QX_24V_A4_105_K78",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "105",
+  "adress": "%QX145.3",
+  "textDe": "SCHMIERUNG EIN",
+  "textSv": "Centralsmörjning till",
+  "bmk": "=001+E01-BC20.3-DO0.3"
+ },
+ {
+  "namn": "QX_24V_A4_261_K28",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "261",
+  "adress": "%QX145.4",
+  "textDe": "ABSAUGUNG EIN",
+  "textSv": "Utsug (extern spånsug) till – utgång",
+  "bmk": "=001+E01-BC20.3-DO1.0"
+ },
+ {
+  "namn": "QX_24V_A4_470_A61",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "470",
+  "adress": "%QX145.5",
+  "textDe": "FEHLER IM REGLER QUITTIEREN",
+  "textSv": "Kvittera fel i drivregulatorer (utgång)",
+  "bmk": "=001+E01-BC20.3-DO1.1"
+ },
+ {
+  "namn": "QX_24N_A4_101_K63",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "101",
+  "adress": "%QX145.8",
+  "textDe": "SPINDELKUEHLUNG EIN",
+  "textSv": "Spindelkylning till",
+  "bmk": "=001+E01-BC20.3-DO0.0"
+ },
+ {
+  "namn": "QX_24N_A4_331_K65",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "331",
+  "adress": "%QX145.9",
+  "textDe": "BAND EIN TRANSPORTEINHEIT",
+  "textSv": "Transportband (transportenhet) till",
+  "bmk": "=001+E01-BC20.3-DO0.1"
+ },
+ {
+  "namn": "QX_24N_A4_332_K65",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "332",
+  "adress": "%QX145.10",
+  "textDe": "BAND EIN TRANSPORTEINHEIT",
+  "textSv": "Transportband (transportenhet) till",
+  "bmk": "=001+E01-BC20.3-DO0.2"
+ },
+ {
+  "namn": "QX_24O_A4_122_K1511",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%QX145.12",
+  "textDe": "Motor 1",
+  "textSv": "Underfräs: motor 1 (kontaktor/återkoppling)",
+  "bmk": "=001+E01-BC20.3-DO0.0"
+ },
+ {
+  "namn": "QX_24O_A4_122_K1521",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%QX145.13",
+  "textDe": "Motor 2",
+  "textSv": "Underfräs: motor 2 (kontaktor/återkoppling)",
+  "bmk": "=001+E01-BC20.3-DO0.1"
+ },
+ {
+  "namn": "QX_24O_A4_131_RFG",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%QX145.14",
+  "textDe": "REGLERFREIGABE",
+  "textSv": "Regulatorfrigivning KEB-omriktare såg",
+  "bmk": "=001+E01-BC20.3-DO0.2"
+ },
+ {
+  "namn": "QX_24O_A4_131_RESET",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%QX145.15",
+  "textDe": "RESET",
+  "textSv": "Reset KEB-omriktare såg",
+  "bmk": "=001+E01-BC20.3-DO0.3"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y514",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX148.0",
+  "textDe": "C-ACHSE Y10",
+  "textSv": "Pneumatisk C-axel fräsaggregat, ventil Y10",
+  "bmk": "=111 =121-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y515",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX148.1",
+  "textDe": "C-ACHSE Y11",
+  "textSv": "Pneumatisk C-axel fräsaggregat, ventil Y11",
+  "bmk": "=111 =121-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y516",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX148.8",
+  "textDe": "C-ACHSE Y12",
+  "textSv": "Pneumatisk C-axel fräsaggregat, ventil Y12",
+  "bmk": "=111 =121-BC10-DO1.0"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y517",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX148.9",
+  "textDe": "Spaene abblasen",
+  "textSv": "Spånblåsning",
+  "bmk": "=111 =121-BC10-DO1.1"
+ },
+ {
+  "namn": "QX_24V_F2_111_B585",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX149.0",
+  "textDe": "SERIENNUMMER",
+  "textSv": "Spindel: serienummer (seriell ID-läsning, in/ut)",
+  "bmk": "=111 =121-BC10-DO2.0"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y591",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX149.1",
+  "textDe": "Einsatz abblasen",
+  "textSv": "Blåsning verktygsinsats (spindel)",
+  "bmk": "=111 =121-BC10-DO2.1"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y598",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX149.8",
+  "textDe": "Werkzeugspanner lösen",
+  "textSv": "Lossa verktygsspännare (spindel)",
+  "bmk": "=111 =121-BC10-DO3.0"
+ },
+ {
+  "namn": "QX_24V_F2_111_Y562",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "111",
+  "adress": "%QX149.9",
+  "textDe": "VERRIEGELUNG BOLZEN",
+  "textSv": "Låsbult aktivera",
+  "bmk": "=111 =121-BC10-DO3.1"
+ },
+ {
+  "namn": "QX_24V_S2_131_Y512",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%QX156.0",
+  "textDe": "VERRIEGELUNG BOLZEN",
+  "textSv": "Låsbult aktivera",
+  "bmk": "=131-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24V_S2_131_Y513",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%QX156.1",
+  "textDe": "BREMSE AUF (Y12)",
+  "textSv": "Såg: broms öppna (Y12)",
+  "bmk": "=131-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_S2_131_Y514",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%QX156.8",
+  "textDe": "ZAHNSTANGE REINIGEN",
+  "textSv": "Rengör kuggstång (såg)",
+  "bmk": "=131-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_S2_131_Y515",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "131",
+  "adress": "%QX156.9",
+  "textDe": "Abblasen Z-Achse",
+  "textSv": "Blåsning Z-axel (såg)",
+  "bmk": "=131-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_S2_151_Y511",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%QX157.0",
+  "textDe": "EINHEIT AUF",
+  "textSv": "Märkenhet (151) upp",
+  "bmk": "=131-BC10-DO1.0"
+ },
+ {
+  "namn": "QX_24N_S2_151_Y512",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%QX157.1",
+  "textDe": "EINHEIT AB",
+  "textSv": "Märkenhet (151) ner",
+  "bmk": "=131-BC10-DO1.1"
+ },
+ {
+  "namn": "QX_24N_S2_151_Y521",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%QX157.8",
+  "textDe": "ZUSATZHUB AUF",
+  "textSv": "Extra slag (märkning) upp",
+  "bmk": "=131-BC10-DO2.0"
+ },
+ {
+  "namn": "QX_24N_S2_151_Y522",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "151",
+  "adress": "%QX157.9",
+  "textDe": "ZUSATZHUB AB",
+  "textSv": "Extra slag (märkning) ner",
+  "bmk": "=131-BC10-DO2.1"
+ },
+ {
+  "namn": "QX_24V_G2_210_K523",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX160.0",
+  "textDe": "MESSEINRICHTUNG UMSCHALTEN",
+  "textSv": "Mätanordning omkoppling (höjd/bredd)",
+  "bmk": "=001+S11-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y511",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX164.8",
+  "textDe": "SPANNER 1 HORIZONTAL AUF",
+  "textSv": "Spännare 1 horisontell öppna",
+  "bmk": "=001+S11-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y512",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX164.9",
+  "textDe": "SPANNER 1 HORIZONTAL ZU",
+  "textSv": "Spännare 1 horisontell stäng",
+  "bmk": "=001+S11-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y513",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX165.0",
+  "textDe": "SPANNER 1 VERTIKAL AUF",
+  "textSv": "Spännare 1 vertikal öppna",
+  "bmk": "=001+S11-BC10-DO1.0"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y514",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX165.1",
+  "textDe": "SPANNER 1 VERTIKAL ZU",
+  "textSv": "Spännare 1 vertikal stäng",
+  "bmk": "=001+S11-BC10-DO1.1"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y515",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX165.8",
+  "textDe": "SPANNER 1 BREMSE EIN",
+  "textSv": "Spännare 1 broms till",
+  "bmk": "=001+S11-BC10-DO2.0"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y531",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX165.9",
+  "textDe": "beweglicher Anschlagbacken zurück",
+  "textSv": "Rörlig anslagsback tillbaka",
+  "bmk": "=001+S11-BC10-DO2.1"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y532",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX166.0",
+  "textDe": "beweglicher Anschlagbacken vor",
+  "textSv": "Rörlig anslagsback fram",
+  "bmk": "=001+S11-BC10-DO3.0"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y571",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX166.1",
+  "textDe": "SPAENESCHIEBER VOR",
+  "textSv": "Spånskjutare fram",
+  "bmk": "=001+S11-BC10-DO3.1"
+ },
+ {
+  "namn": "QX_24N_G2_210_Y572",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "210",
+  "adress": "%QX166.8",
+  "textDe": "SPAENESCHIEBER ZURUECK",
+  "textSv": "Spånskjutare tillbaka",
+  "bmk": "=001+S11-BC10-DO4.0"
+ },
+ {
+  "namn": "QX_24N_G2_051_Y601",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%QX166.9",
+  "textDe": "WERKZEUGWECHSLER VOR",
+  "textSv": "Verktygsväxlare fram",
+  "bmk": "=001+S11-BC10-DO4.1"
+ },
+ {
+  "namn": "QX_24N_G2_051_Y602",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "051",
+  "adress": "%QX167.0",
+  "textDe": "WERKZEUGWECHSLER ZURUECK",
+  "textSv": "Verktygsväxlare tillbaka",
+  "bmk": "=001+S11-BC10-DO5.0"
+ },
+ {
+  "namn": "QX_24N_G2_122_Y521",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%QX167.1",
+  "textDe": "Motor in Bereitstellung",
+  "textSv": "Underfräsmotor i beredskapsläge",
+  "bmk": "=001+S11-BC10-DO5.1"
+ },
+ {
+  "namn": "QX_24N_G2_122_Y522",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%QX167.8",
+  "textDe": "Motor in Grundstellung",
+  "textSv": "Underfräsmotor i grundläge",
+  "bmk": "=001+S11-BC10-DO6.0"
+ },
+ {
+  "namn": "QX_24N_G2_122_Y523",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%QX167.9",
+  "textDe": "Schieber Grundstellung",
+  "textSv": "Skjutspjäll underfräs grundläge (utgång resp. givare)",
+  "bmk": "=001+S11-BC10-DO6.1"
+ },
+ {
+  "namn": "QX_24N_G2_122_Y524",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "122",
+  "adress": "%QX168.0",
+  "textDe": "Schieber vor",
+  "textSv": "Skjutspjäll underfräs fram",
+  "bmk": "=001+S11-BC10-DO7.0"
+ },
+ {
+  "namn": "QX_24V_Z2_610_Y518",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX172.0",
+  "textDe": "Bremszylinder auf",
+  "textSv": "Bromscylinder upp (inmatning)",
+  "bmk": "=610-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24V_Z2_610_K522",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX172.1",
+  "textDe": "MESSSIGNAL INVERTIEREN",
+  "textSv": "Invertera mätsignal (balkslut/mätkörning)",
+  "bmk": "=610-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y511",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX172.8",
+  "textDe": "VORSCHUB SPANNEN HORIZONTAL",
+  "textSv": "Matarvagn spänn horisontellt",
+  "bmk": "=610-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y512",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX172.9",
+  "textDe": "VORSCHUB LOESEN HORIZONTAL",
+  "textSv": "Matarvagn lossa horisontellt",
+  "bmk": "=610-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y513",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX173.0",
+  "textDe": "ANSCHLAG AUF",
+  "textSv": "Anslag (inmatning) upp",
+  "bmk": "=610-BC10-DO1.0"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y514",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX173.1",
+  "textDe": "ANSCHLAG AB",
+  "textSv": "Anslag (inmatning) ner",
+  "bmk": "=610-BC10-DO1.1"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y515",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX173.8",
+  "textDe": "ANSCHLAG VORNE AUF",
+  "textSv": "Främre anslag upp",
+  "bmk": "=610-BC10-DO2.0"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y516",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX173.9",
+  "textDe": "ANSCHLAG VORNE AB",
+  "textSv": "Främre anslag ner",
+  "bmk": "=610-BC10-DO2.1"
+ },
+ {
+  "namn": "QX_24N_Z2_610_Y561",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "610",
+  "adress": "%QX174.0",
+  "textDe": "Rolle horizontal vor",
+  "textSv": "Horisontell rulle framåt",
+  "bmk": "=610-BC10-DO3.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_K105",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX178.0",
+  "textDe": "BAND VOR",
+  "textSv": "Band (autom. inmatning) framåt",
+  "bmk": "=618 Erweiterung-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_K106",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX178.1",
+  "textDe": "BAND ZURUECK",
+  "textSv": "Band (autom. inmatning) bakåt",
+  "bmk": "=618 Erweiterung-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y514",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX178.8",
+  "textDe": "STOPPER AUF",
+  "textSv": "Stoppare upp",
+  "bmk": "=618 Erweiterung-BC10-DO1.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y515",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX178.9",
+  "textDe": "STOPPER AB",
+  "textSv": "Stoppare ner",
+  "bmk": "=618 Erweiterung-BC10-DO1.1"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y521",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX179.0",
+  "textDe": "SCHWINGE AUF",
+  "textSv": "Lyftarmar (Schwinge) upp",
+  "bmk": "=618 Erweiterung-BC10-DO2.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y522",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX179.1",
+  "textDe": "SCHWINGE AB",
+  "textSv": "Lyftarmar (Schwinge) ner",
+  "bmk": "=618 Erweiterung-BC10-DO2.1"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y531",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX179.8",
+  "textDe": "SCHWENKSPANNER AUF",
+  "textSv": "Svängspännare upp",
+  "bmk": "=618 Erweiterung-BC10-DO3.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y532",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX179.9",
+  "textDe": "SCHWENKSPANNER AB",
+  "textSv": "Svängspännare ner",
+  "bmk": "=618 Erweiterung-BC10-DO3.1"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y533",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX180.0",
+  "textDe": "SCHWENKSPANNER DREHEN VOR",
+  "textSv": "Svängspännare vrid fram",
+  "bmk": "=618 Erweiterung-BC10-DO4.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y534",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX180.1",
+  "textDe": "SCHWENKSPANNER DREHEN ZURUECK",
+  "textSv": "Svängspännare vrid tillbaka",
+  "bmk": "=618 Erweiterung-BC10-DO4.1"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y535",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX180.8",
+  "textDe": "WERKSTÜCKUNTERSTÜTZUNG AUF",
+  "textSv": "Arbetsstyckesstöd upp",
+  "bmk": "=618 Erweiterung-BC10-DO5.0"
+ },
+ {
+  "namn": "QX_24N_Q2_618_Y537",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "618",
+  "adress": "%QX180.9",
+  "textDe": "WERKSTÜCKUNTERSTÜTZUNG AB",
+  "textSv": "Arbetsstyckesstöd ner",
+  "bmk": "=618 Erweiterung-BC10-DO5.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y511",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX184.0",
+  "textDe": "Auflagetisch Grundstellung",
+  "textSv": "Avlastningsbord grundläge (utgång resp. givare)",
+  "bmk": "=710-BC10-DO0.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y512",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX184.1",
+  "textDe": "Auflagetisch Arbeitsstellung",
+  "textSv": "Avlastningsbord till arbetsläge",
+  "bmk": "=710-BC10-DO0.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y513",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX184.8",
+  "textDe": "SPANNER HORIZONTAL OEFFNEN",
+  "textSv": "Spännare horisontell öppna (utmatning)",
+  "bmk": "=710-BC10-DO1.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y514",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX184.9",
+  "textDe": "SPANNER HORIZONTAL SCHLIESSEN",
+  "textSv": "Spännare horisontell stäng (utmatning)",
+  "bmk": "=710-BC10-DO1.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y515",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX185.0",
+  "textDe": "SPANNER VERTIKAL OEFFNEN",
+  "textSv": "Spännare vertikal öppna (utmatning)",
+  "bmk": "=710-BC10-DO2.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y516",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX185.1",
+  "textDe": "SPANNER VERTIKAL SCHLIESSEN",
+  "textSv": "Spännare vertikal stäng (utmatning)",
+  "bmk": "=710-BC10-DO2.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y517",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX185.8",
+  "textDe": "Klemmungen schliessen",
+  "textSv": "Klämningar stäng (utmatning)",
+  "bmk": "=710-BC10-DO3.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y518",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX185.9",
+  "textDe": "Klemmungen loesen",
+  "textSv": "Klämningar lossa (utmatning)",
+  "bmk": "=710-BC10-DO3.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_K106",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX186.0",
+  "textDe": "AUSSCHIEBER VOR",
+  "textSv": "Utskjutare framåt (motor)",
+  "bmk": "=710-BC10-DO4.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_K107",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX186.1",
+  "textDe": "AUSSCHIEBER ZURUECK",
+  "textSv": "Utskjutare bakåt (motor)",
+  "bmk": "=710-BC10-DO4.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_K108",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX186.8",
+  "textDe": "AUSSCHIEBER BREMSE",
+  "textSv": "Utskjutare: broms",
+  "bmk": "=710-BC10-DO5.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y541",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX186.9",
+  "textDe": "KLAPPE AB",
+  "textSv": "Lucka/klaff (autom. utmatning) ner",
+  "bmk": "=710-BC10-DO5.1"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y542",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX187.0",
+  "textDe": "KLAPPE AUF",
+  "textSv": "Lucka/klaff (autom. utmatning) upp",
+  "bmk": "=710-BC10-DO6.0"
+ },
+ {
+  "namn": "QX_24N_Y2_710_Y543",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "710",
+  "adress": "%QX187.1",
+  "textDe": "Rollenbremse ein",
+  "textSv": "Rullbroms till",
+  "bmk": "=710-BC10-DO6.1"
+ },
+ {
+  "namn": "QV_FBD_A_122_N1501",
+  "riktning": "ut",
+  "typ": "DINT",
+  "modul": "122",
+  "adress": "%QD94",
+  "textDe": "PDO zum Antrieb N1501 (KEB Drive)",
+  "textSv": "Process-PDO till KEB-drivdon N1501 (underfrässpindel)",
+  "bmk": "=001+E01-N1501"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.0",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "Hintergrundbeleuchtung Display",
+  "textSv": "Displaybelysning = drivdon till",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.2",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "Lampe Vorschub läuft",
+  "textSv": "Lampa matning går",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.3",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "Lampe Ablauf stopp",
+  "textSv": "Lampa cykelstopp",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.4",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "CNC Fehler",
+  "textSv": "Lampa störning",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.5",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "ECO-Modus aktiv",
+  "textSv": "Lampa ECO-läge (blinkar 1 Hz när drivdon till)",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.6",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "Steuerspannung Ein",
+  "textSv": "Lampa styrspänning till",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.INB_ButtonBackLight.7",
+  "riktning": "ut",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "QB260 (via FB)",
+  "textDe": "Lampe Maschine aus",
+  "textSv": "Lampa \"Maskin från\" = störning säkerhet",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTB_ButtonsPressed.0",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB460 (via FB)",
+  "textDe": "Maschine Aus / Steuerspannung aus",
+  "textSv": "Knapp \"Maskin från\" (styrspänning från)",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTB_ButtonsPressed.1",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB460 (via FB)",
+  "textDe": "Steuerspannung Ein",
+  "textSv": "Knapp \"Styrspänning till\"",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTB_ButtonsPressed.2",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB460 (via FB)",
+  "textDe": "ECO-Modus Taster",
+  "textSv": "Knapp ECO-läge (växlar GX_017_Eco_Betrieb)",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTB_ButtonsPressed.3",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB460 (via FB)",
+  "textDe": "Reset / Stoerung Quittieren",
+  "textSv": "Knapp Reset = kvittera störning",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTB_ButtonsPressed.4",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB460 (via FB)",
+  "textDe": "Vorschub Aus (Zyklus Stop)",
+  "textSv": "Knapp \"Matning från\"/cykelstopp (aktiv låg i PLC: GX_017_Taster_Zyklus_Stop = NOT bit 4)",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTB_ButtonsPressed.5",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB460 (via FB)",
+  "textDe": "Vorschub Ein",
+  "textSv": "Knapp \"Matning till\"/cykelstart",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTD_ActualPoti",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB461/462 (via FB)",
+  "textDe": "Override-Poti",
+  "textSv": "Override-ratt 0..100 % (x10 -> 0..1000; <30 -> 0, >970 -> 1000)",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTX_EmergencyStop",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB46x (via FB)",
+  "textDe": "Not-Aus gedrückt",
+  "textSv": "Nödstopp intryckt – endast statusinformation; själva nödstoppskretsen är hårdkopplad",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ },
+ {
+  "namn": "LFB_IOLinkMultiController.OUTX_KeySwitch",
+  "riktning": "in",
+  "typ": "BOOL",
+  "modul": "017",
+  "adress": "IB46x (via FB)",
+  "textDe": "Zustimmung / Schlüsseltaster",
+  "textSv": "Nyckelbrytare: positiv flank växlar Hand/Automatik (PIQ_017_5008_00)",
+  "bmk": "=001+E01-A3 (Bedienfeld SVCA3, IO-Link via EL6224)"
+ }
+]

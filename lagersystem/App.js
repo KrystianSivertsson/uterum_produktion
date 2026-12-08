@@ -586,7 +586,7 @@ const PLANERING_SORT = [
 // Basvägen får INTE hårdkodas: i produktion monteras bygget under /UterumLager
 // (nginx strippar prefixet innan Node ser det), lokalt kan samma bygge ligga i
 // roten. Den läses därför av i runtime.
-const RUTT_ROTER = ['kunder', 'ase60', 'simulering', 'lager', 'ritning', 'ordrar', 'lagerforslag', 'sammanstallning', 'andringar', 'stampling', 'planering', 'beredning'];
+const RUTT_ROTER = ['kunder', 'ase60', 'simulering', 'wbz-simulering', 'lager', 'ritning', 'ordrar', 'lagerforslag', 'sammanstallning', 'andringar', 'stampling', 'planering', 'beredning'];
 
 function harledBas() {
   if (typeof document === 'undefined' || typeof window === 'undefined' || !window.location) return '';
@@ -723,6 +723,31 @@ function SimuleringVy({ token, c }) {
   });
 }
 
+// ─── WBZ-simulering (Träfräs bearbetning) ──────────────────────────────────
+// Weinmann WBZ160/13: tvillingen och den egna styrningen (homag-styrning) i en
+// ram, WBZ 2.0-gränssnittet. Servern startar simuleringen när ramen öppnas och
+// proxar den under {API}/wbz/ (se WBZ-SIMULERINGEN i server.js); ?token= blir
+// en kaka för ramen och tas sedan bort ur adressen. Där finns STEP-importen
+// (planera hela uterumet ur konfiguratorns STEP), BTL/WUP/MPR och 3D-vyn.
+// wbzAdress(token, fil) öppnar en BTL-fil ur kundkortet direkt i simuleringen.
+function wbzAdress(token, fil) {
+  const q = new URLSearchParams({ token: token || '' });
+  if (fil) {
+    q.set('hamta', `kundfil/${fil.typ}/${encodeURIComponent(fil.projectId)}/${encodeURIComponent(fil.id)}`);
+    q.set('namn', fil.filename || 'fil');
+  }
+  return `${API}/wbz/wbz2?${q.toString()}`;
+}
+
+function WbzVy({ token }) {
+  return React.createElement('iframe', {
+    src: wbzAdress(token),
+    style: { width: '100%', height: '100%', minHeight: 600, border: 'none', borderRadius: 8, background: '#0c0d0f' },
+    title: 'WBZ-simulering',
+    allow: 'fullscreen',
+  });
+}
+
 // Slug som tål svenska kundnamn. Både namnen och segmenten ur adressen körs
 // genom samma funktion, så matchningen blir okänslig för hur webbläsaren råkar
 // procent-koda tecknen.
@@ -745,6 +770,7 @@ function vagForVy({ aktivFlik, valdKund, aktivKundFlik, valdProdukt, valdAse60Pr
   }
   if (aktivFlik === '__ase60__') return valdAse60Projekt ? `/ase60/${slugga(valdAse60Projekt.name)}/` : '/ase60/';
   if (aktivFlik === '__simulering__') return '/simulering/';
+  if (aktivFlik === '__wbz__') return '/wbz-simulering/';
   if (aktivFlik === '__ordrar__') return '/ordrar/';
   if (aktivFlik === '__lagerforslag__') return '/lagerforslag/';
   if (aktivFlik === '__sammanstallning__') return '/sammanstallning/';
@@ -769,6 +795,7 @@ function tolkaVag(pathname) {
     case 'kunder': return { flik: '__kunder__', kundSlug: andra || null, kundFlikSlug: tredje || null };
     case 'ase60': return { flik: '__ase60__', ase60Slug: andra || null };
     case 'simulering': return { flik: '__simulering__' };
+    case 'wbz-simulering': return { flik: '__wbz__' };
     case 'ordrar': return { flik: '__ordrar__' };
     case 'lagerforslag': return { flik: '__lagerforslag__' };
     case 'sammanstallning': return { flik: '__sammanstallning__' };
@@ -792,6 +819,7 @@ function kanoniskVag(pathname) {
 
 const VY_TITLAR = {
   __stampling__: 'Stämpling', __kunder__: 'Kunder', __ase60__: 'ASE60-generator', __simulering__: 'Simulering',
+  __wbz__: 'WBZ-simulering',
   __sammanstallning__: 'Sammanställning', __lagerforslag__: 'Lagerförslag',
   __ordrar__: 'Ordrar', __andringar__: 'Ändringslogg', __planering__: 'Planering',
   __beredning__: 'Beredning',
@@ -1140,6 +1168,11 @@ function BtlFlik({ ase60ProjectId, token, API, c, roll }) {
               {new Date(fil.skapad).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })}
             </Text>
           </TouchableOpacity>
+          {Platform.OS === 'web' && (
+            <TouchableOpacity onPress={() => window.open(wbzAdress(token, { typ: 'btl', projectId: ase60ProjectId, id: fil.id, filename: fil.filename }), '_blank')}>
+              <Text style={{ color: '#16a34a', fontWeight: '600', fontSize: 13 }}>▶ Simulera</Text>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity onPress={() => laddaNer(fil)}>
             <Text style={{ color: '#2563eb', fontWeight: '600', fontSize: 13 }}>⬇ Ladda ner</Text>
           </TouchableOpacity>
@@ -5771,6 +5804,7 @@ export default function App() {
   const arStampling = aktivFlik === '__stampling__';
   const arAse60 = aktivFlik === '__ase60__';
   const arSimulering = aktivFlik === '__simulering__';
+  const arWbz = aktivFlik === '__wbz__';
   const arSammanstallning = aktivFlik === '__sammanstallning__';
   const arLagerforslag = aktivFlik === '__lagerforslag__';
   const arOrdrar = aktivFlik === '__ordrar__';
@@ -6284,7 +6318,7 @@ export default function App() {
   const oppnaLaggTill = () => {
     setRedigeraProdukt(null);
     setFormNamn(''); setFormArtikel(''); setFormAntal('');
-    setFormKategori(aktivFlik === 'Alla produkter' || arRitning || arAndringslogg || arStampling || arAse60 || arSimulering || arSammanstallning || arLagerforslag || arPlanering || arBeredning ? '' : aktivFlik);
+    setFormKategori(aktivFlik === 'Alla produkter' || arRitning || arAndringslogg || arStampling || arAse60 || arSimulering || arWbz || arSammanstallning || arLagerforslag || arPlanering || arBeredning ? '' : aktivFlik);
     setFormMinAntal('5'); setFormEnhet('st');
     setFormBild(null); setFormFarger([]); setFormLangder([]); setFormLangdPerBit('');
     setFormPerPaket(''); setFormPaketEnhet('st');
@@ -6660,7 +6694,7 @@ export default function App() {
     }
   };
 
-  const filtreradeLista = (arRitning || arAse60 || arSimulering || arSammanstallning || arLagerforslag || arPlanering) ? [] : (() => {
+  const filtreradeLista = (arRitning || arAse60 || arSimulering || arWbz || arSammanstallning || arLagerforslag || arPlanering) ? [] : (() => {
     const filtered = produkter.filter(p => {
       if (!visaDolda && arDold(p)) return false;
       const matcherFlik = aktivFlik === 'Alla produkter' || p.kategori === aktivFlik;
@@ -6801,6 +6835,16 @@ export default function App() {
             onPress={() => { setAktivFlik('__stampling__'); setSok(''); setVisaSidebar(false); setValdProdukt(null); }}>
             <Text style={[styles.sidebarFlikText, { color: c.sidebarText }, arStampling && styles.sidebarFlikTextAktiv]}>
               ⏱️ Stämpling
+            </Text>
+          </TouchableOpacity>
+
+          <View style={styles.sidebarDivider} />
+          <Text style={styles.sidebarTitel}>Träfräs bearbetning</Text>
+          <TouchableOpacity
+            style={[styles.sidebarFlik, arWbz && styles.sidebarFlikAktiv]}
+            onPress={() => { setAktivFlik('__wbz__'); setSok(''); setVisaSidebar(false); setValdProdukt(null); }}>
+            <Text style={[styles.sidebarFlikText, { color: c.sidebarText }, arWbz && styles.sidebarFlikTextAktiv]}>
+              🪵 WBZ-simulering
             </Text>
           </TouchableOpacity>
 
@@ -7619,6 +7663,10 @@ export default function App() {
             <SimuleringVy key="simulering" token={token} c={c} />
           )}
 
+          {!valdProdukt && arWbz && Platform.OS === 'web' && (
+            <WbzVy key="wbz" token={token} />
+          )}
+
           {!valdProdukt && arPlanering && (
             <PlaneringVy kunder={kunder} ase60Projekt={ase60Projekt} token={token} c={c} mobil={mobil}
               onKundSparad={kundFranServer} onOppnaKund={oppnaKundkort} />
@@ -7640,7 +7688,7 @@ export default function App() {
             <OrdrarVy ordrar={ordrar} produkter={produkter} onLaggInOrder={laggInOrder} onImporteraOrdrar={importeraOrdrar} onTaBortOrder={taBortOrder} onRensaLogg={rensaLoggOrdrar} inloggad={inloggad} token={token} c={c} />
           )}
 
-          {!valdProdukt && !arRitning && !arAndringslogg && !arKunder && !arStampling && !arAse60 && !arSimulering && !arSammanstallning && !arLagerforslag && !arOrdrar && !arPlanering && !arBeredning && <>
+          {!valdProdukt && !arRitning && !arAndringslogg && !arKunder && !arStampling && !arAse60 && !arSimulering && !arWbz && !arSammanstallning && !arLagerforslag && !arOrdrar && !arPlanering && !arBeredning && <>
             {lagLager > 0 && (
               <View style={[styles.varning, { backgroundColor: c.varning, borderColor: c.varningBorder }]}>
                 <Text style={[styles.varningText, { color: c.varningText }]}>⚠️ {lagLager} produkt{lagLager > 1 ? 'er' : ''} har lågt lager</Text>
