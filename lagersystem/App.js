@@ -692,13 +692,191 @@ function oppnaIEditor(filUrl, filename, token) {
 // (elu.nordiska.io i three.nordiska.io), så kakan följer med i ramen.
 // Är editorn inte kopplad på servern (lokalt) används editorn på den egna
 // datorn, som "Öppna i editor".
+// HÄMTA KUND (Krystian 2026-12-10 "gör så man kan hämta kunder från inglasning,
+// uterum och kk direkt i simuleringen"): en panel bredvid ramen listar kunderna
+// per källa, lagret hämtar filen med inloggningen och lämnar den till editorn i
+// ramen med postMessage (handoff, samma protokoll som "Öppna i editor"). Källorna
+// står i server.js under SIMULERINGENS KÄLLOR. Sorten styr målmaskinen; utan
+// maskin behåller editorn den som är vald (KK:s och de vanliga sidornas filer).
+const SIM_KALLOR = [
+  { id: 'uterum', namn: 'Uterum' },
+  { id: 'inglasning', namn: 'Inglasning' },
+  { id: 'kk', namn: 'KK' },
+];
+const SIM_SORT_MASKIN = { '7m': EDITOR_MASKIN, '7m-k': 'SBZ151-2008-7m-K', sbz151: null };
+const SIM_SORT_NAMN = { '7m': '7 m', '7m-k': '7 m stål', sbz151: 'SBZ151' };
+const SIM_TYPSNITT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+
+function simDatum(s) {
+  return String(s || '').slice(0, 16).replace('T', ' ');
+}
+
+function simFilnamn(s) {
+  return String(s || 'KK').replace(/[\\/:*?"<>|]/g, '-').trim() || 'KK';
+}
+
+async function simHamta(token, vag) {
+  const r = await fetch(`${API}${vag}`, { headers: { Authorization: `Bearer ${token}` } });
+  const d = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((d && d.error) || `Fel ${r.status}`);
+  return d;
+}
+
+async function simKunder(token, kalla, sok) {
+  if (kalla === 'uterum') {
+    const d = await simHamta(token, '/api/sim/uterum');
+    return d.map(k => ({
+      key: k.id,
+      namn: k.namn,
+      info: [k.ecw ? `${k.ecw} ECW` : '', k.auf ? `${k.auf} AUF` : '', simDatum(k.senast).slice(0, 10)].filter(Boolean).join(' · '),
+    }));
+  }
+  if (kalla === 'inglasning') {
+    const d = await simHamta(token, '/api/sim/inglasning');
+    return (d.ordrar || []).map(o => ({ key: o.guid, namn: o.kund || o.guid, info: `${o.antal} filer · ${simDatum(o.sparad)}` }));
+  }
+  // KK: sökning när det står något, annars ordrarna med senast inlagd CNC.
+  const q = (sok || '').trim();
+  if (q.length >= 2) {
+    const d = await simHamta(token, `/api/sim/kk/sok?q=${encodeURIComponent(q)}`);
+    return (d.data || []).map(o => ({ key: o.guid, namn: o.namn, info: '' }));
+  }
+  const d = await simHamta(token, '/api/sim/kk');
+  return (d.ordrar || []).map(o => ({ key: o.guid, namn: o.namn, info: `${o.sidor} sidor · ${simDatum(o.senast).slice(0, 10)}` }));
+}
+
+async function simFiler(token, kalla, kund) {
+  const id = encodeURIComponent(kund.key);
+  if (kalla === 'uterum') {
+    const [ecw, auf] = await Promise.all([simHamta(token, `/api/ecw-filer/${id}`), simHamta(token, `/api/auf-filer/${id}`)]);
+    const rad = (typ, f) => ({
+      key: `${typ}-${f.id}`, namn: f.filename, info: `${typ.toUpperCase()} · ${simDatum(f.skapad)}`,
+      url: `/api/${typ}-filer/${id}/${encodeURIComponent(f.id)}/ladda-ner`, maskin: EDITOR_MASKIN,
+    });
+    return [...ecw.map(f => rad('ecw', f)), ...auf.map(f => rad('auf', f))];
+  }
+  if (kalla === 'inglasning') {
+    const d = await simHamta(token, `/api/sim/inglasning/${id}`);
+    return (d.filer || []).map(f => ({
+      key: `${f.sort}/${f.namn}`, namn: f.namn, info: `${SIM_SORT_NAMN[f.sort] || f.sort} · ${simDatum(f.sparad)}`,
+      url: `/api/sim/inglasning/${id}/fil?sort=${encodeURIComponent(f.sort)}&namn=${encodeURIComponent(f.namn)}`,
+      maskin: SIM_SORT_MASKIN[f.sort] || null,
+    }));
+  }
+  const d = await simHamta(token, `/api/sim/kk/${id}`);
+  const bas = simFilnamn(kund.namn);
+  return (d.rader || []).map(r => ({
+    key: r.guid, namn: `${bas}-S${r.sida}.ecw`,
+    info: `Sida ${r.sida} · ${r.langd} mm${r.aktiv ? '' : ' · ej aktiv'} · ${simDatum(r.createdon).slice(0, 10)}`,
+    url: `/api/sim/kk/${id}/${encodeURIComponent(r.guid)}`, maskin: null,
+  }));
+}
+
+function SimHamtaPanel({ token, onOppna, onStang }) {
+  const h = React.createElement;
+  const [kalla, setKalla] = useState('uterum');
+  const [sok, setSok] = useState('');
+  const [kkSok, setKkSok] = useState('');
+  const [kunder, setKunder] = useState(null);
+  const [kund, setKund] = useState(null);
+  const [filer, setFiler] = useState(null);
+  const [fel, setFel] = useState(null);
+
+  // KK söker på servern: vänta tills skrivandet stannat.
+  useEffect(() => {
+    if (kalla !== 'kk') return undefined;
+    const t = setTimeout(() => setKkSok(sok), 400);
+    return () => clearTimeout(t);
+  }, [sok, kalla]);
+
+  useEffect(() => {
+    let avbruten = false;
+    setKunder(null);
+    setFel(null);
+    simKunder(token, kalla, kalla === 'kk' ? kkSok : '')
+      .then(k => { if (!avbruten) setKunder(k); })
+      .catch(e => { if (!avbruten) { setKunder([]); setFel(e.message); } });
+    return () => { avbruten = true; };
+  }, [token, kalla, kkSok]);
+
+  useEffect(() => {
+    if (!kund) { setFiler(null); return undefined; }
+    let avbruten = false;
+    setFiler(null);
+    setFel(null);
+    simFiler(token, kalla, kund)
+      .then(f => { if (!avbruten) setFiler(f); })
+      .catch(e => { if (!avbruten) { setFiler([]); setFel(e.message); } });
+    return () => { avbruten = true; };
+  }, [token, kalla, kund]);
+
+  const filter = sok.trim().toLowerCase();
+  const synliga = (kunder || []).filter(k => kalla === 'kk' || !filter || String(k.namn).toLowerCase().includes(filter));
+  const rad = { display: 'block', width: '100%', textAlign: 'left', cursor: 'pointer', padding: '7px 10px', background: 'none', border: 'none', borderBottom: '1px solid #262a33', color: '#e5e7eb', font: 'inherit' };
+  const liten = { fontSize: 11, color: '#9ca3af', marginTop: 2 };
+
+  return h('div', {
+    'data-testid': 'simulering-hamta-panel',
+    style: { width: 340, flexShrink: 0, display: 'flex', flexDirection: 'column', background: '#15171c', borderRight: '1px solid #262a33', color: '#e5e7eb', fontSize: 13, fontFamily: SIM_TYPSNITT },
+  },
+    h('div', { style: { display: 'flex', alignItems: 'center', gap: 4, padding: 8, borderBottom: '1px solid #262a33' } },
+      ...SIM_KALLOR.map(k => h('button', {
+        key: k.id,
+        type: 'button',
+        'data-testid': `simulering-kalla-${k.id}`,
+        onClick: () => { setKalla(k.id); setKund(null); setSok(''); setKkSok(''); },
+        style: { cursor: 'pointer', padding: '4px 10px', fontSize: 12, fontWeight: 700, fontFamily: 'inherit', border: 'none', borderRadius: 6, color: '#fff', background: kalla === k.id ? '#2563eb' : '#374151' },
+      }, k.namn)),
+      h('button', { type: 'button', onClick: onStang, title: 'Stäng', style: { marginLeft: 'auto', cursor: 'pointer', background: 'none', border: 'none', color: '#9ca3af', fontSize: 16 } }, '✕'),
+    ),
+    kund
+      ? h('div', { style: { padding: '6px 8px', borderBottom: '1px solid #262a33' } },
+        h('button', { type: 'button', onClick: () => setKund(null), style: { cursor: 'pointer', background: 'none', border: 'none', color: '#60a5fa', fontSize: 12, fontFamily: 'inherit', padding: 0 } }, '← Alla kunder'),
+        h('div', { style: { fontWeight: 700, marginTop: 4 } }, kund.namn),
+      )
+      : h('div', { style: { padding: 8, borderBottom: '1px solid #262a33' } },
+        h('input', {
+          value: sok,
+          onChange: e => setSok(e.target.value),
+          placeholder: kalla === 'kk' ? 'Sök order i KK (tomt = senaste med CNC)' : 'Filtrera kunder',
+          'data-testid': 'simulering-sok',
+          style: { width: '100%', boxSizing: 'border-box', padding: '6px 8px', borderRadius: 6, border: '1px solid #374151', background: '#0c0d0f', color: '#e5e7eb', fontSize: 13, fontFamily: 'inherit' },
+        }),
+      ),
+    fel ? h('div', { style: { padding: 10, color: '#fca5a5', fontSize: 12 } }, fel) : null,
+    h('div', { style: { flex: 1, overflowY: 'auto' } },
+      kund
+        ? (filer === null
+          ? h('div', { style: { padding: 10, color: '#9ca3af' } }, 'Hämtar filerna …')
+          : filer.length === 0 && !fel
+            ? h('div', { style: { padding: 10, color: '#9ca3af' } }, 'Inga filer.')
+            : filer.map(f => h('button', { key: f.key, type: 'button', style: rad, 'data-testid': 'simulering-fil', onClick: () => onOppna(f), title: `Öppna ${f.namn} i simulatorn` },
+              h('div', null, f.namn),
+              h('div', { style: liten }, f.info + (f.maskin ? ` · ${f.maskin}` : '')),
+            )))
+        : (kunder === null
+          ? h('div', { style: { padding: 10, color: '#9ca3af' } }, 'Hämtar kunderna …')
+          : synliga.length === 0 && !fel
+            ? h('div', { style: { padding: 10, color: '#9ca3af' } }, kalla === 'inglasning' ? 'Inga sparade exporter än. De sparas när CNC-exporten laddas ner i inglasningen.' : 'Inga kunder.')
+            : synliga.map(k => h('button', { key: k.key, type: 'button', style: rad, 'data-testid': 'simulering-kund', onClick: () => setKund(k) },
+              h('div', null, k.namn),
+              k.info ? h('div', { style: liten }, k.info) : null,
+            ))),
+    ),
+  );
+}
+
 function SimuleringVy({ token, c }) {
   const [adress, setAdress] = useState(null);
   const [fel, setFel] = useState(null);
   // HELSKÄRM (Krystian 2026-12-10 'vill kunna ha denna på helskärm'): ramen
   // med editorn fyller hela skärmen; Esc eller knappen lämnar helskärmen.
   const ramRef = useRef(null);
+  const iframeRef = useRef(null);
   const [helskarm, setHelskarm] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const [redo, setRedo] = useState(false);
+  const [status, setStatus] = useState(null);
   useEffect(() => {
     if (typeof document === 'undefined') return undefined;
     const andrad = () => {
@@ -727,6 +905,7 @@ function SimuleringVy({ token, c }) {
     let avbruten = false;
     setAdress(null);
     setFel(null);
+    setRedo(false);
     fetch(`${API}/api/editor-intyg`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => (r.ok ? r.json() : null))
       .catch(() => null)
@@ -736,35 +915,90 @@ function SimuleringVy({ token, c }) {
         try { u = new URL(k && k.editorUrl ? k.editorUrl : editorUrlLokal()); }
         catch { setFel('Ogiltig editoradress.'); return; }
         u.searchParams.set('ui', '2');
+        // Filerna från Hämta kund lämnas över till ramen (handoff).
+        u.searchParams.set('handoff', '1');
         if (k && k.intyg) u.searchParams.set('intyg', k.intyg);
+        // Lagret kört lokalt: editorn släpper bara in three.nordiska.io och
+        // adresser på den egna datorn, och de senare måste anges.
+        if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) u.searchParams.set('origin', window.location.origin);
         setAdress(u.toString());
       });
     return () => { avbruten = true; };
   }, [token]);
 
+  const editorOrigin = adress ? new URL(adress).origin : null;
+  useEffect(() => {
+    if (!editorOrigin) return undefined;
+    const taEmot = (e) => {
+      const f = iframeRef.current && iframeRef.current.contentWindow;
+      if (!f || e.source !== f || e.origin !== editorOrigin || !e.data) return;
+      if (e.data.type === 'EDITOR_READY') setRedo(true);
+      else if (e.data.type === 'FILE_OPENED') setStatus({ text: `Öppnad i simulatorn: ${e.data.name}${e.data.target ? ` (${e.data.target})` : ''}` });
+      else if (e.data.type === 'FILE_ERROR') setStatus({ fel: true, text: `Simulatorn kunde inte öppna ${e.data.name}: ${e.data.error}` });
+    };
+    window.addEventListener('message', taEmot);
+    return () => window.removeEventListener('message', taEmot);
+  }, [editorOrigin]);
+
+  const oppnaFil = async (fil) => {
+    setStatus({ text: `Hämtar ${fil.namn} …` });
+    try {
+      const r = await fetch(`${API}${fil.url}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!r.ok) {
+        const d = await r.json().catch(() => null);
+        throw new Error((d && d.error) || `Kunde inte hämta ${fil.namn} (${r.status})`);
+      }
+      const bytes = await r.arrayBuffer();
+      const f = iframeRef.current && iframeRef.current.contentWindow;
+      if (!f || !redo) throw new Error('Simulatorn har inte laddat klart. Vänta en stund och försök igen.');
+      const msg = { type: 'OPEN_FILE', name: fil.namn, bytes };
+      if (fil.maskin) msg.target = fil.maskin;
+      f.postMessage(msg, editorOrigin);
+      setStatus({ text: `Öppnar ${fil.namn} i simulatorn …` });
+    } catch (e) {
+      setStatus({ fel: true, text: e.message });
+    }
+  };
+
   if (fel) return <Text style={{ color: c.text, padding: 16 }}>{fel}</Text>;
   if (!adress) return <Text style={{ color: c.textMuted, padding: 16 }}>Öppnar simulatorn …</Text>;
+  const knapp = (aktiv) => ({ cursor: 'pointer', padding: '4px 12px', fontSize: 13, fontWeight: 600, fontFamily: SIM_TYPSNITT, color: '#fff', background: aktiv ? '#374151' : '#2563eb', border: 'none', borderRadius: 6 });
   return React.createElement('div', {
     ref: ramRef,
-    style: { display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: '#0c0d0f', borderRadius: helskarm ? 0 : 8, overflow: 'hidden' },
+    style: { display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: '#0c0d0f', borderRadius: helskarm ? 0 : 8, overflow: 'hidden', fontFamily: SIM_TYPSNITT },
   },
     React.createElement('div', {
-      style: { display: 'flex', justifyContent: 'flex-end', alignItems: 'center', padding: '4px 8px', background: '#15171c', borderBottom: '1px solid #262a33' },
+      style: { display: 'flex', alignItems: 'center', gap: 10, padding: '4px 8px', background: '#15171c', borderBottom: '1px solid #262a33' },
     },
+      React.createElement('button', {
+        type: 'button',
+        onClick: () => setPanel(p => !p),
+        title: 'Hämta en kunds filer från Uterum, Inglasning eller KK och öppna dem i simulatorn',
+        'data-testid': 'simulering-hamta',
+        style: knapp(panel),
+      }, panel ? '✕ Stäng kunder' : '📂 Hämta kund'),
+      React.createElement('div', {
+        'data-testid': 'simulering-status',
+        style: { flex: 1, fontSize: 12, color: status && status.fel ? '#fca5a5' : '#9ca3af', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+      }, status ? status.text : (redo ? '' : 'Simulatorn laddar …')),
       React.createElement('button', {
         type: 'button',
         onClick: vaxlaHelskarm,
         title: helskarm ? 'Lämna helskärmen (Esc)' : 'Visa simulatorn på hela skärmen',
         'data-testid': 'simulering-helskarm',
-        style: { cursor: 'pointer', padding: '4px 12px', fontSize: 13, fontWeight: 600, color: '#fff', background: helskarm ? '#374151' : '#2563eb', border: 'none', borderRadius: 6 },
+        style: knapp(helskarm),
       }, helskarm ? '✕ Lämna helskärm' : '⛶ Helskärm'),
     ),
-    React.createElement('iframe', {
-      src: adress,
-      style: { flex: 1, width: '100%', border: 'none', display: 'block' },
-      title: 'Alufräs simulering',
-      allow: 'fullscreen',
-    }),
+    React.createElement('div', { style: { flex: 1, display: 'flex', minHeight: 0 } },
+      panel ? React.createElement(SimHamtaPanel, { token, onOppna: oppnaFil, onStang: () => setPanel(false) }) : null,
+      React.createElement('iframe', {
+        ref: iframeRef,
+        src: adress,
+        style: { flex: 1, width: '100%', border: 'none', display: 'block' },
+        title: 'Alufräs simulering',
+        allow: 'fullscreen',
+      }),
+    ),
   );
 }
 

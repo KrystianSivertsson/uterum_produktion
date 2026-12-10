@@ -1563,6 +1563,117 @@ app.delete('/api/auf-filer/:ase60ProjectId/:id', authMiddleware, (req, res) => {
   res.json({ ok: true });
 });
 
+// --- SIMULERINGENS KÄLLOR — Krystian 2026-12-10 "gör så man kan hämta kunder
+// från inglasning, uterum och kk direkt i simuleringen". Fliken Simulering
+// listar kunderna och lämnar filen till editorn i ramen (samma överlämning som
+// "Öppna i editor": lagret hämtar bytes, editorn får bara innehållet).
+//   Uterum:     lagrets egna ECW/AUF per kund (indexen ovan; nedladdningen via
+//               /api/ecw-filer resp. /api/auf-filer).
+//   Inglasning: CNC-exporterna som sparas på servern vid export
+//               (balkongkonfigurator scripts/bridge/cncArkiv.ts).
+//   KK:         orderns cnc-rader i KK, en .ecw per sida. Bara läsning.
+// Inglasning och KK går genom lagerbryggan på samma server (127.0.0.1:8790),
+// som kräver X-Lager-Key: INGLASNING_LAGER_URL/INGLASNING_LAGER_KEY i miljön
+// eller data/inglasning-koppling.json { "url": "...", "key": "..." } (inte i git).
+function inglasningKoppling() {
+  let url = process.env.INGLASNING_LAGER_URL || '';
+  let key = process.env.INGLASNING_LAGER_KEY || '';
+  if (!url || !key) {
+    const fil = readJSON(path.join(DATA_DIR, 'inglasning-koppling.json'), null);
+    if (fil) { url = url || fil.url || ''; key = key || fil.key || ''; }
+  }
+  return key ? { url: (url || 'http://127.0.0.1:8790').replace(/\/+$/, ''), key } : null;
+}
+
+const SIM_GUID_RE = /^[0-9a-fA-F-]{8,64}$/;
+
+// Hämta ur lagerbryggan och skicka svaret vidare (JSON eller bytes).
+async function simBrygga(res, vag, somFil) {
+  const k = inglasningKoppling();
+  if (!k) return res.status(501).json({ error: 'Inglasningens lagerbrygga är inte kopplad på den här servern (INGLASNING_LAGER_KEY).' });
+  try {
+    const r = await fetch(`${k.url}${vag}`, { headers: { 'X-Lager-Key': k.key }, signal: AbortSignal.timeout(30000) });
+    const buf = Buffer.from(await r.arrayBuffer());
+    res.status(r.status);
+    if (somFil && r.ok) {
+      res.setHeader('Content-Type', 'application/octet-stream');
+      return res.send(buf);
+    }
+    res.setHeader('Content-Type', r.headers.get('content-type') || 'application/json; charset=utf-8');
+    return res.send(buf);
+  } catch (e) {
+    return res.status(502).json({ error: `Lagerbryggan svarar inte: ${e.message}` });
+  }
+}
+
+app.get('/api/sim/uterum', authMiddleware, (req, res) => {
+  const namnFor = new Map();
+  for (const k of readJSON(KUNDER_FILE, [])) namnFor.set(k.ase60ProjectId || k.id, k.namn);
+  const per = new Map();
+  const lagg = (f, typ) => {
+    const p = per.get(f.projectId) || { id: f.projectId, namn: namnFor.get(f.projectId) || f.projectName || f.projectId, ecw: 0, auf: 0, senast: '' };
+    p[typ] += 1;
+    if ((f.skapad || '') > p.senast) p.senast = f.skapad || '';
+    per.set(f.projectId, p);
+  };
+  for (const f of readJSON(ECW_INDEX_FILE, [])) lagg(f, 'ecw');
+  for (const f of readJSON(AUF_INDEX_FILE, [])) lagg(f, 'auf');
+  res.json([...per.values()].sort((a, b) => b.senast.localeCompare(a.senast)));
+});
+
+app.get('/api/sim/inglasning', authMiddleware, (req, res) => simBrygga(res, '/api/cncarkiv/lista'));
+app.get('/api/sim/inglasning/:guid', authMiddleware, (req, res) => {
+  if (!SIM_GUID_RE.test(req.params.guid)) return res.status(400).json({ error: 'Ogiltig order' });
+  return simBrygga(res, `/api/cncarkiv/filer?guid=${encodeURIComponent(req.params.guid)}`);
+});
+app.get('/api/sim/inglasning/:guid/fil', authMiddleware, (req, res) => {
+  if (!SIM_GUID_RE.test(req.params.guid)) return res.status(400).json({ error: 'Ogiltig order' });
+  const q = new URLSearchParams({ guid: req.params.guid, sort: String(req.query.sort || ''), namn: String(req.query.namn || '') });
+  return simBrygga(res, `/api/cncarkiv/fil?${q.toString()}`, true);
+});
+
+app.get('/api/sim/kk', authMiddleware, (req, res) => simBrygga(res, '/api/crm/cnc/senaste'));
+app.get('/api/sim/kk/sok', authMiddleware, (req, res) => {
+  const q = String(req.query.q || '').trim();
+  if (q.length < 2) return res.status(400).json({ error: 'Skriv minst två tecken' });
+  return simBrygga(res, `/api/crm/sok?q=${encodeURIComponent(q)}`);
+});
+app.get('/api/sim/kk/:guid', authMiddleware, (req, res) => {
+  if (!SIM_GUID_RE.test(req.params.guid)) return res.status(400).json({ error: 'Ogiltig order' });
+  return simBrygga(res, `/api/crm/cnc/rader?guid=${encodeURIComponent(req.params.guid)}`);
+});
+// .ecw är cp1252 (eluCad och editorn läser så); KK lämnar texten som Unicode.
+const CP1252_HOGA = { 0x20ac: 0x80, 0x201a: 0x82, 0x0192: 0x83, 0x201e: 0x84, 0x2026: 0x85, 0x2020: 0x86, 0x2021: 0x87,
+  0x02c6: 0x88, 0x2030: 0x89, 0x0160: 0x8a, 0x2039: 0x8b, 0x0152: 0x8c, 0x017d: 0x8e, 0x2018: 0x91, 0x2019: 0x92,
+  0x201c: 0x93, 0x201d: 0x94, 0x2022: 0x95, 0x2013: 0x96, 0x2014: 0x97, 0x02dc: 0x98, 0x2122: 0x99, 0x0161: 0x9a,
+  0x203a: 0x9b, 0x0153: 0x9c, 0x017e: 0x9e, 0x0178: 0x9f };
+function tillCp1252(text) {
+  const ut = Buffer.alloc(text.length);
+  let n = 0;
+  for (const tecken of text) {
+    const k = tecken.codePointAt(0);
+    ut[n++] = k < 0x80 || (k >= 0xa0 && k <= 0xff) ? k : (CP1252_HOGA[k] ?? 0x3f);
+  }
+  return ut.subarray(0, n);
+}
+
+// En sida ur KK som .ecw-bytes (kod-fältet, cp1252).
+app.get('/api/sim/kk/:guid/:id', authMiddleware, async (req, res) => {
+  if (!SIM_GUID_RE.test(req.params.guid) || !SIM_GUID_RE.test(req.params.id)) return res.status(400).json({ error: 'Ogiltig rad' });
+  const k = inglasningKoppling();
+  if (!k) return res.status(501).json({ error: 'Inglasningens lagerbrygga är inte kopplad på den här servern (INGLASNING_LAGER_KEY).' });
+  try {
+    const r = await fetch(`${k.url}/api/crm/cnc/kod?id=${encodeURIComponent(req.params.id)}`, { headers: { 'X-Lager-Key': k.key }, signal: AbortSignal.timeout(30000) });
+    const d = await r.json().catch(() => null);
+    if (!r.ok || !d || typeof d.kod !== 'string') return res.status(r.ok ? 502 : r.status).json({ error: (d && d.error) || `KK svarade ${r.status}` });
+    if (String(d.order_guid || '').toLowerCase() !== req.params.guid.toLowerCase()) return res.status(404).json({ error: 'Raden hör inte till ordern' });
+    res.setHeader('Content-Type', 'application/octet-stream');
+    return res.send(tillCp1252(d.kod));
+  } catch (e) {
+    return res.status(502).json({ error: `Lagerbryggan svarar inte: ${e.message}` });
+  }
+});
+
 app.delete('/api/kunder/:id', authMiddleware, (req, res) => {
   const kunder = readJSON(KUNDER_FILE, []);
   const kvar = kunder.filter(k => k.id !== req.params.id);
