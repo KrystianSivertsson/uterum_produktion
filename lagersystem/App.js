@@ -695,6 +695,34 @@ function oppnaIEditor(filUrl, filename, token) {
 function SimuleringVy({ token, c }) {
   const [adress, setAdress] = useState(null);
   const [fel, setFel] = useState(null);
+  // HELSKÄRM (Krystian 2026-12-10 'vill kunna ha denna på helskärm'): ramen
+  // med editorn fyller hela skärmen; Esc eller knappen lämnar helskärmen.
+  const ramRef = useRef(null);
+  const [helskarm, setHelskarm] = useState(false);
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const andrad = () => {
+      const el = document.fullscreenElement || document.webkitFullscreenElement || null;
+      setHelskarm(el !== null && el === ramRef.current);
+    };
+    document.addEventListener('fullscreenchange', andrad);
+    document.addEventListener('webkitfullscreenchange', andrad);
+    return () => {
+      document.removeEventListener('fullscreenchange', andrad);
+      document.removeEventListener('webkitfullscreenchange', andrad);
+    };
+  }, []);
+  const vaxlaHelskarm = () => {
+    const el = ramRef.current;
+    if (!el || typeof document === 'undefined') return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      const ut = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ut) Promise.resolve(ut.call(document)).catch(() => {});
+      return;
+    }
+    const in_ = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (in_) Promise.resolve(in_.call(el)).catch(() => {});
+  };
   useEffect(() => {
     let avbruten = false;
     setAdress(null);
@@ -716,11 +744,28 @@ function SimuleringVy({ token, c }) {
 
   if (fel) return <Text style={{ color: c.text, padding: 16 }}>{fel}</Text>;
   if (!adress) return <Text style={{ color: c.textMuted, padding: 16 }}>Öppnar simulatorn …</Text>;
-  return React.createElement('iframe', {
-    src: adress,
-    style: { width: '100%', height: '100%', border: 'none', borderRadius: 8 },
-    title: 'Alufräs simulering',
-  });
+  return React.createElement('div', {
+    ref: ramRef,
+    style: { display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: '#0c0d0f', borderRadius: helskarm ? 0 : 8, overflow: 'hidden' },
+  },
+    React.createElement('div', {
+      style: { display: 'flex', justifyContent: 'flex-end', alignItems: 'center', padding: '4px 8px', background: '#15171c', borderBottom: '1px solid #262a33' },
+    },
+      React.createElement('button', {
+        type: 'button',
+        onClick: vaxlaHelskarm,
+        title: helskarm ? 'Lämna helskärmen (Esc)' : 'Visa simulatorn på hela skärmen',
+        'data-testid': 'simulering-helskarm',
+        style: { cursor: 'pointer', padding: '4px 12px', fontSize: 13, fontWeight: 600, color: '#fff', background: helskarm ? '#374151' : '#2563eb', border: 'none', borderRadius: 6 },
+      }, helskarm ? '✕ Lämna helskärm' : '⛶ Helskärm'),
+    ),
+    React.createElement('iframe', {
+      src: adress,
+      style: { flex: 1, width: '100%', border: 'none', display: 'block' },
+      title: 'Alufräs simulering',
+      allow: 'fullscreen',
+    }),
+  );
 }
 
 // ─── WBZ-simulering (Träfräs bearbetning) ──────────────────────────────────
