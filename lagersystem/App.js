@@ -577,6 +577,45 @@ const PLANERING_SORT = [
   { id: 'framsteg', text: 'Minst klart först' },
 ];
 
+// Planeringstavlans kundlista — delas av tavlan och stämplingen så att "aktiv i
+// planeringen" betyder samma sak på båda ställena. Samma sammanslagning som
+// Sammanställningen: ASE60-projekten visas som kunder även innan de finns i
+// kunder.json. Är kunden redan sparad används DEN radens id, annars skulle en
+// andra rad skapas för samma projekt.
+function planeringsLista(kunder, ase60Projekt) {
+  const alla = [];
+  for (const proj of ase60Projekt) {
+    const sparad = kunder.find(k => k.id === proj.id || k.ase60ProjectId === proj.id);
+    alla.push({
+      id: sparad?.id || proj.id, namn: proj.name, farg: sparad?.farg || proj.color || '',
+      ase60ProjectId: proj.id, planering: sparad?.planering || {}, klart: sparad?.klart || {},
+    });
+  }
+  for (const k of kunder.filter(k => !ase60Projekt.some(p => p.id === k.ase60ProjectId || p.id === k.id))) {
+    alla.push({
+      id: k.id, namn: k.namn, farg: k.farg || '', ase60ProjectId: k.ase60ProjectId || null,
+      planering: k.planering || {}, klart: k.klart || {},
+    });
+  }
+  return alla;
+}
+// Tavlan är inte kundregistret. En kund hör hit först när någon planerat in
+// den, och det är leveransdatumet som säger det — utan den gränsen hamnade
+// varenda gammalt ASE60-projekt på tavlan och gjorde den oanvändbar.
+function arPlaneradKund(k) { return !!k.planering?.leveransDatum; }
+// "Klar" = alla moment avbockade, i planeringen eller på kundkortet.
+function arKlarIPlanering(k) { return PLANERING_MOMENT.every(f => k.planering?.moment?.[f]?.klar || k.klart?.[f]); }
+// Det som ligger på tavlan just nu (inplanerat, inte klart) i tavlans
+// standardordning: leveransdatum, sedan namn.
+function aktivaIPlaneringen(kunder, ase60Projekt) {
+  return planeringsLista(kunder, ase60Projekt)
+    .filter(k => arPlaneradKund(k) && !arKlarIPlanering(k))
+    .sort((a, b) => {
+      const da = a.planering.leveransDatum, db = b.planering.leveransDatum;
+      return da !== db ? (da < db ? -1 : 1) : (a.namn || '').localeCompare(b.namn || '', 'sv');
+    });
+}
+
 // ─── Adressrader (URL ↔ vy) ───────────────────────────────────────────────────
 // Appen är ett enda komponentträd utan router-bibliotek, så vyn har hittills
 // bara levt i React-state: en omladdning kastade alltid tillbaka en till
@@ -1886,12 +1925,20 @@ function franvaroText(t) {
 }
 
 const STAMPLING_INTERNT = { id: null, namn: 'Internt / övrigt' };
+// Fast kund som alltid finns att stämpla på (Krystian 2026-12-11), oavsett
+// planeringen. Eget id så att tiden går att ta fram per kund som för andra.
+const STAMPLING_INGLASNING = { id: 'inglasning', namn: 'Inglasning' };
 
 function StamplingVy({ token, inloggad }) {
   const { c } = React.useContext(TemaContext) || { c: LJUST };
   const [anvandare, setAnvandare] = useState([]);
-  const [kunder, setKunder] = useState([]);
-  const [vald, setVald] = useState(null); // { id, namn, status }
+  const [kunder, setKunder] = useState([]);           // alla kunder (adminloggen: även klara, i efterhand)
+  // Det man stämplar på: kunderna som ligger på planeringstavlan (inplanerade,
+  // inte klara) — Krystian 2026-12-11. Klara försvinner härifrån av sig själva.
+  const [planeradeKunder, setPlaneradeKunder] = useState([]);
+  const [vald, setVald] = useState(null); // { id, namn, status, omrade, kundId, kundNamn }
+  // 'in' = stämpla in, 'ut' = stämpla ut, 'byt' = inne och byter kund/moment.
+  const [lage, setLage] = useState('in');
   const [valtOmrade, setValtOmrade] = useState(null);
   const [valdKund, setValdKund] = useState(null); // { id, namn } eller STAMPLING_INTERNT
   const [kundSok, setKundSok] = useState('');
@@ -1941,25 +1988,65 @@ function StamplingVy({ token, inloggad }) {
     return () => clearInterval(iv);
   }, [hamtaAnvandare]);
 
-  useEffect(() => {
+  // Kunderna hämtas på samma sätt som planeringstavlan (aktiverade kunder +
+  // aktiva ASE60-projekt) och filtreras med samma regler. Om igen var 5:e
+  // minut och varje gång någon öppnar sitt kort, så att en kund som bockas
+  // klar på tavlan försvinner härifrån utan omladdning.
+  const hamtaKunder = useCallback(() => {
     if (!token) return;
-    fetch(`${API}/api/kunder`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => r.json()).then(d => setKunder(Array.isArray(d) ? d : [])).catch(() => {});
+    const h = { Authorization: `Bearer ${token}` };
+    Promise.all([
+      fetch(`${API}/api/kunder`, { headers: h }).then(r => r.json()),
+      fetch(`${API}/api/ase60-projekt`, { headers: h }).then(r => r.json()).catch(() => []),
+      fetch(`${API}/api/aktiva-projekt`, { headers: h }).then(r => r.json()).catch(() => ({ aktiva: [] })),
+    ]).then(([k, projekt, akt]) => {
+      const alla = Array.isArray(k) ? k : [];
+      const aktiva = new Set((akt && akt.aktiva) || []);
+      setKunder(alla);
+      setPlaneradeKunder(aktivaIPlaneringen(
+        alla.filter(x => x.aktiverad),
+        (Array.isArray(projekt) ? projekt : []).filter(p => aktiva.has(String(p.id)))));
+    }).catch(() => {});
   }, [token]);
+  useEffect(() => {
+    hamtaKunder();
+    const iv = setInterval(hamtaKunder, 5 * 60000);
+    return () => clearInterval(iv);
+  }, [hamtaKunder]);
 
   const oppnaStampling = (person) => {
     setVald(person); setPinInput(''); setFel(''); setBekraftelse('');
+    setLage(person.status === 'in' ? 'ut' : 'in');
     setValtOmrade(null); setValdKund(null); setKundSok('');
+    hamtaKunder();
   };
 
-  const kundTraffar = kundSok.trim()
-    ? kunder.filter(k => k.namn.toLowerCase().includes(kundSok.toLowerCase())).slice(0, 8)
-    : kunder.slice(0, 8);
+  // Byt: kund och moment börjar på det man står på nu — oftast är det bara
+  // ena som ska bytas, då räcker ett tryck.
+  const valjLage = (nytt) => {
+    setLage(nytt); setFel('');
+    if (nytt === 'byt' && vald) {
+      setValtOmrade(STAMPLING_OMRADEN.includes(vald.omrade) ? vald.omrade : null);
+      setValdKund(vald.kundNamn ? { id: vald.kundId || null, namn: vald.kundNamn } : null);
+      setKundSok('');
+    }
+  };
+
+  // Inglasning står alltid först och finns kvar vad sökningen än är.
+  const kundTraffar = [STAMPLING_INGLASNING, ...(kundSok.trim()
+    ? planeradeKunder.filter(k => (k.namn || '').toLowerCase().includes(kundSok.trim().toLowerCase()))
+    : planeradeKunder)];
+
+  // Har man valt något annat än det man står på? (styr Byt-knappen)
+  const bytAndrat = !!vald && !(valtOmrade === vald.omrade && (valdKund?.id || null) === (vald.kundId || null) && valdKund?.namn === vald.kundNamn);
 
   const stampla = async () => {
-    const kommerBliIn = vald?.status !== 'in';
-    if (kommerBliIn && !valtOmrade) { setFel('Välj vad du kör: Träfräs, Alufräs eller Beslag'); return; }
-    if (kommerBliIn && !valdKund) { setFel('Välj kund, eller Internt / övrigt'); return; }
+    const valjer = lage !== 'ut';   // in och byt väljer moment + kund
+    if (valjer && !valtOmrade) { setFel('Välj vad du kör: Träfräs, Alufräs eller Beslag'); return; }
+    if (valjer && !valdKund) { setFel('Välj kund, eller Internt / övrigt'); return; }
+    if (lage === 'byt' && !bytAndrat) {
+      setFel('Du är redan inne på det — välj en annan kund eller ett annat moment'); return;
+    }
     if (pinInput.length !== 4) { setFel('Ange 4 siffror'); return; }
     setSkickar(true);
     const res = await fetch(`${API}/api/stampling/stampla`, {
@@ -1967,16 +2054,23 @@ function StamplingVy({ token, inloggad }) {
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify({
         userId: vald.id, pin: pinInput,
-        omrade: kommerBliIn ? valtOmrade : undefined,
-        kundId: kommerBliIn ? valdKund?.id : undefined,
-        kundNamn: kommerBliIn ? valdKund?.namn : undefined,
+        omrade: valjer ? valtOmrade : undefined,
+        kundId: valjer ? valdKund?.id : undefined,
+        kundNamn: valjer ? valdKund?.namn : undefined,
+        ...(lage === 'byt' ? { byt: true } : {}),
       }),
-    });
-    const data = await res.json();
+    }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
     setSkickar(false);
-    if (!res.ok) { setFel(data.error || 'Något gick fel'); setPinInput(''); return; }
-    const detaljText = data.event.typ === 'in' ? ` (${data.event.omrade} · ${data.event.kundNamn})` : '';
-    setBekraftelse(`${vald.namn} stämplade ${data.event.typ === 'in' ? 'IN' : 'UT'}${detaljText} ${formatKlockslag(data.event.tid)}`);
+    if (!res || !res.ok) { setFel(data.error || 'Något gick fel — kontrollera nätverket'); setPinInput(''); return; }
+    const e = data.event;
+    if (data.byte) {
+      const fran = [data.fran?.omrade, data.fran?.kundNamn].filter(Boolean).join(' · ');
+      setBekraftelse(`${vald.namn} bytte till ${e.omrade} · ${e.kundNamn}${fran ? ` (från ${fran})` : ''} ${formatKlockslag(e.tid)}`);
+    } else {
+      const detaljText = e.typ === 'in' ? ` (${e.omrade} · ${e.kundNamn})` : '';
+      setBekraftelse(`${vald.namn} stämplade ${e.typ === 'in' ? 'IN' : 'UT'}${detaljText} ${formatKlockslag(e.tid)}`);
+    }
     setVald(null);
     hamtaAnvandare();
   };
@@ -2092,7 +2186,7 @@ function StamplingVy({ token, inloggad }) {
       ) : null}
 
       {visaLogg && inloggad?.roll === 'admin' ? (
-        <StamplingLogg token={token} anvandare={anvandare} kunder={kunder} c={c} />
+        <StamplingLogg token={token} anvandare={anvandare} kunder={[STAMPLING_INGLASNING, ...kunder]} c={c} />
       ) : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {anvandare.length === 0 && (
@@ -2135,14 +2229,34 @@ function StamplingVy({ token, inloggad }) {
 
       <Modal visible={!!vald} animationType="fade" transparent onRequestClose={() => setVald(null)}>
         <View style={um.bakgrund}>
-          <View style={[um.panel, { backgroundColor: c.modal, width: 340 }]}>
+          <View style={[um.panel, { backgroundColor: c.modal, width: 380, maxWidth: '94%', maxHeight: '94%', padding: 22 }]}>
             <View style={um.rubrikRad}>
               <Text style={[um.rubrik, { color: c.textRubrik }]}>{vald?.namn}</Text>
               <TouchableOpacity onPress={() => setVald(null)}><Text style={[um.stang, { color: c.textMuted }]}>✕</Text></TouchableOpacity>
             </View>
-            {vald?.status !== 'in' && (
+            <ScrollView style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled">
+            {vald?.status === 'in' && (
               <>
-                <Text style={{ color: c.textMuted, marginBottom: 8 }}>Vad kör du?</Text>
+                <Text style={{ color: c.textMuted, marginBottom: 10 }}>
+                  Inne på <Text style={{ color: c.text, fontWeight: '700' }}>{[vald.omrade, vald.kundNamn].filter(Boolean).join(' · ') || '—'}</Text>
+                  {vald.senastAndrad ? ` sedan ${new Date(vald.senastAndrad).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}` : ''}
+                </Text>
+                {/* Inne: stämpla ut eller byt kund/moment utan att stämpla ut och in. */}
+                <View style={{ flexDirection: 'row', gap: 8, marginBottom: 14 }}>
+                  {[['ut', 'Stämpla UT'], ['byt', '⇄ Byt kund / moment']].map(([v, text]) => (
+                    <TouchableOpacity key={v} onPress={() => valjLage(v)}
+                      style={{ flex: 1, paddingVertical: 10, borderRadius: 8, alignItems: 'center', borderWidth: 1,
+                        backgroundColor: lage === v ? (v === 'ut' ? '#dc2626' : '#2563eb') : c.input,
+                        borderColor: lage === v ? (v === 'ut' ? '#dc2626' : '#2563eb') : c.inputBorder }}>
+                      <Text style={{ color: lage === v ? '#fff' : c.text, fontWeight: '700', fontSize: 13 }}>{text}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </>
+            )}
+            {lage !== 'ut' && (
+              <>
+                <Text style={{ color: c.textMuted, marginBottom: 8 }}>{lage === 'byt' ? 'Vad kör du nu?' : 'Vad kör du?'}</Text>
                 <View style={{ flexDirection: 'row', gap: 8, marginBottom: 14 }}>
                   {STAMPLING_OMRADEN.map(o => (
                     <TouchableOpacity
@@ -2160,20 +2274,31 @@ function StamplingVy({ token, inloggad }) {
                 <TextInput
                   style={[um.input, { backgroundColor: c.input, borderColor: c.inputBorder, color: c.inputText, marginBottom: 8 }]}
                   placeholder="Sök kund..." placeholderTextColor={c.textMuted}
-                  value={kundSok} onChangeText={t => { setKundSok(t); setValdKund(null); }} />
-                <ScrollView style={{ maxHeight: 130, marginBottom: 8 }}>
-                  {kundTraffar.map(k => (
-                    <TouchableOpacity
-                      key={k.id}
-                      onPress={() => { setValdKund({ id: k.id, namn: k.namn }); setKundSok(k.namn); }}
-                      style={{ paddingVertical: 8, paddingHorizontal: 10, borderRadius: 6, marginBottom: 4,
-                        backgroundColor: valdKund?.id === k.id ? '#2563eb' : c.input, borderWidth: 1,
-                        borderColor: valdKund?.id === k.id ? '#2563eb' : c.inputBorder }}>
-                      <Text style={{ color: valdKund?.id === k.id ? '#fff' : c.text, fontWeight: '600', fontSize: 13 }}>{k.namn}</Text>
-                    </TouchableOpacity>
-                  ))}
-                  {kunder.length === 0 && (
-                    <Text style={{ color: c.textMuted, fontSize: 12 }}>Inga kunder hittades.</Text>
+                  value={kundSok} onChangeText={t => { setKundSok(t); }} />
+                {/* Inglasning + kunderna på planeringstavlan (klara är borta). */}
+                <ScrollView style={{ maxHeight: 220, marginBottom: 8 }} nestedScrollEnabled keyboardShouldPersistTaps="handled">
+                  {kundTraffar.map(k => {
+                    const ar = valdKund?.id === k.id;
+                    return (
+                      <TouchableOpacity
+                        key={k.id}
+                        onPress={() => setValdKund({ id: k.id, namn: k.namn })}
+                        style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 6, marginBottom: 4,
+                          backgroundColor: ar ? '#2563eb' : c.input, borderWidth: 1,
+                          borderColor: ar ? '#2563eb' : c.inputBorder }}>
+                        {!!k.farg && <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: fargTillCSS(k.farg), borderWidth: 1, borderColor: 'rgba(0,0,0,0.2)' }} />}
+                        <Text style={{ color: ar ? '#fff' : c.text, fontWeight: '600', fontSize: 13, flex: 1 }}>{k.namn}</Text>
+                        {k.planering?.leveransDatum ? (
+                          <Text style={{ color: ar ? '#dbeafe' : c.textMuted, fontSize: 11 }}>lev. {kortDatum(k.planering.leveransDatum)}</Text>
+                        ) : null}
+                      </TouchableOpacity>
+                    );
+                  })}
+                  {planeradeKunder.length === 0 && !kundSok.trim() && (
+                    <Text style={{ color: c.textMuted, fontSize: 12 }}>Inga kunder på planeringstavlan just nu.</Text>
+                  )}
+                  {kundSok.trim() && kundTraffar.length === 1 && (
+                    <Text style={{ color: c.textMuted, fontSize: 12 }}>Ingen kund på planeringstavlan matchar.</Text>
                   )}
                 </ScrollView>
                 <TouchableOpacity
@@ -2188,7 +2313,7 @@ function StamplingVy({ token, inloggad }) {
               </>
             )}
             <Text style={{ color: c.textMuted, marginBottom: 12 }}>
-              Ange din 4-siffriga PIN för att stämpla {vald?.status === 'in' ? 'UT' : 'IN'}.
+              Ange din 4-siffriga PIN för att {lage === 'byt' ? 'byta' : `stämpla ${lage === 'ut' ? 'UT' : 'IN'}`}.
             </Text>
             {fel ? <Text style={{ color: '#ef4444', marginBottom: 8 }}>{fel}</Text> : null}
             <TextInput
@@ -2196,9 +2321,16 @@ function StamplingVy({ token, inloggad }) {
               value={pinInput} onChangeText={t => setPinInput(t.replace(/\D/g, '').slice(0, 4))}
               keyboardType="numeric" secureTextEntry maxLength={4} autoFocus
               onSubmitEditing={stampla} />
-            <TouchableOpacity style={[um.laggKnapp, skickar && { opacity: 0.6 }]} disabled={skickar} onPress={stampla}>
-              <Text style={um.laggText}>{skickar ? 'Skickar...' : `Stämpla ${vald?.status === 'in' ? 'UT' : 'IN'}`}</Text>
+            <TouchableOpacity
+              style={[um.laggKnapp, lage === 'ut' && { backgroundColor: '#dc2626' }, lage === 'byt' && { backgroundColor: '#2563eb' }, (skickar || (lage === 'byt' && !bytAndrat)) && { opacity: 0.6 }]}
+              disabled={skickar} onPress={stampla}>
+              <Text style={um.laggText}>
+                {skickar ? 'Skickar...'
+                  : lage === 'byt' ? (bytAndrat && valtOmrade && valdKund ? `⇄ Byt till ${valtOmrade} · ${valdKund.namn}` : '⇄ Välj ny kund eller nytt moment')
+                  : `Stämpla ${lage === 'ut' ? 'UT' : 'IN'}`}
+              </Text>
             </TouchableOpacity>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -2428,7 +2560,7 @@ function StamplingLogg({ token, anvandare, kunder, c }) {
           {events.length === 0 && <Text style={{ color: c.textMuted }}>Inga stämplingar i perioden.</Text>}
           {events.map(e => (
             <View key={e.id} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: c.kortBorder }}>
-              <Text style={{ color: c.text, flex: 1 }}>{e.namn}{e.manuell ? ' ✎' : ''}</Text>
+              <Text style={{ color: c.text, flex: 1 }}>{e.namn}{e.manuell ? ' ✎' : ''}{e.byte ? ' ⇄ byte' : ''}</Text>
               <Text style={{ color: e.typ === 'in' ? '#16a34a' : '#ef4444', fontWeight: '600', width: 40 }}>{e.typ === 'in' ? 'IN' : 'UT'}</Text>
               <Text style={{ color: e.omrade === STAMPLING_SJUKDAG ? '#f59e0b' : c.textMuted, width: 70 }}>{e.omrade || ''}</Text>
               <Text style={{ color: c.textMuted, width: 100 }} numberOfLines={1}>{e.kundNamn === STAMPLING_SJUKDAG ? '' : (e.kundNamn || '')}</Text>
@@ -2625,11 +2757,15 @@ function KundAktivitet({ token, valdKund, aktivKundFlik, inloggad, uppdateraKund
 
   const oppnaStampla = () => { setVald(null); setPinInput(''); setFel(''); setVisaStampla(true); };
 
-  const stampla = async () => {
+  // Inne på en annan kund eller ett annat moment → kan byta hit direkt utan att
+  // stämpla ut och in (Krystian 2026-12-11). Inne på just detta → bara UT.
+  const kanByta = !!vald && vald.status === 'in' && (vald.kundId !== kundId || vald.omrade !== kategori);
+
+  const stampla = async (byt = false) => {
     if (!vald) { setFel('Välj person'); return; }
     if (pinInput.length !== 4) { setFel('Ange 4 siffror'); return; }
     setSkickar(true);
-    const kommerBliIn = vald.status !== 'in';
+    const kommerBliIn = byt || vald.status !== 'in';
     const res = await fetch(`${API}/api/stampling/stampla`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -2638,11 +2774,12 @@ function KundAktivitet({ token, valdKund, aktivKundFlik, inloggad, uppdateraKund
         omrade: kommerBliIn ? kategori : undefined,
         kundId: kommerBliIn ? kundId : undefined,
         kundNamn: kommerBliIn ? kundNamn : undefined,
+        ...(byt ? { byt: true } : {}),
       }),
-    });
-    const data = await res.json();
+    }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
     setSkickar(false);
-    if (!res.ok) { setFel(data.error || 'Något gick fel'); setPinInput(''); return; }
+    if (!res || !res.ok) { setFel(data.error || 'Något gick fel — kontrollera nätverket'); setPinInput(''); return; }
     setVisaStampla(false);
     hamtaStampling();
   };
@@ -2715,16 +2852,23 @@ function KundAktivitet({ token, valdKund, aktivKundFlik, inloggad, uppdateraKund
             ) : (
               <>
                 <Text style={{ color: c.textMuted, marginBottom: 8 }}>
-                  {vald.namn} — {vald.status === 'in'
-                    ? `stämplar UT${vald.kundNamn && vald.kundNamn !== kundNamn ? ` (var inne på ${vald.kundNamn})` : ''}`
+                  {vald.namn} — {kanByta
+                    ? `inne på ${[vald.omrade, vald.kundNamn].filter(Boolean).join(' · ')}. Byt hit eller stämpla ut.`
+                    : vald.status === 'in'
+                    ? 'stämplar UT'
                     : `stämplar IN på ${kategori} · ${kundNamn}`}
                 </Text>
                 {fel ? <Text style={{ color: '#ef4444', marginBottom: 8 }}>{fel}</Text> : null}
                 <TextInput
                   style={[um.input, { textAlign: 'center', fontSize: 22, letterSpacing: 6, backgroundColor: c.input, borderColor: c.inputBorder, color: c.inputText }]}
                   value={pinInput} onChangeText={t => setPinInput(t.replace(/\D/g, '').slice(0, 4))}
-                  keyboardType="numeric" secureTextEntry maxLength={4} autoFocus onSubmitEditing={stampla} />
-                <TouchableOpacity style={[um.laggKnapp, skickar && { opacity: 0.6 }]} disabled={skickar} onPress={stampla}>
+                  keyboardType="numeric" secureTextEntry maxLength={4} autoFocus onSubmitEditing={() => stampla(kanByta)} />
+                {kanByta && (
+                  <TouchableOpacity style={[um.laggKnapp, { backgroundColor: '#2563eb', marginBottom: 8 }, skickar && { opacity: 0.6 }]} disabled={skickar} onPress={() => stampla(true)}>
+                    <Text style={um.laggText}>{skickar ? 'Skickar...' : `⇄ Byt till ${kategori} · ${kundNamn}`}</Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity style={[um.laggKnapp, vald.status === 'in' && { backgroundColor: '#dc2626' }, skickar && { opacity: 0.6 }]} disabled={skickar} onPress={() => stampla(false)}>
                   <Text style={um.laggText}>{skickar ? 'Skickar...' : `Stämpla ${vald.status === 'in' ? 'UT' : 'IN'}`}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => setVald(null)} style={{ marginTop: 8, alignItems: 'center' }}>
@@ -3182,33 +3326,11 @@ function PlaneringVy({ kunder, ase60Projekt, token, c, mobil, onKundSparad, onOp
   // lokala kopian i DatumFalt nollställs.
   const [aterstall, setAterstall] = React.useState(0);
 
-  // Samma sammanslagning som Sammanställningen: ASE60-projekten visas som kunder
-  // även innan de finns i kunder.json. Är kunden redan sparad används DEN radens
-  // id, annars skulle en andra rad skapas för samma projekt.
-  const lista = React.useMemo(() => {
-    const alla = [];
-    for (const proj of ase60Projekt) {
-      const sparad = kunder.find(k => k.id === proj.id || k.ase60ProjectId === proj.id);
-      alla.push({
-        id: sparad?.id || proj.id, namn: proj.name, farg: sparad?.farg || proj.color || '',
-        ase60ProjectId: proj.id, planering: sparad?.planering || {}, klart: sparad?.klart || {},
-      });
-    }
-    for (const k of kunder.filter(k => !ase60Projekt.some(p => p.id === k.ase60ProjectId || p.id === k.id))) {
-      alla.push({
-        id: k.id, namn: k.namn, farg: k.farg || '', ase60ProjectId: k.ase60ProjectId || null,
-        planering: k.planering || {}, klart: k.klart || {},
-      });
-    }
-    return alla;
-  }, [kunder, ase60Projekt]);
-
-  // Tavlan är inte kundregistret. En kund hör hit först när någon planerat in
-  // den, och det är leveransdatumet som säger det — utan den gränsen hamnade
-  // varenda gammalt ASE60-projekt på tavlan och gjorde den oanvändbar.
-  const arPlanerad = (k) => !!k.planering?.leveransDatum;
-  // "Klar" = alla moment avbockade, i planeringen eller på kundkortet.
-  const arKlar = (k) => PLANERING_MOMENT.every(f => k.planering?.moment?.[f]?.klar || k.klart?.[f]);
+  // Sammanslagningen och reglerna för planerad/klar ligger i planeringsLista /
+  // arPlaneradKund / arKlarIPlanering — stämplingen använder samma.
+  const lista = React.useMemo(() => planeringsLista(kunder, ase60Projekt), [kunder, ase60Projekt]);
+  const arPlanerad = arPlaneradKund;
+  const arKlar = arKlarIPlanering;
 
   const planerade = React.useMemo(() => lista.filter(arPlanerad), [lista]);
   // Kunder som ännu inte är inplanerade — de som "+ Lägg till kund" väljer bland.

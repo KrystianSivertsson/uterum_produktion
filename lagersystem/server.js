@@ -723,8 +723,14 @@ app.delete('/api/stampling/natverk/:ip', authMiddleware, (req, res) => {
   res.json({ ok: true, tillatna: data.tillatna });
 });
 
+// byt: true = den som är INNE byter kund och/eller moment utan att stämpla ut
+// (Krystian 2026-12-11). Skrivs som UT på det gamla + IN på det nya i samma
+// ögonblick — IN 1 ms efter UT så att sorteringen aldrig kan vända på dem.
+// Timräkningen (in/ut-par per dag, 1 h lunch per DAG), Excel och loggen
+// fungerar då utan specialfall; båda raderna märks byte: true.
 app.post('/api/stampling/stampla', authMiddleware, (req, res) => {
   const { userId, pin, omrade, kundId, kundNamn } = req.body;
+  const byt = req.body?.byt === true;
   if (!paForetagetsNatverk(req)) {
     const u = readJSON(USERS_FILE, []).find(x => x.id === userId);
     loggaNekad(req, `${u?.namn || '?'} (stämpla)`);
@@ -739,12 +745,26 @@ app.post('/api/stampling/stampla', authMiddleware, (req, res) => {
 
   const stampling = readJSON(STAMPLING_FILE, []);
   const forra = stampling.filter(e => e.userId === userId).sort((a, b) => a.tid < b.tid ? 1 : -1)[0];
-  const nyTyp = forra && forra.typ === 'in' ? 'ut' : 'in';
+  const arInne = !!forra && forra.typ === 'in';
+  if (byt && !arInne) return res.status(400).json({ error: `${user.namn} är inte instämplad — stämpla IN i stället` });
+  const nyTyp = byt ? 'in' : (arInne ? 'ut' : 'in');
   if (nyTyp === 'in' && !STAMPLING_OMRADEN.includes(omrade)) {
     return res.status(400).json({ error: 'Välj vad du kör: Träfräs, Alufräs eller Beslag' });
   }
   if (nyTyp === 'in' && !kundNamn) {
     return res.status(400).json({ error: 'Välj kund, eller Internt / övrigt' });
+  }
+  if (byt) {
+    if (forra.omrade === omrade && (forra.kundId || null) === (kundId || null) && forra.kundNamn === kundNamn) {
+      return res.status(400).json({ error: `Du är redan inne på ${omrade} · ${kundNamn} — välj en annan kund eller ett annat moment` });
+    }
+    const nu = Date.now();
+    const nyttId = () => Date.now().toString() + Math.random().toString(36).slice(2, 6);
+    const ut = { id: nyttId(), userId, namn: user.namn, typ: 'ut', omrade: null, kundId: null, kundNamn: null, tid: new Date(nu).toISOString(), byte: true };
+    const inn = { id: nyttId(), userId, namn: user.namn, typ: 'in', omrade, kundId: kundId || null, kundNamn, tid: new Date(nu + 1).toISOString(), byte: true };
+    stampling.push(ut, inn);
+    writeJSON(STAMPLING_FILE, stampling);
+    return res.json({ ok: true, byte: true, event: inn, fran: { omrade: forra.omrade || null, kundNamn: forra.kundNamn || null } });
   }
   const event = {
     id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
