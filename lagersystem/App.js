@@ -1928,6 +1928,9 @@ const STAMPLING_INTERNT = { id: null, namn: 'Internt / övrigt' };
 // Fast kund som alltid finns att stämpla på (Krystian 2026-12-11), oavsett
 // planeringen. Eget id så att tiden går att ta fram per kund som för andra.
 const STAMPLING_INGLASNING = { id: 'inglasning', namn: 'Inglasning' };
+// Fabrik likadant: alltid kvar, direkt under Inglasning (Krystian 2026-12-11).
+const STAMPLING_FABRIK = { id: 'fabrik', namn: 'Fabrik' };
+const STAMPLING_FASTA = [STAMPLING_INGLASNING, STAMPLING_FABRIK];
 
 function StamplingVy({ token, inloggad }) {
   const { c } = React.useContext(TemaContext) || { c: LJUST };
@@ -2032,8 +2035,8 @@ function StamplingVy({ token, inloggad }) {
     }
   };
 
-  // Inglasning står alltid först och finns kvar vad sökningen än är.
-  const kundTraffar = [STAMPLING_INGLASNING, ...(kundSok.trim()
+  // Inglasning och Fabrik står alltid först och finns kvar vad sökningen än är.
+  const kundTraffar = [...STAMPLING_FASTA, ...(kundSok.trim()
     ? planeradeKunder.filter(k => (k.namn || '').toLowerCase().includes(kundSok.trim().toLowerCase()))
     : planeradeKunder)];
 
@@ -2186,7 +2189,7 @@ function StamplingVy({ token, inloggad }) {
       ) : null}
 
       {visaLogg && inloggad?.roll === 'admin' ? (
-        <StamplingLogg token={token} anvandare={anvandare} kunder={[STAMPLING_INGLASNING, ...kunder]} c={c} />
+        <StamplingLogg token={token} anvandare={anvandare} kunder={[...STAMPLING_FASTA, ...kunder]} c={c} />
       ) : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
           {anvandare.length === 0 && (
@@ -2297,7 +2300,7 @@ function StamplingVy({ token, inloggad }) {
                   {planeradeKunder.length === 0 && !kundSok.trim() && (
                     <Text style={{ color: c.textMuted, fontSize: 12 }}>Inga kunder på planeringstavlan just nu.</Text>
                   )}
-                  {kundSok.trim() && kundTraffar.length === 1 && (
+                  {kundSok.trim() && kundTraffar.length === STAMPLING_FASTA.length && (
                     <Text style={{ color: c.textMuted, fontSize: 12 }}>Ingen kund på planeringstavlan matchar.</Text>
                   )}
                 </ScrollView>
